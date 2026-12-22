@@ -351,13 +351,13 @@ class PayrollAccountingTest extends TestCase
         $this->assertNull($this->journalOf($run));
     }
 
-    public function test_attendance_days_are_informational_and_do_not_change_pay(): void
+    public function test_pay_is_unchanged_without_attendance_records(): void
     {
         $run = $this->makeRun(9, 'processed');
         $item = $run->items()->where('employee_id', $this->ahmed->id)->firstOrFail();
         $this->assertSame(0, $item->present_days);
         $this->assertEqualsWithDelta(8200, (float) $item->net_amount, 0.01, 'no proration without attendance');
-        $this->actingAs($this->admin())->get(route('admin.hr.payroll.show', $run))->assertOk()->assertSee('do not change pay');
+        $this->actingAs($this->admin())->get(route('admin.hr.payroll.show', $run))->assertOk()->assertSee('Attendance Pay Rules');
     }
 
     public function test_run_page_shows_totals_pages_items_and_gates_journal_links(): void

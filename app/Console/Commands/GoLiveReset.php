@@ -49,7 +49,7 @@ class GoLiveReset extends Command
         'branches', 'departments', 'designations', 'company_profiles',
         'chart_of_accounts', 'cost_centers', 'automatic_posting_rules', 'vat_periods', 'zatca_egs_units',
         'lookup_values', 'payment_terms', 'units', 'item_categories', 'expense_categories', 'leave_types', 'shifts',
-        'approval_workflows', 'approval_workflow_steps', 'project_classifications', 'document_sequences',
+        'approval_workflows', 'approval_workflow_steps', 'project_classifications', 'document_sequences', 'app_settings',
         'migrations', 'cache', 'cache_locks', 'sessions', 'jobs', 'failed_jobs', 'job_batches', 'password_reset_tokens',
     ];
 

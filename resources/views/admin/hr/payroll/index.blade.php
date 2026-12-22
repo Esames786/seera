@@ -5,6 +5,7 @@
 
 @section('content')
     <x-admin.page-header title="Payroll Processing" description="Monthly payroll run creation, processing, review and approval">
+        <a class="btn outline" href="{{ route('admin.hr.payroll-rules') }}">{{ __('Pay Rules') }}</a>
         <a class="btn primary" href="{{ route('admin.hr.payroll.create') }}">+ Create Payroll Run</a>
     </x-admin.page-header>
 

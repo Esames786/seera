@@ -71,21 +71,33 @@
             <tbody>
                 <tr><th>Basic Salary</th><td class="amount">{{ $money($item->basic_salary) }}</td></tr>
                 <tr><th>Allowances</th><td class="amount">{{ $money($item->total_allowances) }}</td></tr>
-                <tr><th>Approved Overtime</th><td class="amount">{{ $money($item->overtime_amount) }}</td></tr>
+                <tr><th>Approved Overtime</th><td class="amount">{{ $money((float) $item->overtime_amount - (float) $item->attendance_overtime_amount) }}</td></tr>
+                @if ((float) $item->attendance_overtime_amount > 0)
+                    <tr><th>Attendance Overtime ({{ sprintf('%d:%02d', intdiv((int) $item->attendance_overtime_minutes, 60), ((int) $item->attendance_overtime_minutes) % 60) }} h)</th><td class="amount">{{ $money($item->attendance_overtime_amount) }}</td></tr>
+                @endif
                 <tr class="total"><td>Gross</td><td class="amount">{{ $money($item->gross_amount) }}</td></tr>
+                @if ((float) $item->absence_deduction > 0)
+                    <tr><th>Absence Deduction ({{ rtrim(rtrim(number_format((float) $item->absence_days, 2, '.', ''), '0'), '.') }} days)</th><td class="amount">{{ $money($item->absence_deduction) }}</td></tr>
+                @endif
+                @if ((float) $item->late_deduction > 0)
+                    <tr><th>Late Deduction ({{ (int) $item->late_minutes }} min)</th><td class="amount">{{ $money($item->late_deduction) }}</td></tr>
+                @endif
                 <tr><th>Deductions</th><td class="amount">{{ $money($item->total_deductions) }}</td></tr>
                 <tr class="total"><td>Net Salary</td><td class="amount">{{ $money($item->net_amount) }}</td></tr>
             </tbody>
         </table>
 
-        <h2>Attendance (informational)</h2>
+        <h2>Attendance</h2>
         <table>
             <tbody>
                 <tr><th>Present days</th><td>{{ $item->present_days }}</td></tr>
                 <tr><th>Leave days</th><td>{{ $item->leave_days }}</td></tr>
+                <tr><th>Absent days</th><td>{{ (int) $item->absent_days }}</td></tr>
+                <tr><th>Late minutes</th><td>{{ (int) $item->late_minutes }}</td></tr>
+                <tr><th>Overtime minutes</th><td>{{ (int) $item->attendance_overtime_minutes }}</td></tr>
             </tbody>
         </table>
-        <p class="muted">Present and leave days are recorded for information; they do not change pay in the current system.</p>
+        <p class="muted">{{ $item->pay_rule_notes ?: 'Attendance pay rules were switched off for this run: present and leave days are informational and do not change pay.' }}</p>
 
         <h2>Payroll status</h2>
         <table>

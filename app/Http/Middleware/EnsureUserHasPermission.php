@@ -45,6 +45,7 @@ class EnsureUserHasPermission
         'hr.overtime' => 'Payroll',
         'hr.salary-structures' => 'Payroll',
         'hr.payroll' => 'Payroll',
+        'hr.payroll-rules' => 'Payroll',
         'hr.eosb' => 'Payroll',
         'accounting.dashboard' => 'Accounting Dashboard',
         'accounting.chart-of-accounts' => 'Chart of Accounts',
@@ -184,6 +185,10 @@ class EnsureUserHasPermission
             // Finance corrections and salary settlement: the controller also requires Payroll approve
             // (reversals) and the Accounts Payable "record payment" right (settlement).
             return ['Payroll', 'post'];
+        }
+        if (str_starts_with($routeName, 'admin.hr.payroll-rules')) {
+            // Attendance pay rules: anyone with Payroll view may read them; changing or restoring them needs Payroll edit.
+            return ['Payroll', $routeName === 'admin.hr.payroll-rules' ? 'view' : 'edit'];
         }
         if (str_starts_with($routeName, 'admin.hr.payroll.bank-export')) {
             return ['Payroll', 'export'];

@@ -97,7 +97,7 @@ class PayrollPayslipTest extends TestCase
         $page->assertSee('Payslip')->assertSee('September 2026')->assertSee($run->code)->assertSee('EMP-PS-A')->assertSee('Ahmed Hassan')
             ->assertSee('Riyadh Commercial Tower')->assertSee('2412345678')->assertSee('Bank Transfer')
             ->assertSeeInOrder(['Basic Salary', '6,500.00', 'Allowances', '2,000.00', 'Approved Overtime', '0.00', 'Gross', '8,500.00', 'Deductions', '300.00', 'Net Salary', '8,200.00'])
-            ->assertSee('Print / Save as PDF')->assertSee('do not change pay')->assertSee('approved')->assertSee('not part of this document');
+            ->assertSee('Print / Save as PDF')->assertSee('Daily rate')->assertSee('approved')->assertSee('not part of this document');
 
         // A later raise never rewrites the approved payslip.
         SalaryStructure::where('employee_id', $this->ahmed->id)->update(['status' => 'inactive']);

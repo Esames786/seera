@@ -31,6 +31,7 @@ use App\Http\Controllers\Admin\Hr\LeaveRequestController;
 use App\Http\Controllers\Admin\Hr\LeaveTypeController;
 use App\Http\Controllers\Admin\Hr\MobileAttendanceController;
 use App\Http\Controllers\Admin\Hr\OvertimeController;
+use App\Http\Controllers\Admin\Hr\PayrollRulesController;
 use App\Http\Controllers\Admin\Hr\PayrollRunController;
 use App\Http\Controllers\Admin\Hr\SalaryStructureController;
 use App\Http\Controllers\Admin\Hr\ShiftController;
@@ -310,6 +311,10 @@ Route::middleware(['auth', 'active', 'password.changed', 'permission', 'scope'])
 
         Route::resource('salary-structures', SalaryStructureController::class);
 
+        // Attendance pay rules (December 2026): one company-wide rule set, Payroll view to read and Payroll edit to change.
+        Route::get('payroll-rules', [PayrollRulesController::class, 'edit'])->name('payroll-rules');
+        Route::put('payroll-rules', [PayrollRulesController::class, 'update'])->name('payroll-rules.update');
+        Route::post('payroll-rules/reset', [PayrollRulesController::class, 'reset'])->name('payroll-rules.reset');
         Route::post('payroll/{payroll_run}/process', [PayrollRunController::class, 'process'])->name('payroll.process');
         Route::post('payroll/{payroll_run}/approve', [PayrollRunController::class, 'approve'])->name('payroll.approve');
         // Payroll → GL (Phase 1): Finance posts / retries and reverses; payslips render stored rows.

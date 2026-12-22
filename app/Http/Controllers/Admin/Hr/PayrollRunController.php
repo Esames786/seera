@@ -7,14 +7,15 @@ use App\Models\ActivityLog;
 use App\Models\Branch;
 use App\Models\CompanyProfile;
 use App\Models\Employee;
-use App\Models\OvertimeRecord;
 use App\Models\PayrollRun;
 use App\Models\Project;
 use App\Models\SalaryStructure;
 use App\Services\DocumentNumberService;
+use App\Services\Payroll\AttendancePayCalculator;
 use App\Services\Payroll\PayrollAccountingService;
 use App\Services\Payroll\PayrollBankExportService;
 use App\Services\Payroll\PayrollSettlementService;
+use App\Support\Payroll\AttendancePayRules;
 use App\Support\SaveAction;
 use App\Support\Workspace\DocumentActivity;
 use Illuminate\Http\RedirectResponse;
@@ -30,6 +31,7 @@ class PayrollRunController extends Controller
         private readonly PayrollAccountingService $accounting,
         private readonly PayrollSettlementService $settlement,
         private readonly PayrollBankExportService $bankExport,
+        private readonly AttendancePayCalculator $attendancePay,
     ) {}
 
     public function index(Request $request): View
@@ -321,9 +323,10 @@ class PayrollRunController extends Controller
             $gross = 0.0;
             $deductions = 0.0;
             $net = 0.0;
+            $rules = AttendancePayRules::current();
 
             foreach ($employees as $employee) {
-                $item = $this->buildItem($payroll_run, $employee);
+                $item = $this->buildItem($payroll_run, $employee, $rules);
 
                 $payroll_run->items()->create($item);
 
@@ -341,7 +344,7 @@ class PayrollRunController extends Controller
                 'processed_at' => now(),
             ]);
 
-            ActivityLog::record($request, 'Payroll', 'Processed payroll run', $payroll_run->code.' - '.$employees->count().' employees');
+            ActivityLog::record($request, 'Payroll', 'Processed payroll run', $payroll_run->code.' - '.$employees->count().' employees'.($rules->enabled() ? ' - attendance pay rules applied' : ' - attendance pay rules off'));
 
             return redirect()->route('admin.hr.payroll.show', $payroll_run)
                 ->with('status', 'Payroll processed for '.$employees->count().' employees.');
@@ -380,7 +383,7 @@ class PayrollRunController extends Controller
             ->with('status', 'Payroll run "'.$payroll_run->code.'" approved. Accounting: '.$payroll_run->accountingLabel().'.');
     }
 
-    private function buildItem(PayrollRun $run, Employee $employee): array
+    private function buildItem(PayrollRun $run, Employee $employee, ?AttendancePayRules $rules = null): array
     {
         $structure = SalaryStructure::with('items')
             ->where('employee_id', $employee->id)
@@ -395,36 +398,32 @@ class PayrollRunController extends Controller
         // pay of anyone whose structure had not been created yet (client feedback FR-04).
         $basic = (float) ($structure?->basic_salary ?? $employee->basic_salary);
         $allowances = $structure ? (float) $structure->totalAllowances() : $employee->defaultAllowanceTotal();
-        $deductions = (float) ($structure?->totalDeductions() ?? 0);
+        $fixedDeductions = (float) ($structure?->totalDeductions() ?? 0);
 
-        $overtime = (float) OvertimeRecord::where('employee_id', $employee->id)
-            ->where('status', 'approved')
-            ->whereDate('overtime_date', '>=', $run->period_start)
-            ->whereDate('overtime_date', '<=', $run->period_end)
-            ->sum('amount');
-
-        $attendance = $employee->attendanceRecords()->with('shift')
-            ->whereDate('attendance_date', '>=', $run->period_start)
-            ->whereDate('attendance_date', '<=', $run->period_end)->get();
-        $totals = \App\Models\AttendanceRecord::summarize($attendance);
-
-        $gross = $basic + $allowances + $overtime;
+        // Attendance pay rules (client request, December 2026): absence, late and attendance overtime
+        // under the rules in force at Process time; the amounts are stored on the row and never recalculated.
+        $pay = $this->attendancePay->forEmployee($rules ?? AttendancePayRules::current(), $employee, $run->period_start, $run->period_end, $basic, $allowances, $fixedDeductions);
+        $totals = $pay['totals'];
 
         return [
             'employee_id' => $employee->id,
             'basic_salary' => round($basic, 2),
             'total_allowances' => round($allowances, 2),
-            'overtime_amount' => round($overtime, 2),
-            'total_deductions' => round($deductions, 2),
-            'gross_amount' => round($gross, 2),
-            'net_amount' => round($gross - $deductions, 2),
+            'overtime_amount' => $pay['overtime_amount'],
+            'total_deductions' => $pay['total_deductions'],
+            'gross_amount' => $pay['gross_amount'],
+            'net_amount' => $pay['net_amount'],
             'present_days' => $totals['present'] + $totals['late'],
             'leave_days' => $totals['leave'],
-            // Attendance totals of the period, for the sheet and review only (client request, December 2026); pay rules are unchanged.
             'absent_days' => $totals['absent'],
             'late_minutes' => $totals['late_minutes'],
             'worked_minutes' => $totals['worked_minutes'],
             'attendance_overtime_minutes' => $totals['overtime_minutes'],
+            'absence_days' => $pay['absence_days'],
+            'absence_deduction' => $pay['absence_deduction'],
+            'late_deduction' => $pay['late_deduction'],
+            'attendance_overtime_amount' => $pay['attendance_overtime_amount'],
+            'pay_rule_notes' => $pay['notes'],
             'remarks' => $structure ? null : 'No salary structure - the employee profile basic salary and allowances were used.',
         ];
     }

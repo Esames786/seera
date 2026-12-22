@@ -128,7 +128,7 @@
     </x-admin.data-table>
 
     {{-- Employees --}}
-    <x-admin.data-table title="Employees" :subtitle="$totals->employees.' employees · stored values from Process; net = basic + allowances + approved overtime − deductions' " id="items">
+    <x-admin.data-table title="Employees" :subtitle="$totals->employees.' '.__('employees · stored values from Process; net = basic + allowances + overtime − deductions (fixed + absence + late). Attendance pay rules are applied at Process time; see Pay Rules.')" id="items">
         <thead>
             <tr><th>Employee</th><th>Department</th><th>Project / Cost Center</th><th>Present / Leave</th><th>Basic</th><th>Allowances</th><th>Overtime</th><th>Gross</th><th>Deductions</th><th>Net</th><th></th></tr>
         </thead>
@@ -141,9 +141,9 @@
                     <td>{{ $item->present_days }} / {{ $item->leave_days }}@if($item->employee && auth()->user()->hasPermission('Attendance', 'view')) <a class="small" href="{{ route('admin.hr.attendance.sheet', [$item->employee, 'month' => $run->period_start->format('Y-m')]) }}">{{ __('Sheet') }}</a>@endif</td>
                     <td>{{ number_format($item->basic_salary, 2) }}</td>
                     <td>{{ number_format($item->total_allowances, 2) }}</td>
-                    <td>{{ number_format($item->overtime_amount, 2) }}</td>
+                    <td>{{ number_format($item->overtime_amount, 2) }}@if((float) $item->attendance_overtime_amount > 0)<br><span class="small">{{ __('from attendance') }} {{ number_format($item->attendance_overtime_amount, 2) }}</span>@endif</td>
                     <td>{{ number_format($item->gross_amount, 2) }}</td>
-                    <td>{{ number_format($item->total_deductions, 2) }}</td>
+                    <td>{{ number_format($item->total_deductions, 2) }}@if((float) $item->absence_deduction > 0 || (float) $item->late_deduction > 0)<br><span class="small" title="{{ $item->pay_rule_notes }}">{{ __('absence') }} {{ number_format($item->absence_deduction, 2) }} · {{ __('late') }} {{ number_format($item->late_deduction, 2) }}</span>@endif</td>
                     <td><strong>{{ number_format($item->net_amount, 2) }}</strong></td>
                     <td><a class="btn sm outline" href="{{ route('admin.hr.payroll.payslip', [$run, $item->id, 'return_to' => $selfUrl.'#items']) }}">Payslip</a></td>
                 </tr>
@@ -308,6 +308,6 @@
     @endif
 
     <div class="note">
-        Present and leave days are informational; they do not change pay in the current system. GOSI and an official Saudi WPS / Mudad file are not yet operational; the Bank Export is a generic transfer list.
+        {{ __('Absence, late minutes and overtime from attendance change pay under the Attendance Pay Rules in force when the run was processed; each row keeps the amounts it was given.') }} <a href="{{ route('admin.hr.payroll-rules') }}">{{ __('Pay Rules') }}</a>. GOSI and an official Saudi WPS / Mudad file are not yet operational; the Bank Export is a generic transfer list.
     </div>
 @endsection

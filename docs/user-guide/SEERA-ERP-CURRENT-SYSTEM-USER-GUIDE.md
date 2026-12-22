@@ -3,7 +3,7 @@
 
 | | |
 |---|---|
-| **Version** | 1.24 (22 December 2026, HR dates, exit / re-entry visas and attendance sheet) |
+| **Version** | 1.25 (23 December 2026, attendance pay rules; 1.24 added HR dates, exit / re-entry visas and the attendance sheet) |
 | **System state** | Latest guide supplement: 10 November 2026 client-feedback candidate (photos, documents, party-code preview, annual-balance clarification, My Leave and individual permissions). See the November instructions and issue/fix table below. These changes await deployment and client acceptance. Earlier release history follows: Feature branch `feature/seera-connected-workspaces-2026-09-23`, 24 October 2026. ZATCA production-readiness gate: bilingual printable Customer Invoice (FIN-AR-011) sharing the note print layout, with the stored ZATCA QR drawn as a scannable code; certificate-expiry readiness check; production controls verified by tests; Finance VAT-rounding decision document and production-readiness checklist prepared; official SDK still NOT RUN (portal access), company simulation NOT RUN (owner inputs), production NOT ONBOARDED. Earlier, 23 October 2026. Customer Credit Resolution Phase 1 (chapter 9, FIN-AR-010, WF-028): the unapplied credit of a posted credit note is applied to another open invoice of the same customer (AR sub-ledger only, no journal) or refunded from bank / cash (Dr Accounts Receivable, Cr bank / cash), partially and repeatedly, with controlled reversals; no revenue, VAT or ZATCA effect; Customer Credits register, net customer position. Earlier, 22 October 2026. Customer Credit / Debit Notes Phase 1 (chapter 9, FIN-AR-006 … 009, WF-027): AR correction documents against posted customer invoices with their own journal, signed VAT correction, balance application, immutable snapshots, bilingual print view and ZATCA 381 / 383 e-documents on the shared chain; standard and simplified credit and debit notes CLEARED / REPORTED on the ZATCA Developer Portal sandbox on 22 October 2026 (SDK still NOT RUN, production NOT ONBOARDED). Earlier, 17 October 2026. ZATCA e-invoicing Phase 2, sprint 1 and official-validation gate (chapter 14): compliant UBL XML, local validation, cryptographic stamp, Phase-2 QR, hash chain, explicit sandbox / simulation / production environments, owner-controlled onboarding, clearance and reporting client with a truthful state machine (FIN-ZAT-001 … 003, WF-026); ZATCA sandbox submission, SDK validation and production onboarding NOT RUN / NOT YET OPERATIONAL. Earlier, 15 October 2026. Offline Mobile Sync Foundation Phase 1 (chapter 23): GPS check-in / check-out and site expense entry can be captured without a connection and synchronised later through server-validated, replay-safe receipts (MOB-001, WF-025). Earlier state, 12 October 2026: Wave 2 Batches A/B add connected User, Site, Item and Warehouse View/Manage workspaces; Batch C makes the Customer Invoice View a read-only finance document workspace (customer, project, VAT, accounting, receipts, balance / ageing, local e-invoice record, activity, return-to-context); Batch D makes the Employee View an employee-centred HR context page (contract / IQAMA summary, attendance, leave balance, overtime, salary, payroll and activity, each by permission, with register links and return-to-context). GPS Attendance + Geofence Runtime Phase 1 (online mobile web) adds location-validated check-in / check-out for the signed-in employee's own site (HR-ATT-004, WF-020). Payroll → GL Phase 1 (10 October 2026) posts approved payroll runs through the Finance-configured Payroll posting rule (salary expense per employee, payroll payable, deductions), adds the accounting state with Post / Retry / Reverse on the run and a printable payslip (HR-PAY-005, WF-021). Payroll Phase 2 (11 October 2026) adds the salary payment of a posted run from a bank / cash account (Dr payroll payable, Cr bank / cash) with replay protection and reversal, a generic bank transfer export frozen at generation, IBAN validation and masking (WF-022). The Project BOQ / Detailed Budget Engine Phase 1 (11 October 2026) adds budget versions and BOQ lines per project, Set as Current / revisions and Budget vs Actual on the posted ledger (MST-PRJ-006 / 007, WF-023). Equipment & Vehicles Phase 1 (12 October 2026) adds the asset register, project / site assignment history, fuel logs, maintenance records, private documents and Finance posting of equipment cost into the project ledger (EQP-001 … 004, WF-024). Offline attendance, an official Saudi WPS / Mudad file, GOSI, live GPS tracking, budget approval runtime and project scheduling remain NOT YET OPERATIONAL. Approval Runtime supports Purchase Requests, Site Expenses and Supplier Bills. Project Phase B remains PARTIAL beyond expenses. Other modules retain their existing approval behavior. This describes code, not production deployment. |
 | **Prepared** | 17 October 2026 |
 | **Status** | Current implemented system only. Planned features are not described as available. |
@@ -1135,7 +1135,7 @@ Accounting mapping (Finance configuration, FIN-PR-004): the Automatic Posting Ru
 
 | Rule field | Used for | Rule |
 |---|---|---|
-| Debit Account | Salary expense | One debit line per employee for the **gross** pay (basic + allowances + approved overtime), carrying the employee's project, site and the project's single active project cost center. Must be an active expense account. |
+| Debit Account | Salary expense | One debit line per employee for the **gross** pay (basic + allowances + approved overtime + attendance overtime), carrying the employee's project, site and the project's single active project cost center. Must be an active expense account. |
 | Credit Account | Payroll payable | One credit line for the total **net** pay. Must be an active liability account. Bank / Cash is never used: paying salaries is a later step. |
 | Deduction Liability Account | Deductions | One credit line for the total deductions. Required whenever any employee row has deductions; must be an active liability account. |
 | Auto Post | Posting mode | On: the journal is posted at approval (*Posted to accounting*). Off: a *draft* journal is created and the run shows *Approved — accounting review required* until Finance posts it from FIN-JE-003; a draft is never called posted. |
@@ -1156,7 +1156,41 @@ Bank Export (Phase 2, Payroll — export): a **generic payroll bank transfer fil
 
 Payslip (HR-PAY-005): a print-friendly page rendered from the **stored** row, never recalculated: company, period and run, employee (code, name, department, designation, project, branch, IQAMA, payment method / bank / masked IBAN), Basic Salary, Allowances, Approved Overtime, Gross, Deductions, Net Salary, present / leave days (informational), run status, accounting state and journal, salary payment state, generated time and reference. **Print / Save as PDF** uses the browser's print dialog; no PDF file is stored. Open it from the run's employee rows or from Employee View → Payroll; Back returns to where you came from. Permission: Payroll — view (HR — view alone does not open it); a project-scoped user opens only payslips of employees in scope. There is no employee self-service and no public link.
 
-Statuses: draft → processed → approved (run); accounting state and salary payment state (Not paid / Paid) are shown separately. Present and leave days are counted from attendance but do not change pay (no proration).
+Statuses: draft → processed → approved (run); accounting state and salary payment state (Not paid / Paid) are shown separately. Attendance changes pay under the **Attendance Pay Rules** (HR-PAY-006) in force when the run is processed: absent days, half days, approved unpaid leave and late minutes are deducted and overtime minutes are paid; every row stores the amounts it was given, so a rule change never alters an existing run.
+
+#### [HR-PAY-006] Attendance Pay Rules
+
+Web address: `https://seera.tech-brit.co.uk/admin/hr/payroll-rules`
+
+Purpose:
+Decide once, for the whole company, how the attendance register changes the monthly pay (client request, 22 December 2026). The shipped defaults follow Saudi practice and apply from the first payroll run after this release; an administrator or any user with **Payroll — edit** changes them from the screen. Nothing is deducted or paid that the attendance records do not show, and every payroll row explains its own amounts (payslip and run page).
+
+Navigation: HR Registers & Approvals → Pay Rules, or Payroll → Pay Rules button.
+
+Permission required: Payroll — view (read the rules), Payroll — edit (Save Pay Rules, Restore Default Rules).
+
+| Rule | Default | Options | Effect |
+|---|---|---|---|
+| Attendance affects pay | Yes | No | No: pay = basic + allowances + approved overtime − fixed deductions (the earlier behaviour) |
+| Daily rate divisor | Monthly wage ÷ 30 | ÷ days in the month | Daily rate used for every absence deduction |
+| Working hours per day | 8 | 1–24 | Hourly rate = daily rate ÷ hours |
+| Deduct from | Basic + allowances | Basic salary only | The wage behind the daily and hourly rates |
+| Absent day | Deduct one daily rate | No deduction | Attendance status *absent* |
+| Half day | Deduct half a daily rate | No deduction | Attendance status *half day* |
+| Unpaid leave | Deduct the approved unpaid leave days | No deduction | Approved leave requests whose leave type is marked unpaid (paid leave is never deducted) |
+| Day without any attendance record | Ignore | Count as absent | Only switch when every day, including days off, is recorded for everyone |
+| Late rule | Late minutes × minute rate | Every N late days = 1 absent day; No late deduction | Late minutes come from the attendance record (after the shift grace period) |
+| Late days per absent day (N) | 3 | 1–31 | Used by the "every N late days" rule only |
+| Overtime source | Overtime minutes from attendance | Approved overtime records only | With the attendance source, approved overtime records are still paid unless linked to an attendance day already counted |
+| Overtime hourly rate from | Basic salary | Basic + allowances | Saudi Labour Law article 107 bases overtime on the basic wage |
+| Overtime multiplier | 1.5 | 1–3 | Hourly rate × multiplier per overtime hour |
+
+Worked example with the defaults (shown live on the screen): basic 3,000 + allowances 1,500; daily rate 4,500 ÷ 30 = 150.00; hourly 18.75; 2 absent days −300.00; 45 late minutes −14.06; 3 overtime hours at 12.50 × 1.5 = +56.25.
+
+On the run page each employee row shows the absence and late amounts under Deductions and the attendance overtime under Overtime; the payslip lists *Absence Deduction (days)*, *Late Deduction (minutes)* and *Attendance Overtime (hours)* as separate lines and prints the daily rate used. Net pay never goes below zero: when deductions would exceed the gross, they are limited to the gross and the row says so for HR to review before approval. Accounting is unchanged: gross = net + deductions on every row, so the Payroll / Payroll Approved rule posts exactly as before (the absence and late amounts travel with the other deductions to the deduction liability account).
+
+Buttons: Save Pay Rules; Restore Default Rules (shown only while a rule differs from the default); Back to Payroll. Every save and restore is written to the Activity Log with the rule summary.
+
 ### [HR-EOS-001 … 004] End of Service
 
 Web address: `https://seera.tech-brit.co.uk/admin/hr/eosb` (HR-EOS-001) · `https://seera.tech-brit.co.uk/admin/hr/eosb/create` (HR-EOS-002) · `https://seera.tech-brit.co.uk/admin/hr/eosb/{id}` (HR-EOS-003) · `https://seera.tech-brit.co.uk/admin/hr/eosb/{id}/edit` (HR-EOS-004)

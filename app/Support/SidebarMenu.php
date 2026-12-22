@@ -91,6 +91,7 @@ class SidebarMenu
                     static::link('admin.hr.overtime.index', 'admin.hr.overtime.*', '⏱️', 'Overtime'),
                     static::link('admin.hr.salary-structures.index', 'admin.hr.salary-structures.*', '🧮', 'Salary Structures'),
                     static::link('admin.hr.payroll.index', 'admin.hr.payroll.*', '💵', 'Payroll'),
+                    static::link('admin.hr.payroll-rules', 'admin.hr.payroll-rules*', '⚖️', 'Pay Rules'),
                     static::link('admin.hr.eosb.index', 'admin.hr.eosb.*', '📄', 'End of Service'),
                 ],
             ],
