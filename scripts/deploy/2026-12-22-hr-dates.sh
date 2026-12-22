@@ -67,7 +67,7 @@ test -f public/build/manifest.json
 EXPECTED_DB="$EXPECTED_DB" $PHP -r 'require "vendor/autoload.php"; $a=require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); if (config("database.connections.mysql.database") !== getenv("EXPECTED_DB") || config("zatca.production_enabled")) { fwrite(STDERR, "STOP: database target or ZATCA configuration\n"); exit(1); } echo "Database target and ZATCA guard: OK\n";'
 $PHP artisan migrate --force --path=database/migrations/2026_12_22_000001_add_hr_dates_and_employee_visas.php
 $PHP -r 'require "vendor/autoload.php"; $a=require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); $s=$a->make("db")->connection()->getSchemaBuilder(); foreach (["probation_end_date","work_permit_number","work_permit_expiry_date"] as $c) { if (!$s->hasColumn("employees",$c)) throw new RuntimeException("missing employees.$c"); } if (!$s->hasTable("employee_visas")) throw new RuntimeException("missing employee_visas"); foreach (["absent_days","late_minutes","worked_minutes","attendance_overtime_minutes"] as $c) { if (!$s->hasColumn("payroll_run_items",$c)) throw new RuntimeException("missing payroll_run_items.$c"); } echo "Schema: OK\n";'
-$PHP artisan migrate:status | grep -c Pending | grep -qx 0
+test "$($PHP artisan migrate:status | grep -c Pending || true)" = 0   # grep -c exits 1 on zero matches; never let pipefail stop the run here
 $PHP artisan view:cache
 $PHP artisan seera:hr-date-reminders
 $PHP artisan list | grep -F seera:hr-date-reminders

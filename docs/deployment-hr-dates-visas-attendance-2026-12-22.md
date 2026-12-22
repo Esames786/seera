@@ -63,7 +63,7 @@ if [ -f composer.phar ]; then $PHP composer.phar dump-autoload --optimize --no-i
 $PHP -r 'require "vendor/autoload.php"; $a=require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); if (config("database.connections.mysql.database") !== "techbrit_seera_clean" || config("zatca.production_enabled")) { fwrite(STDERR, "STOP: database target or ZATCA configuration\n"); exit(1); } echo "Database target and ZATCA guard: OK\n";'
 $PHP artisan migrate --force --path=database/migrations/2026_12_22_000001_add_hr_dates_and_employee_visas.php
 $PHP -r 'require "vendor/autoload.php"; $a=require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); $s=Schema::connection(null); foreach (["probation_end_date","work_permit_number","work_permit_expiry_date"] as $c) { if (!$s->hasColumn("employees",$c)) throw new RuntimeException("missing employees.$c"); } if (!$s->hasTable("employee_visas")) throw new RuntimeException("missing employee_visas"); foreach (["absent_days","late_minutes","worked_minutes","attendance_overtime_minutes"] as $c) { if (!$s->hasColumn("payroll_run_items",$c)) throw new RuntimeException("missing payroll_run_items.$c"); } echo "Schema: OK\n";'
-$PHP artisan migrate:status | grep -c Pending | grep -qx 0
+test "$($PHP artisan migrate:status | grep -c Pending || true)" = 0
 $PHP artisan view:cache
 $PHP artisan seera:hr-date-reminders            # dry run: lists what would be reminded today, sends nothing
 $PHP artisan list | grep -F seera:hr-date-reminders
@@ -84,3 +84,7 @@ printf 'Release installed. Keep the private folder: %s\n' "$BACKUP_DIR"
 Production ZATCA stays disabled. No pay rule changes are included (sprint D awaits the owner's policy answers).
 
 **Authoritative script:** `scripts/deploy/2026-12-22-hr-dates.sh` on the branch (fetch it with `git show origin/<branch>:scripts/deploy/2026-12-22-hr-dates.sh > /tmp/seera-deploy.sh`). It derives the database name and user from the installed `.env`, requires the name `techbrit_seera_clean`, verifies the build ZIP hash and extracts it, and stops before `artisan up` on any failed check.
+
+## Outcome, 22 December 2026
+
+Deployed by the owner from the cPanel terminal with the script above: server moved from `48ea709` to `f75f7a0`, migration `2026_12_22_000001_add_hr_dates_and_employee_visas` ran (99 ms), schema check OK, build ZIP hash verified and extracted, Blade cache rebuilt, `seera:hr-date-reminders` dry run listed 4 upcoming reminders, site reopened; backup folder `~/seera-pre-hr-dates-20261222-0557.*`. One defect in the first version of the script: `grep -c Pending | grep -qx 0` exits non-zero under `pipefail` when there is no pending migration, which stopped the run after the schema check while the site was still in maintenance; the remaining steps were run by hand and the script is corrected above. `SEERA_HR_REMINDERS_ENABLED` is not yet set on the server, so reminders are dry-run only until the operator enables them.
