@@ -76,7 +76,7 @@ class GoLiveReset extends Command
     public const ENTRY_GROUPS = [
         'customers' => ['customer_documents', 'customer_contacts', 'customers'],
         'suppliers' => ['supplier_documents', 'suppliers'],
-        'employees' => ['employee_documents', 'employee_shift_assignments', 'salary_structure_items', 'salary_structures', 'employees'],
+        'employees' => ['employee_visas', 'employee_documents', 'employee_shift_assignments', 'salary_structure_items', 'salary_structures', 'employees'],
         'projects' => ['sites', 'projects'],
         'inventory' => ['items', 'warehouses'],
         'equipment' => ['equipment_assets'],

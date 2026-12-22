@@ -16,9 +16,10 @@ class Employee extends Model
         'employee_code', 'first_name', 'last_name', 'email', 'phone',
         'emergency_contact', 'nationality', 'department_id', 'designation_id',
         'branch_id', 'project_id', 'site_id', 'manager_id', 'user_id',
-        'joining_date', 'contract_type', 'contract_start_date', 'contract_end_date',
+        'joining_date', 'contract_type', 'contract_start_date', 'contract_end_date', 'probation_end_date',
         'annual_leave_entitlement', 'employee_classification',
         'iqama_number', 'iqama_expiry_date', 'passport_number', 'passport_expiry_date',
+        'work_permit_number', 'work_permit_expiry_date',
         'insurance_number', 'insurance_expiry_date',
         'driving_license_number', 'driving_license_expiry_date',
         'basic_salary', 'housing_allowance', 'transport_allowance', 'food_allowance',
@@ -33,8 +34,10 @@ class Employee extends Model
             'joining_date' => 'date',
             'contract_start_date' => 'date',
             'contract_end_date' => 'date',
+            'probation_end_date' => 'date',
             'iqama_expiry_date' => 'date',
             'passport_expiry_date' => 'date',
+            'work_permit_expiry_date' => 'date',
             'insurance_expiry_date' => 'date',
             'driving_license_expiry_date' => 'date',
             'basic_salary' => 'decimal:2',
@@ -45,6 +48,34 @@ class Employee extends Model
             'other_allowance' => 'decimal:2',
             'mobile_access' => 'boolean',
         ];
+    }
+
+    /**
+     * HR dates (client request, December 2026). A blank probation end date defaults to the
+     * joining date plus the configured probation length when the employee is saved.
+     */
+    protected static function booted(): void
+    {
+        static::saving(function (Employee $employee) {
+            if (! $employee->probation_end_date && $employee->joining_date) {
+                $employee->probation_end_date = $employee->joining_date->copy()->addDays(max(0, (int) config('seera.hr_reminders.probation_days', 180)));
+            }
+        });
+    }
+
+    public function probationEndDate(): ?\Illuminate\Support\Carbon
+    {
+        if ($this->probation_end_date) {
+            return $this->probation_end_date->copy();
+        }
+
+        return $this->joining_date?->copy()->addDays(max(0, (int) config('seera.hr_reminders.probation_days', 180)));
+    }
+
+    /** The date by which a non-renewal notice must be issued: contract end minus the notice period. */
+    public function noticeDueDate(): ?\Illuminate\Support\Carbon
+    {
+        return $this->contract_end_date?->copy()->subDays(max(0, (int) config('seera.hr_reminders.notice_days', 60)));
     }
 
     public function getNameAttribute(): string
@@ -93,6 +124,7 @@ class Employee extends Model
     public const DOCUMENT_SUMMARY = [
         'IQAMA' => ['iqama_number', 'iqama_expiry_date'],
         'Passport' => ['passport_number', 'passport_expiry_date'],
+        'Work Permit' => ['work_permit_number', 'work_permit_expiry_date'],
         'Medical Insurance' => ['insurance_number', 'insurance_expiry_date'],
         'Driving License' => ['driving_license_number', 'driving_license_expiry_date'],
     ];
@@ -196,6 +228,11 @@ class Employee extends Model
     public function attendanceRecords()
     {
         return $this->hasMany(AttendanceRecord::class);
+    }
+
+    public function visas()
+    {
+        return $this->hasMany(EmployeeVisa::class);
     }
 
     public function leaveRequests()

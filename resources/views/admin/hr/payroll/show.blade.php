@@ -138,7 +138,7 @@
                     <td>@if ($canViewEmployee && $item->employee)<a href="{{ route('admin.hr.employees.show', $item->employee) }}" style="color:var(--blue);font-weight:700">{{ $item->employee->name }}</a>@else{{ $item->employee?->name ?? '-' }}@endif <span class="small">{{ $item->employee?->employee_code }}</span></td>
                     <td>{{ $item->employee?->department?->name ?? '-' }}</td>
                     <td>{{ $item->employee?->project?->name ?? 'Head Office' }}</td>
-                    <td>{{ $item->present_days }} / {{ $item->leave_days }}</td>
+                    <td>{{ $item->present_days }} / {{ $item->leave_days }}@if($item->employee && auth()->user()->hasPermission('Attendance', 'view')) <a class="small" href="{{ route('admin.hr.attendance.sheet', [$item->employee, 'month' => $run->period_start->format('Y-m')]) }}">{{ __('Sheet') }}</a>@endif</td>
                     <td>{{ number_format($item->basic_salary, 2) }}</td>
                     <td>{{ number_format($item->total_allowances, 2) }}</td>
                     <td>{{ number_format($item->overtime_amount, 2) }}</td>

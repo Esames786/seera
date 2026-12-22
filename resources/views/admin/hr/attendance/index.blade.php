@@ -22,7 +22,7 @@
 
     @if($filterEmployee ?? null)
         <div class="help-box">{{ __('workspace.hr_showing_employee', ['employee' => $filterEmployee->employee_code.' - '.$filterEmployee->name]) }}
-            <a href="{{ route('admin.hr.employees.show', $filterEmployee) }}">{{ __('workspace.hr_back_employee') }}</a> ·
+            <a href="{{ route('admin.hr.employees.show', $filterEmployee) }}">{{ __('workspace.hr_back_employee') }}</a> · <a href="{{ route('admin.hr.attendance.sheet', [$filterEmployee, 'month' => now()->format('Y-m')]) }}">{{ __('Monthly sheet') }}</a> ·
             <a href="{{ route('admin.hr.attendance.index') }}">{{ __('workspace.hr_show_all') }}</a></div>
     @endif
     <x-admin.filter-bar>

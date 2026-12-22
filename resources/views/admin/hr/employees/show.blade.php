@@ -75,6 +75,8 @@
                 <tr><th>{{ __('Project / Site') }}</th><td>{{ $employee->project?->name ?? 'Head Office' }}@if($employee->site) / {{ $employee->site->name }}@endif</td></tr>
                 <tr><th>{{ __('Manager') }}</th><td>{{ $employee->manager?->name ?? '-' }}</td></tr>
                 <tr><th>{{ __('Joining Date') }}</th><td>{{ $employee->joining_date?->toDateString() ?? '-' }}</td></tr>
+                <tr><th>{{ __('Probation End') }}</th><td>{{ $employee->probationEndDate()?->toDateString() ?? '-' }} <x-admin.status-badge :status="\App\Models\Employee::expiryStatus($employee->probationEndDate()?->toDateString())"/></td></tr>
+                <tr><th>{{ __('Non-renewal Notice Due') }}</th><td>{{ $employee->noticeDueDate()?->toDateString() ?? '-' }}@if($employee->contract_end_date) <span class="small">({{ __(':days days before contract end', ['days' => config('seera.hr_reminders.notice_days', 60)]) }})</span>@endif</td></tr>
                 <tr><th>{{ __('Classification') }}</th><td><span class="badge blue">{{ $employee->employee_classification }}</span></td></tr>
                 <tr><th>{{ __('Contract') }}</th><td>{{ $employee->contract_type }} ({{ $contract['contract_start'] ?? '-' }} → {{ $contract['contract_end'] ?? 'Open' }}) <x-admin.status-badge :status="$contract['contract_status']"/></td></tr>
                 <tr><th>{{ __('Annual Leave Entitlement') }}</th><td>{{ $leaveBalance['entitlement'] }} days</td></tr>
@@ -91,6 +93,7 @@
                     <tr><th>{{ __('IQAMA Number') }}</th><td>{{ $employee->iqama_number ?? '-' }}</td></tr>
                     <tr><th>{{ __('IQAMA Expiry') }}</th><td>{{ $employee->iqama_expiry_date?->toDateString() ?? '-' }} <x-admin.status-badge :status="$contract['iqama_status']"/></td></tr>
                     <tr><th>{{ __('Passport') }}</th><td>{{ $employee->passport_number ?? '-' }} · {{ $employee->passport_expiry_date?->toDateString() ?? '-' }} <x-admin.status-badge :status="$contract['passport_status']"/></td></tr>
+                    <tr><th>{{ __('Work Permit') }}</th><td>{{ $employee->work_permit_number ?? '-' }} · {{ $employee->work_permit_expiry_date?->toDateString() ?? '-' }} <x-admin.status-badge :status="\App\Models\Employee::expiryStatus($employee->work_permit_expiry_date?->toDateString())"/></td></tr>
                     <tr><th>{{ __('Medical Insurance') }}</th><td>{{ $employee->insurance_number ?? '-' }} · {{ $employee->insurance_expiry_date?->toDateString() ?? '-' }} <x-admin.status-badge :status="$contract['insurance_status']"/></td></tr>
                     <tr><th>{{ __('Driving License') }}</th><td>{{ $employee->driving_license_number ?? '-' }} · {{ $employee->driving_license_expiry_date?->toDateString() ?? '-' }}</td></tr>
                     <tr><th>{{ __('workspace.hr_documents_summary') }}</th><td>{{ __('workspace.hr_documents_counts', ['total' => $contract['documents_total'], 'expiring' => $contract['documents_expiring'], 'expired' => $contract['documents_expired']]) }}</td></tr>
@@ -148,11 +151,37 @@
         </tbody>
     </x-admin.data-table>
 
+    {{-- Exit / re-entry visas (client request, December 2026) --}}
+    <x-admin.data-table :title="__('Exit / Re-entry Visas')" :subtitle="__('Reminders start half the visa length before expiry, at most :cap days before.', ['cap' => config('seera.hr_reminders.visa_alert_cap_days', 30)])" id="visas">
+        <x-slot:headerActions>
+            @if(auth()->user()->hasPermission('HR', 'edit'))<a class="btn sm outline" href="{{ route('admin.hr.employees.edit', $employee) }}#visas">{{ __('Manage visas') }}</a>@endif
+        </x-slot:headerActions>
+        <thead>
+            <tr><th>{{ __('Visa Type') }}</th><th>{{ __('Duration (days)') }}</th><th>{{ __('Start') }}</th><th>{{ __('End') }}</th><th>{{ __('Alert From') }}</th><th>{{ __('Visa Number') }}</th><th>{{ __('Status') }}</th></tr>
+        </thead>
+        <tbody>
+            @forelse ($employee->visas()->latest('end_date')->latest('id')->get() as $visa)
+                <tr>
+                    <td>{{ __(\App\Models\EmployeeVisa::typeLabel($visa->visa_type)) }}</td>
+                    <td>{{ $visa->duration_days }}</td>
+                    <td>{{ $visa->start_date?->toDateString() }}</td>
+                    <td>{{ $visa->end_date?->toDateString() }}</td>
+                    <td>{{ $visa->alertDate()?->toDateString() }}</td>
+                    <td>{{ $visa->visa_number ?? '-' }}</td>
+                    <td><x-admin.status-badge :status="$visa->status"/></td>
+                </tr>
+            @empty
+                <tr><td colspan="7" class="table-empty">{{ __('No exit / re-entry visas recorded.') }}</td></tr>
+            @endforelse
+        </tbody>
+    </x-admin.data-table>
+
     {{-- Attendance --}}
     @if($canViewAttendance)
         <x-admin.data-table :title="__('workspace.hr_attendance')" :subtitle="__('workspace.hr_attendance_help')" id="attendance">
             <x-slot:headerActions>
                 @if($links['attendance_create'])<a class="btn sm primary" href="{{ $links['attendance_create'] }}">{{ __('workspace.hr_add_attendance') }}</a>@endif
+                <a class="btn sm outline" href="{{ route('admin.hr.attendance.sheet', [$employee, 'month' => now()->format('Y-m')]) }}">{{ __('Monthly sheet') }}</a>
                 <a class="btn sm outline" href="{{ $links['attendance_all'] }}">{{ __('workspace.hr_view_register') }}</a>
             </x-slot:headerActions>
             <thead>

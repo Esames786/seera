@@ -23,7 +23,9 @@
                     <div class="small">{{ $notice->created_at?->format('Y-m-d H:i') }} · {{ $notice->read_at ? __('notifications_ui.read') : __('notifications_ui.unread') }}</div>
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-                    @if($notice->type === \App\Notifications\CustomerOverdueNotification::class)
+                    @if($notice->type === \App\Notifications\HrDateNotification::class)
+                        @if(auth()->user()->hasPermission('HR', 'view'))<a class="btn sm outline" href="{{ route('admin.hr.employees.show', $data['source_id']) }}">{{ __('notifications_ui.view_employee') }}</a>@endif
+                    @elseif($notice->type === \App\Notifications\CustomerOverdueNotification::class)
                         <a class="btn sm outline" href="{{ route('admin.accounting.accounts-receivable.show', $data['source_id']) }}">{{ __('notifications_ui.view_invoice') }}</a>
                     @elseif(\App\Http\Middleware\EnsureUserHasPermission::canViewAnyOf(auth()->user(), \App\Http\Middleware\EnsureUserHasPermission::ANY_OF['my-approvals.index']))
                         <a class="btn sm outline" href="{{ route('admin.my-approvals.index') }}">{{ __('notifications_ui.view_approvals') }}</a>

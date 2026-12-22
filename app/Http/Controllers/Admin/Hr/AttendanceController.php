@@ -17,6 +17,24 @@ use Illuminate\View\View;
 
 class AttendanceController extends Controller
 {
+    /** Monthly attendance sheet of one employee (client request, 22 December 2026): days, hours, totals. */
+    public function sheet(Request $request, Employee $employee): View
+    {
+        $request->validate(['month' => ['nullable', 'date_format:Y-m']]);
+        $from = $request->filled('month') ? \Illuminate\Support\Carbon::createFromFormat('Y-m', $request->string('month'))->startOfMonth() : now()->startOfMonth();
+        $to = $from->copy()->endOfMonth();
+        $records = $employee->attendanceRecords()->with('shift')
+            ->whereDate('attendance_date', '>=', $from->toDateString())->whereDate('attendance_date', '<=', $to->toDateString())
+            ->orderBy('attendance_date')->orderBy('id')->get()->keyBy(fn (AttendanceRecord $record) => $record->attendance_date->toDateString());
+        $days = collect(\Carbon\CarbonPeriod::create($from, $to)->toArray())->map(fn ($day) => \Illuminate\Support\Carbon::instance($day));
+
+        return view('admin.hr.attendance.sheet', [
+            'employee' => $employee->load('department'),
+            'from' => $from, 'to' => $to, 'days' => $days, 'records' => $records,
+            'summary' => AttendanceRecord::summarize($records->values()),
+        ]);
+    }
+
     public function index(Request $request): View
     {
         $records = AttendanceRecord::with(['employee.department', 'project', 'site', 'shift'])

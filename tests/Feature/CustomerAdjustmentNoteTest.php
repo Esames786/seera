@@ -323,8 +323,8 @@ class CustomerAdjustmentNoteTest extends TestCase
     public function test_sealed_vat_period_blocks_posting_a_note_dated_inside_it(): void
     {
         $invoice = $this->invoice();
-        $period = VatPeriod::create(['period_name' => 'Sealed', 'start_date' => now()->subMonths(2)->startOfMonth()->toDateString(), 'end_date' => now()->subMonths(2)->endOfMonth()->toDateString(), 'status' => 'finalized']);
-        $note = $this->draft($invoice, 'credit', $this->creditLines($invoice, 1), ['note_date' => now()->subMonths(2)->startOfMonth()->addDays(3)->toDateString()]);
+        $period = VatPeriod::create(['period_name' => 'Sealed', 'start_date' => now()->subYears(3)->startOfMonth()->toDateString(), 'end_date' => now()->subYears(3)->endOfMonth()->toDateString(), 'status' => 'finalized']);
+        $note = $this->draft($invoice, 'credit', $this->creditLines($invoice, 1), ['note_date' => now()->subYears(3)->startOfMonth()->addDays(3)->toDateString()]);
         try {
             $this->notes()->post($note, $this->admin());
             $this->fail('sealed period');

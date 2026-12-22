@@ -42,7 +42,7 @@ const dictionary={
     values:'Fields actually filled / selected',field:'Field',value:'Training value',remaining:'Still required before a real save',buttons:'Visible actions (not executed)',route:'Screen route',screen:'Real screenshot',purpose:'What to do next',
     notAll:'These examples illustrate fields; they are not necessarily complete valid submissions. Replace training addresses and identifiers with verified business data and review remaining required inputs. Never reuse the training account or examples in production.',
     limits:'Coverage and acceptance limits',limitText:'GPS/device permissions, offline sync, bank-file acceptance, live payment, financial approval, credit/refund execution and ZATCA submissions were not exercised. Other-language labels remaining on captured Arabic screens reflect the actual application snapshot; the guide does not translate or certify the entire ERP UI.',
-    mobile:'Mobile examples (390px)',empty:'No fields changed; read-only review of synthetic fixture records.',footer:'Captured 2 November 2026 · Core-based training snapshot · No production access'
+    mobile:'Mobile examples (390px)',empty:'No fields changed; read-only review of synthetic fixture records.',footer:'Captured 22 December 2026 · Core-based training snapshot · No production access'
   },
   ar:{title:'سيرا ERP — دليل التدريب المصور',home:'الرئيسية',manual:'دليل النظام الكامل',other:'English',
     intro:'لقطات فعلية من التطبيق باستخدام قاعدة تدريب معزولة ومهيأة من الصفر. جميع الأشخاص والشركات والأرصدة والمعاملات المعروضة افتراضية. تعديلات النماذج غير محفوظة، وصفحات العرض تحتوي سجلات تدريب محملة مسبقاً.',
@@ -60,7 +60,7 @@ const dictionary={
     values:'الحقول المعبأة أو المختارة فعلياً',field:'الحقل',value:'قيمة التدريب',remaining:'متطلبات متبقية قبل الحفظ الفعلي',buttons:'الإجراءات الظاهرة — لم تنفذ',route:'مسار الشاشة',screen:'لقطة فعلية',purpose:'الخطوة التالية',
     notAll:'الأمثلة توضيحية وقد لا تمثل طلبات مكتملة صالحة للحفظ. استبدل عناوين التدريب والمعرفات ببيانات أعمال معتمدة وراجع الحقول الإلزامية المتبقية. لا تستخدم حساب التدريب أو الأمثلة في الإنتاج.',
     limits:'حدود التغطية والقبول',limitText:'لم تختبر صلاحيات أجهزة تحديد الموقع أو وضع عدم الاتصال أو اعتماد ملف البنك أو الدفع الفعلي أو الاعتماد المالي أو تنفيذ الإشعارات والتخصيص والاسترداد أو الإرسال للهيئة. الكلمات غير العربية المتبقية في اللقطات تعكس التطبيق الفعلي؛ الدليل لا يترجم كامل النظام ولا يعتمد لغته.',
-    mobile:'أمثلة الهاتف — ٣٩٠ بكسل',empty:'لم تعدل حقول؛ مراجعة سجلات التدريب للقراءة فقط.',footer:'التصوير في ٢ نوفمبر ٢٠٢٦ · لقطة تدريب من الإصدار الأساسي · دون وصول للإنتاج'
+    mobile:'أمثلة الهاتف — ٣٩٠ بكسل',empty:'لم تعدل حقول؛ مراجعة سجلات التدريب للقراءة فقط.',footer:'التصوير في ٢٢ ديسمبر ٢٠٢٦ · لقطة تدريب من الإصدار الأساسي · دون وصول للإنتاج'
   }
 };
 function render(lang,captures,source) {
@@ -90,7 +90,7 @@ if(process.argv.includes('--render-reviewed')){
     if(hash!==capture.sha256)throw new Error('Screenshot hash differs: '+capture.image);
   }
   for(const lang of ['en','ar'])fs.writeFileSync(path.join(OUT,lang==='en'?'VISUAL-EXAMPLES.html':'VISUAL-EXAMPLES-AR.html'),render(lang,reviewed.captures,reviewed.source));
-  console.log('Both guide editions rendered from 94 hash-verified screenshots; no browser or database operation.');
+  console.log('Both guide editions rendered from 100 hash-verified screenshots; no browser or database operation.');
 }else (async()=>{
   fs.mkdirSync(IMAGES,{recursive:true}); fs.mkdirSync(EVIDENCE,{recursive:true});
   const attestation=await (await fetch(BASE+'/__guide_fixture_attestation')).json();
@@ -126,6 +126,7 @@ if(process.argv.includes('--render-reviewed')){
         const response=await page.goto(BASE+scene.href,{waitUntil:'load',timeout:60000});
         check(lang+' '+scene.slug+' route',response?.status()===200 && new URL(page.url()).pathname===new URL(BASE+scene.href).pathname);
         await page.locator('.page').waitFor(); await page.evaluate(()=>document.fonts.ready);
+        if(scene.ready){await page.locator(scene.ready).first().waitFor({timeout:30000});}
         check(lang+' '+scene.slug+' document direction',await page.locator('html').getAttribute('dir')===(lang==='ar'?'rtl':'ltr'));
         const values=[];
         for(const [name,value] of Object.entries(scene.select)){

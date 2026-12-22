@@ -5,6 +5,7 @@ namespace App\Services\Notifications;
 use App\Models\User;
 use App\Notifications\ApprovalActionNotification;
 use App\Notifications\CustomerOverdueNotification;
+use App\Notifications\HrDateNotification;
 use App\Services\Approvals\ApprovalRuntimeService;
 use App\Services\UserAccessScopeService;
 use Illuminate\Notifications\DatabaseNotification;
@@ -14,7 +15,7 @@ class NotificationAccess
 {
     public const HISTORY_LIMIT = 300;
 
-    public const TYPES = [ApprovalActionNotification::class, CustomerOverdueNotification::class];
+    public const TYPES = [ApprovalActionNotification::class, CustomerOverdueNotification::class, HrDateNotification::class];
 
     /**
      * Never trust a persisted notification as current permission to see a record.
@@ -42,6 +43,10 @@ class NotificationAccess
                 return false;
             }
 
+            if ($notice->type === HrDateNotification::class) {
+                return ($data['source_type'] ?? null) === 'employee' && in_array($data['event'] ?? null, HrDateReminders::EVENTS, true);
+            }
+
             return $notice->type === CustomerOverdueNotification::class
                 ? ($data['source_type'] ?? null) === 'customer_invoice' && ($data['event'] ?? null) === 'overdue'
                 : in_array($data['source_type'] ?? null, ['purchase_request', 'site_expense', 'supplier_bill'], true)
@@ -50,6 +55,13 @@ class NotificationAccess
         $allowed = [];
         $modules = [];
         foreach ($valid->groupBy(fn ($notice) => $notice->data['source_type']) as $type => $notices) {
+            if ($type === 'employee') {
+                $modules[$type] = 'HR';
+                $ids = $notices->map(fn ($notice) => (int) $notice->data['source_id'])->unique()->all();
+                $allowed[$type] = array_fill_keys(app(HrDateReminders::class)->visibleEmployeeIds($actor, $ids), true);
+
+                continue;
+            }
             if ($type === 'customer_invoice') {
                 $reminders = app(CustomerOverdueReminders::class);
                 if (! $reminders->canReceive($actor)) {

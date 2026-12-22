@@ -26,6 +26,8 @@
     <div class="card-grid">
         <x-admin.metric-card color="red" :value="$expiringIqamas" label="Expiring IQAMAs (60 days)"/>
         <x-admin.metric-card color="red" :value="$expiringDocuments" label="Expiring Documents (60 days)"/>
+        <x-admin.metric-card color="red" :value="$expiringWorkPermits" label="Expiring Work Permits (60 days)"/>
+        <x-admin.metric-card color="yellow" :value="$expiringVisas" label="Expiring Visas (60 days)"/>
         @if($canViewPayroll)<x-admin.metric-card color="yellow" :value="$pendingEosb" label="Pending EOSB"/>@endif
         @if($canViewAttendance)<x-admin.metric-card color="red" :value="$absentToday" label="Absent Today"/>@endif
     </div>
@@ -89,6 +91,25 @@
             </x-admin.data-table>
         </div>
     </div>
+
+    <x-admin.data-table title="Upcoming HR Dates (60 days)" subtitle="Probation ends, non-renewal notice dates, work permit and exit / re-entry visa expiries" id="hr-dates">
+        <thead>
+            <tr><th>{{ __('Item') }}</th><th>{{ __('Employee') }}</th><th>{{ __('Department') }}</th><th>{{ __('Date') }}</th><th>{{ __('Status') }}</th></tr>
+        </thead>
+        <tbody>
+            @forelse ($upcomingHrDates as $row)
+                <tr>
+                    <td>{{ __($row['item']) }}</td>
+                    <td><a href="{{ route('admin.hr.employees.show', $row['employee']) }}" style="color:var(--blue);font-weight:700">{{ $row['employee']->name }}</a></td>
+                    <td>{{ $row['employee']->department?->name ?? '-' }}</td>
+                    <td>{{ $row['date']->toDateString() }}</td>
+                    <td><x-admin.status-badge :status="\App\Models\Employee::expiryStatus($row['date']->toDateString())"/></td>
+                </tr>
+            @empty
+                <tr><td colspan="5" class="table-empty">{{ __('No HR dates due in the next 60 days.') }}</td></tr>
+            @endforelse
+        </tbody>
+    </x-admin.data-table>
 
     <x-admin.data-table title="Latest Leave Requests">
         <x-slot:headerActions>

@@ -60,6 +60,48 @@ class AttendanceRecord extends Model
         return $this->source === self::SOURCE_GPS_OFFLINE;
     }
 
+    /**
+     * Minutes worked: check-out minus check-in minus the shift break; a check-out earlier than
+     * the check-in is read as the next calendar day. Null when either time is missing.
+     */
+    public function workedMinutes(): ?int
+    {
+        if (! $this->check_in || ! $this->check_out) {
+            return null;
+        }
+        $toMinutes = function (string $time): int {
+            [$h, $m] = array_map('intval', array_pad(explode(':', $time), 2, 0));
+
+            return $h * 60 + $m;
+        };
+        $minutes = $toMinutes((string) $this->check_out) - $toMinutes((string) $this->check_in);
+        if ($minutes < 0) {
+            $minutes += 24 * 60;
+        }
+        $break = (int) ($this->shift?->break_minutes ?? 0);
+
+        return max(0, $minutes - min($break, $minutes));
+    }
+
+    /**
+     * Day and minute totals of a set of records (one employee, one period).
+     *
+     * @param  \Illuminate\Support\Collection<int, self>  $records
+     * @return array{present: int, late: int, absent: int, leave: int, half_day: int, recorded_days: int, late_minutes: int, overtime_minutes: int, worked_minutes: int}
+     */
+    public static function summarize(\Illuminate\Support\Collection $records): array
+    {
+        $count = fn (string $status) => $records->where('status', $status)->count();
+
+        return [
+            'present' => $count('present'), 'late' => $count('late'), 'absent' => $count('absent'), 'leave' => $count('leave'), 'half_day' => $count('half day'),
+            'recorded_days' => $records->pluck('attendance_date')->map(fn ($d) => $d?->toDateString())->filter()->unique()->count(),
+            'late_minutes' => (int) $records->sum('late_minutes'),
+            'overtime_minutes' => (int) $records->sum('overtime_minutes'),
+            'worked_minutes' => (int) $records->sum(fn (self $record) => $record->workedMinutes() ?? 0),
+        ];
+    }
+
     public function isOpenForCheckOut(): bool
     {
         return $this->isGpsRecord() && $this->check_in !== null && $this->check_out === null;

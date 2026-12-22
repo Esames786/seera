@@ -25,6 +25,22 @@ return [
         'minimum_days' => 1,
         'finance_roles' => ['FINANCE_MANAGER', 'ACCOUNTS_MANAGER', 'ACCOUNT_ASSISTANT'],
     ],
+    // HR date reminders (client request, December 2026): probation end, non-renewal notice,
+    // work permit and exit / re-entry visa expiry. In-app only; the operator enables delivery.
+    'hr_reminders' => [
+        'enabled' => (bool) env('SEERA_HR_REMINDERS_ENABLED', false),
+        // Probation length counted from the joining date when no end date is entered.
+        'probation_days' => (int) env('SEERA_HR_PROBATION_DAYS', 180),
+        'probation_alert_days' => (int) env('SEERA_HR_PROBATION_ALERT_DAYS', 14),
+        // The non-renewal notice is due this many days before the contract end date.
+        'notice_days' => (int) env('SEERA_HR_NOTICE_DAYS', 60),
+        'notice_alert_days' => (int) env('SEERA_HR_NOTICE_ALERT_DAYS', 7),
+        'work_permit_alert_days' => (int) env('SEERA_HR_WORK_PERMIT_ALERT_DAYS', 30),
+        // Visa alerts lead by half the visa length, never more than this many days.
+        'visa_alert_cap_days' => (int) env('SEERA_HR_VISA_ALERT_CAP_DAYS', 30),
+        // Also notify the employee's own linked account about their dates.
+        'notify_employee' => (bool) env('SEERA_HR_REMINDERS_NOTIFY_EMPLOYEE', true),
+    ],
     // Offline Mobile Sync, Phase 1. Conservative defaults, documented in the user
     // guide; no approved business policy existed, so the owner may tune these by env.
     'offline_sync' => [

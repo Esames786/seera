@@ -16,6 +16,8 @@
         <p class="help-box">{{ __('Review the final wage and service years. Saving creates a draft; approval is a separate action.') }}</p>
     @elseif($panel === 'account')
         <p class="help-box">{{ __('Identity and employment details come from this employee. Choose role and security settings explicitly.') }}</p>
+    @elseif($panel === 'visas')
+        <p class="help-box">{{ __('End date defaults to the start date plus the duration. The reminder starts half the visa length before expiry, at most :cap days before.', ['cap' => config('seera.hr_reminders.visa_alert_cap_days', 30)]) }}</p>
     @endif
     @if($canSave)
         <form method="POST" enctype="multipart/form-data" action="{{ route('admin.hr.employees.workspace.save', [$employee, $panel]) }}" data-related-save>
@@ -99,6 +101,7 @@
                                 'project_id' => $row->project?->name,
                                 'site_id' => $row->site?->name,
                                 'attendance_record_id' => $row->attendanceRecord?->attendance_date?->toDateString(),
+                                'visa_type' => $panel === 'visas' ? __(\App\Models\EmployeeVisa::typeLabel($row->visa_type)) : $row->visa_type,
                                 default => $row->{$column},
                             };
                         @endphp
@@ -110,7 +113,7 @@
                             @foreach(['approve', 'reject', 'delete'] as $action)
                                 @php
                                     $permittedAction = $action === 'delete'
-                                        ? in_array($panel, ['attendance', 'leaves', 'overtime', 'shifts', 'eosb'])
+                                        ? in_array($panel, ['attendance', 'leaves', 'overtime', 'shifts', 'eosb', 'visas'])
                                         : (in_array($panel, ['leaves', 'overtime', 'eosb']) && ($action !== 'reject' || $panel === 'leaves'));
                                 @endphp
                                 @if($permittedAction && auth()->user()->hasPermission($module, $action))

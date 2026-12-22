@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class EmployeeDocument extends Model
 {
     /** The standard types. The expiry summary on the employee record maps to these names. */
-    public const TYPES = ['IQAMA', 'Passport', 'Contract', 'Medical Insurance', 'Driving License', 'Other'];
+    public const TYPES = ['IQAMA', 'Passport', 'Work Permit', 'Exit / Re-entry Visa', 'Contract', 'Medical Insurance', 'Driving License', 'Other'];
 
     /**
      * Every type that can be chosen: the standard ones plus whatever the company

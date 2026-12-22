@@ -182,7 +182,8 @@ class EmployeeHrContextTest extends TestCase
     public function test_leave_section_uses_the_existing_balance_and_shows_only_this_employee(): void
     {
         $this->leave($this->employee, '2026-02-02', '2026-02-06', 'approved', 5);
-        $this->leave($this->employee, now()->addDays(10)->toDateString(), now()->addDays(12)->toDateString(), 'pending', 3);
+        // Mid-year dates keep the pending request inside the current calendar year whatever today's date is.
+        $this->leave($this->employee, now()->startOfYear()->addMonths(6)->toDateString(), now()->startOfYear()->addMonths(6)->addDays(2)->toDateString(), 'pending', 3);
         $this->leave($this->other, '2026-03-02', '2026-03-03', 'approved', 2);
         $expected = $this->employee->leaveBalance();
 
@@ -317,7 +318,8 @@ class EmployeeHrContextTest extends TestCase
     {
         $shift = Shift::create(['name' => 'Tower Night Shift', 'code' => 'HRC-NIGHT', 'start_time' => '19:00', 'end_time' => '04:00', 'status' => 'active']);
         $this->attendance($this->employee, now()->toDateString(), ['shift_id' => $shift->id, 'late_minutes' => 12]);
-        $this->leave($this->employee, now()->addDays(10)->toDateString(), now()->addDays(12)->toDateString(), 'pending', 3);
+        // Mid-year dates keep the pending request inside the current calendar year whatever today's date is.
+        $this->leave($this->employee, now()->startOfYear()->addMonths(6)->toDateString(), now()->startOfYear()->addMonths(6)->addDays(2)->toDateString(), 'pending', 3);
         $this->payroll($this->employee, 8);
 
         $panel = fn (string $key) => $this->actingAs($this->admin())->getJson(route('admin.hr.employees.workspace.panel', [$this->employee, $key]))->assertOk()->json('html');

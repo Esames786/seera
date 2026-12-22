@@ -357,6 +357,9 @@ class EmployeeController extends Controller
             // (client feedback FR-01). The end date may still be in the future.
             'contract_start_date' => ['nullable', 'date', 'before_or_equal:today'],
             'contract_end_date' => ['nullable', 'date', 'after_or_equal:contract_start_date'],
+            'probation_end_date' => ['nullable', 'date'],
+            'work_permit_number' => ['nullable', 'string', 'max:50'],
+            'work_permit_expiry_date' => ['nullable', 'date'],
             'annual_leave_entitlement' => ['nullable', 'integer', 'min:0', 'max:365'],
             'iqama_number' => ['nullable', 'string', 'max:50'],
             'iqama_expiry_date' => ['nullable', 'date'],

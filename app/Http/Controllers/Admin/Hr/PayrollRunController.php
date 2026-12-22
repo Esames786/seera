@@ -403,9 +403,10 @@ class PayrollRunController extends Controller
             ->whereDate('overtime_date', '<=', $run->period_end)
             ->sum('amount');
 
-        $attendance = $employee->attendanceRecords()
+        $attendance = $employee->attendanceRecords()->with('shift')
             ->whereDate('attendance_date', '>=', $run->period_start)
-            ->whereDate('attendance_date', '<=', $run->period_end);
+            ->whereDate('attendance_date', '<=', $run->period_end)->get();
+        $totals = \App\Models\AttendanceRecord::summarize($attendance);
 
         $gross = $basic + $allowances + $overtime;
 
@@ -417,8 +418,13 @@ class PayrollRunController extends Controller
             'total_deductions' => round($deductions, 2),
             'gross_amount' => round($gross, 2),
             'net_amount' => round($gross - $deductions, 2),
-            'present_days' => (clone $attendance)->whereIn('status', ['present', 'late'])->count(),
-            'leave_days' => (clone $attendance)->where('status', 'leave')->count(),
+            'present_days' => $totals['present'] + $totals['late'],
+            'leave_days' => $totals['leave'],
+            // Attendance totals of the period, for the sheet and review only (client request, December 2026); pay rules are unchanged.
+            'absent_days' => $totals['absent'],
+            'late_minutes' => $totals['late_minutes'],
+            'worked_minutes' => $totals['worked_minutes'],
+            'attendance_overtime_minutes' => $totals['overtime_minutes'],
             'remarks' => $structure ? null : 'No salary structure - the employee profile basic salary and allowances were used.',
         ];
     }

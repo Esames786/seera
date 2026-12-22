@@ -26,7 +26,7 @@ Every business document and posting: journal entries and lines, customer invoice
 | --- | --- | --- |
 | `customers` | `customer_contacts`, `customers` | |
 | `suppliers` | `suppliers` | |
-| `employees` | `employees`, `employee_documents`, `employee_shift_assignments`, `salary_structures`, `salary_structure_items` | Keeping employees keeps their documents, shifts and salary structures; payroll runs still go |
+| `employees` | `employees`, `employee_visas`, `employee_documents`, `employee_shift_assignments`, `salary_structures`, `salary_structure_items` | Keeping employees keeps their documents, shifts and salary structures; payroll runs still go |
 | `projects` | `projects`, `sites` | Users linked to a removed project / site are unlinked (their accounts stay) |
 | `inventory` | `items`, `warehouses` | Requires `--keep=projects` (warehouses belong to projects and sites) |
 | `equipment` | `equipment_assets` | Operator / project links are cleared when those groups are removed |

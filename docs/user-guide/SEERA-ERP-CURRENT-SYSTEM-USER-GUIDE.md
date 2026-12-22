@@ -3,7 +3,7 @@
 
 | | |
 |---|---|
-| **Version** | 1.23 (10 November 2026, client entry and permissions update) |
+| **Version** | 1.24 (22 December 2026, HR dates, exit / re-entry visas and attendance sheet) |
 | **System state** | Latest guide supplement: 10 November 2026 client-feedback candidate (photos, documents, party-code preview, annual-balance clarification, My Leave and individual permissions). See the November instructions and issue/fix table below. These changes await deployment and client acceptance. Earlier release history follows: Feature branch `feature/seera-connected-workspaces-2026-09-23`, 24 October 2026. ZATCA production-readiness gate: bilingual printable Customer Invoice (FIN-AR-011) sharing the note print layout, with the stored ZATCA QR drawn as a scannable code; certificate-expiry readiness check; production controls verified by tests; Finance VAT-rounding decision document and production-readiness checklist prepared; official SDK still NOT RUN (portal access), company simulation NOT RUN (owner inputs), production NOT ONBOARDED. Earlier, 23 October 2026. Customer Credit Resolution Phase 1 (chapter 9, FIN-AR-010, WF-028): the unapplied credit of a posted credit note is applied to another open invoice of the same customer (AR sub-ledger only, no journal) or refunded from bank / cash (Dr Accounts Receivable, Cr bank / cash), partially and repeatedly, with controlled reversals; no revenue, VAT or ZATCA effect; Customer Credits register, net customer position. Earlier, 22 October 2026. Customer Credit / Debit Notes Phase 1 (chapter 9, FIN-AR-006 … 009, WF-027): AR correction documents against posted customer invoices with their own journal, signed VAT correction, balance application, immutable snapshots, bilingual print view and ZATCA 381 / 383 e-documents on the shared chain; standard and simplified credit and debit notes CLEARED / REPORTED on the ZATCA Developer Portal sandbox on 22 October 2026 (SDK still NOT RUN, production NOT ONBOARDED). Earlier, 17 October 2026. ZATCA e-invoicing Phase 2, sprint 1 and official-validation gate (chapter 14): compliant UBL XML, local validation, cryptographic stamp, Phase-2 QR, hash chain, explicit sandbox / simulation / production environments, owner-controlled onboarding, clearance and reporting client with a truthful state machine (FIN-ZAT-001 … 003, WF-026); ZATCA sandbox submission, SDK validation and production onboarding NOT RUN / NOT YET OPERATIONAL. Earlier, 15 October 2026. Offline Mobile Sync Foundation Phase 1 (chapter 23): GPS check-in / check-out and site expense entry can be captured without a connection and synchronised later through server-validated, replay-safe receipts (MOB-001, WF-025). Earlier state, 12 October 2026: Wave 2 Batches A/B add connected User, Site, Item and Warehouse View/Manage workspaces; Batch C makes the Customer Invoice View a read-only finance document workspace (customer, project, VAT, accounting, receipts, balance / ageing, local e-invoice record, activity, return-to-context); Batch D makes the Employee View an employee-centred HR context page (contract / IQAMA summary, attendance, leave balance, overtime, salary, payroll and activity, each by permission, with register links and return-to-context). GPS Attendance + Geofence Runtime Phase 1 (online mobile web) adds location-validated check-in / check-out for the signed-in employee's own site (HR-ATT-004, WF-020). Payroll → GL Phase 1 (10 October 2026) posts approved payroll runs through the Finance-configured Payroll posting rule (salary expense per employee, payroll payable, deductions), adds the accounting state with Post / Retry / Reverse on the run and a printable payslip (HR-PAY-005, WF-021). Payroll Phase 2 (11 October 2026) adds the salary payment of a posted run from a bank / cash account (Dr payroll payable, Cr bank / cash) with replay protection and reversal, a generic bank transfer export frozen at generation, IBAN validation and masking (WF-022). The Project BOQ / Detailed Budget Engine Phase 1 (11 October 2026) adds budget versions and BOQ lines per project, Set as Current / revisions and Budget vs Actual on the posted ledger (MST-PRJ-006 / 007, WF-023). Equipment & Vehicles Phase 1 (12 October 2026) adds the asset register, project / site assignment history, fuel logs, maintenance records, private documents and Finance posting of equipment cost into the project ledger (EQP-001 … 004, WF-024). Offline attendance, an official Saudi WPS / Mudad file, GOSI, live GPS tracking, budget approval runtime and project scheduling remain NOT YET OPERATIONAL. Approval Runtime supports Purchase Requests, Site Expenses and Supplier Bills. Project Phase B remains PARTIAL beyond expenses. Other modules retain their existing approval behavior. This describes code, not production deployment. |
 | **Prepared** | 17 October 2026 |
 | **Status** | Current implemented system only. Planned features are not described as available. |
@@ -780,6 +780,8 @@ HR — view.
 What you see:
 Cards (Total Employees, Active Employees, Present Today, Late Today, Absent Today, On Leave Today, Pending Leaves, Pending Overtime, Expiring IQAMAs (60 days), Expiring Documents (60 days), Pending EOSB); tables Today's Attendance Summary, Pending HR Approvals, IQAMA Expiring Soon, Latest Leave Requests; buttons + Manual Attendance, + Add Employee, Open Attendance, Open (per queue), View All.
 
+December 2026 additions: two more cards, **Expiring Work Permits (60 days)** and **Expiring Visas (60 days)**, and the table **Upcoming HR Dates (60 days)**: probation ends, non-renewal notice dates (contract end minus 60 days), work permit expiries and exit / re-entry visa expiries due in the next 60 days (dates up to 30 days past stay listed), each linking to the employee. The same dates arrive as reminders in the notification bell when the operator has enabled HR date reminders.
+
 Important:
 The attendance summary is for today only. There is no monthly attendance report yet (chapter 20).
 
@@ -888,9 +890,10 @@ A persistent header: employee code and name, status, designation, project / site
 
 | Section | What it shows | Actions (each by its own permission) |
 |---|---|---|
-| Overview | Employment Information (with contract status and annual entitlement), Contract & IQAMA (contact, IQAMA, passport, insurance and driving-license numbers with validity, documents on file / expiring / expired), Payroll Information (Payroll view) | — |
+| Overview | Employment Information (with contract status, annual entitlement, **Probation End** and **Non-renewal Notice Due**, December 2026), Contract & IQAMA (contact, IQAMA, passport, **Work Permit**, insurance and driving-license numbers with validity, documents on file / expiring / expired), Payroll Information (Payroll view) | — |
 | Documents | Every document with issue, expiry, validity and private View / Download | + Attach Document (HR edit), View register (HR-DOC-001 filtered to this employee) |
-| Attendance | Latest 10 records: date, check in / out, shift, status, late and overtime minutes, project, site, source and the stored geo-fence label; paged | Add attendance (Attendance create; employee preselected), Edit (Attendance edit), View register (HR-ATT-001 filtered to this employee) |
+| Exit / Re-entry Visas | Every visa: type (single or multiple entry), duration, start, end, the date the reminder starts (half the visa length before expiry, at most 30 days), visa number and status | Manage visas (HR edit, opens the Visas panel of the workspace) |
+| Attendance | Latest 10 records: date, check in / out, shift, status, late and overtime minutes, project, site, source and the stored geo-fence label; paged; **Monthly sheet** opens HR-ATT-005 | Add attendance (Attendance create; employee preselected), Edit (Attendance edit), View register (HR-ATT-001 filtered to this employee) |
 | Leaves | Annual balance of the current year (entitlement, used, awaiting approval, remaining — the existing balance rule) and the latest 10 requests: type, from, to, days, status, reason, decided by; paged | Create leave (HR create; employee preselected), View (HR-LV-003), Edit (pending only; HR edit), View register (HR-LV-001 filtered) |
 | Overtime | Latest 10 records: date, hours, rate, amount (hours × rate as recorded), linked attendance date, status, reason; approved hours total; paged | Add overtime (Payroll create), Edit (pending only; Payroll edit), View register (HR-OT-001 filtered) |
 | Salary Structures | Every structure with basic, allowances, deductions, net and status; mismatch warning when the profile and the active structure differ | + New Structure From Profile (Payroll create), View register |
@@ -940,6 +943,8 @@ Important:
 - Salary Structures here create a new effective-dated structure; old structures and past payroll are never overwritten.
 - System Account creates or edits the login for this employee; identity fields come from the employee.
 
+December 2026 additions: the Employment section carries **Probation End** (blank = joining date plus 180 days; the HR dashboard and the notification bell remind HR 14 days before) and the related panels gain **Exit / Re-entry Visas** (type, duration 30 to 180 days, start, end, visa number, status, notes; the end date defaults to start plus duration and reminders start half the visa length before expiry, at most 30 days). The **Work Permit** number and expiry come from a document of type Work Permit, exactly like IQAMA and Passport, and are reminded 30 days before expiry. The non-renewal notice date is calculated from the contract end date minus 60 days and is never typed in.
+
 ### [HR-DOC-001] Employee Documents / IQAMA
 
 Web address: `https://seera.tech-brit.co.uk/admin/hr/documents`
@@ -976,6 +981,25 @@ Purpose:
 Record who was present, late or absent: by HR (manual entry) or by the employee from a phone (location-validated check-in / check-out).
 
 Status: **AVAILABLE** — manual entry (HR) and online mobile check-in / check-out with server-side geofence validation (HR-ATT-004). **Offline check-in / check-out with later synchronisation is AVAILABLE (Phase 1, chapter 23, WF-025).** Location-validated means the server compares the position the phone reports with the site's stored pin and radius; it is not tamper-proof (a compromised device can report a false position) and there is no device attestation.
+
+#### [HR-ATT-005] Attendance Sheet (monthly, per employee)
+
+Web address: `https://seera.tech-brit.co.uk/admin/hr/attendance/sheet/{employee}?month=YYYY-MM`
+
+Purpose:
+See one employee's whole month at a glance before preparing salary (client request, 22 December 2026): one row per calendar day with check-in, check-out, **hours worked** (check-out minus check-in minus the shift break; a check-out before the check-in is read as the next day), late and overtime minutes, status and source, plus the month totals (present, late, absent, leave days, hours worked, overtime hours, late minutes).
+
+Navigation:
+Employee View → Attendance → Monthly sheet; Attendance register filtered to an employee → Monthly sheet; Payroll Run → the Sheet link on an employee row (opens the run's month).
+
+Permission required:
+Attendance — view (the employee must be inside your record scope).
+
+What you see:
+Month selector with Previous / Next month, seven summary cards, the daily table with a totals row, Print.
+
+Important:
+The sheet is read-only. The same totals are stored on the payroll item of that period (present, leave, absent days; late, worked and overtime minutes) for reference only: salary amounts still follow the approved rule basic + allowances + approved overtime − deductions. Automatic deductions or hourly pay from these figures need a written policy decision first.
 
 #### [HR-ATT-004] Mobile Attendance (Check In / Check Out)
 

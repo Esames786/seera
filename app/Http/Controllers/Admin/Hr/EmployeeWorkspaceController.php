@@ -7,11 +7,13 @@ use App\Models\ActivityLog;
 use App\Models\AttendanceRecord;
 use App\Models\Employee;
 use App\Models\EmployeeShiftAssignment;
+use App\Models\EmployeeVisa;
 use App\Support\EmployeeWorkspacePanels as Panels;
 use App\Support\LinkedIdentityNavigation;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class EmployeeWorkspaceController extends Controller
@@ -64,7 +66,7 @@ class EmployeeWorkspaceController extends Controller
     private function saveLocked(Request $request, Employee $employee, string $panel): JsonResponse
     {
         $request->validate(['record_id' => ['nullable', 'integer'], '_save_action' => ['nullable', 'in:stay,next,close']]);
-        $this->authorizePanel($request, $panel, $panel === 'shifts' || $request->filled('record_id') ? 'edit' : 'create');
+        $this->authorizePanel($request, $panel, in_array($panel, ['shifts', 'visas'], true) || $request->filled('record_id') ? 'edit' : 'create');
         abort_if($panel === 'payroll-history', 403);
         abort_if($request->filled('employee_id') && $request->integer('employee_id') !== $employee->id, 403);
         $record = $request->filled('record_id') ? Panels::query($employee, $panel)->lockForUpdate()->findOrFail($request->integer('record_id')) : null;
@@ -73,6 +75,8 @@ class EmployeeWorkspaceController extends Controller
 
         if ($panel === 'shifts') {
             $this->saveShift($request, $employee, $record);
+        } elseif ($panel === 'visas') {
+            $this->saveVisa($request, $employee, $record);
         } else {
             $controller = app(Panels::PANELS[$panel][3]);
             if (in_array($panel, ['leaves', 'overtime'], true)) {
@@ -125,19 +129,43 @@ class EmployeeWorkspaceController extends Controller
         $model = Panels::query($employee, $panel)->lockForUpdate()->findOrFail($record);
         abort_unless(Panels::editable($panel, $model), 403);
         if ($action === 'delete') {
-            abort_unless(in_array($panel, ['attendance', 'leaves', 'overtime', 'eosb', 'shifts'], true), 403);
+            abort_unless(in_array($panel, ['attendance', 'leaves', 'overtime', 'eosb', 'shifts', 'visas'], true), 403);
         } else {
             abort_unless(in_array($panel, ['leaves', 'overtime', 'eosb'], true) && ($action !== 'reject' || $panel === 'leaves'), 403);
         }
         if ($panel === 'shifts') {
             $model->delete();
             ActivityLog::record($request, 'HR', 'Removed employee shift assignment', $employee->name);
+        } elseif ($panel === 'visas') {
+            $model->delete();
+            ActivityLog::record($request, 'HR', 'Removed employee exit / re-entry visa', $employee->name.' · '.$model->visa_number);
         } else {
             $method = $action === 'delete' ? 'destroy' : $action;
             app(Panels::PANELS[$panel][3])->{$method}($request, $model);
         }
 
         return response()->json(['message' => __('Action completed.')]);
+    }
+
+    /** Exit / re-entry visa: end date defaults to start + duration; alerts follow the visa length. */
+    private function saveVisa(Request $request, Employee $employee, ?EmployeeVisa $record): void
+    {
+        $data = $request->validate([
+            'visa_type' => ['required', Rule::in(EmployeeVisa::TYPES)],
+            'duration_days' => ['required', 'integer', Rule::in(EmployeeVisa::DURATIONS)],
+            'start_date' => ['required', 'date'],
+            'end_date' => ['nullable', 'date', 'after_or_equal:start_date'],
+            'visa_number' => ['nullable', 'string', 'max:60'],
+            'status' => ['required', Rule::in(EmployeeVisa::STATUSES)],
+            'notes' => ['nullable', 'string', 'max:2000'],
+        ]);
+        $data['end_date'] = $data['end_date'] ?? \Illuminate\Support\Carbon::parse($data['start_date'])->addDays((int) $data['duration_days'])->toDateString();
+        if ($record) {
+            $record->update($data);
+        } else {
+            $employee->visas()->create($data + ['created_by' => $request->user()->id]);
+        }
+        ActivityLog::record($request, 'HR', $record ? 'Updated employee exit / re-entry visa' : 'Added employee exit / re-entry visa', $employee->name.' · '.($data['visa_number'] ?? '-'));
     }
 
     private function saveShift(Request $request, Employee $employee, ?EmployeeShiftAssignment $record): void

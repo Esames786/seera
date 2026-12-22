@@ -11,6 +11,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Models\AttendanceRecord;
 use App\Models\Employee;
 use App\Models\EmployeeShiftAssignment;
+use App\Models\EmployeeVisa;
 use App\Models\EndOfServiceRecord;
 use App\Models\LeaveRequest;
 use App\Models\LeaveType;
@@ -36,6 +37,7 @@ class EmployeeWorkspacePanels implements \App\Support\Workspace\WorkspacePanels
         'leaves' => ['Leaves', 'HR', LeaveRequest::class, LeaveRequestController::class],
         'overtime' => ['Overtime', 'Payroll', OvertimeRecord::class, OvertimeController::class],
         'shifts' => ['Shift Assignments', 'HR', EmployeeShiftAssignment::class, null],
+        'visas' => ['Exit / Re-entry Visas', 'HR', EmployeeVisa::class, null],
         'eosb' => ['End of Service', 'Payroll', EndOfServiceRecord::class, EndOfServiceController::class],
         'payroll-history' => ['Payroll History', 'Payroll', PayrollRunItem::class, null],
         'account' => ['System Account', 'Users', User::class, UserController::class],
@@ -125,6 +127,14 @@ class EmployeeWorkspacePanels implements \App\Support\Workspace\WorkspacePanels
             $add('effective_from', 'date', today()->toDateString(), required: true);
             $add('effective_to', 'date');
             $add('status', 'select', 'active', $choices(['active', 'inactive']), true);
+        } elseif ($panel === 'visas') {
+            $add('visa_type', 'select', 'multiple', ['single' => 'Single entry', 'multiple' => 'Multiple entry'], true);
+            $add('duration_days', 'select', 90, array_combine(EmployeeVisa::DURATIONS, array_map(fn ($d) => $d.' days', EmployeeVisa::DURATIONS)), true);
+            $add('start_date', 'date', today()->toDateString(), required: true);
+            $add('end_date', 'date');
+            $add('visa_number');
+            $add('status', 'select', 'active', $choices(EmployeeVisa::STATUSES), true);
+            $add('notes', 'textarea');
         } elseif ($panel === 'eosb') {
             $add('termination_date', 'date', today()->toDateString(), required: true);
             $add('termination_reason', 'select', 'termination', GratuityCalculator::reasonLabels(), true);
@@ -163,6 +173,7 @@ class EmployeeWorkspacePanels implements \App\Support\Workspace\WorkspacePanels
             'leaves' => ['leave_type_id', 'start_date', 'end_date', 'total_days', 'reason', 'status'],
             'overtime' => ['overtime_date', 'attendance_record_id', 'hours', 'rate', 'amount', 'status'],
             'shifts' => ['shift_id', 'effective_from', 'effective_to', 'status'],
+            'visas' => ['visa_type', 'duration_days', 'start_date', 'end_date', 'alert_date', 'visa_number', 'status'],
             'eosb' => ['termination_date', 'service_years', 'eosb_amount', 'final_amount', 'status'],
             'payroll-history' => ['payroll_run_id', 'period', 'basic_salary', 'total_allowances', 'overtime_amount', 'total_deductions', 'net_amount', 'run_status'],
             'account' => ['name', 'email', 'username', 'language', 'status'],
@@ -178,6 +189,7 @@ class EmployeeWorkspacePanels implements \App\Support\Workspace\WorkspacePanels
             'late_minutes' => 'Late (min)', 'overtime_minutes' => 'Overtime (min)',
             'last_basic_salary' => 'Final Wage (SAR)', 'eosb_amount' => 'EOSB Amount',
             'total_days_override' => 'Day Calculation', 'is_paid' => 'Paid Leave',
+            'visa_type' => 'Visa Type', 'duration_days' => 'Duration (days)', 'visa_number' => 'Visa Number', 'alert_date' => 'Alert From',
             default => Str::headline($name),
         };
     }

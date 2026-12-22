@@ -240,6 +240,7 @@
         </div>
         <div><label for="contract_start_date">{{ __('Contract Start') }}</label><input id="contract_start_date" name="contract_start_date" type="date" class="input" max="{{ now()->toDateString() }}" value="{{ old('contract_start_date', $employee?->contract_start_date?->toDateString()) }}"/>@error('contract_start_date')<div class="field-error">{{ $message }}</div>@enderror</div>
         <div><label for="contract_end_date">{{ __('Contract End') }}</label><input id="contract_end_date" name="contract_end_date" type="date" class="input" value="{{ old('contract_end_date', $employee?->contract_end_date?->toDateString()) }}"/></div>
+        <div><label for="probation_end_date">{{ __('Probation End') }}</label><input id="probation_end_date" name="probation_end_date" type="date" class="input" value="{{ old('probation_end_date', $employee?->probation_end_date?->toDateString()) }}"/><div class="small" style="margin-top:4px">{{ __('Blank = joining date plus :days days.', ['days' => config('seera.hr_reminders.probation_days', 180)]) }}</div></div>
         <div>
             <label for="annual_leave_entitlement">{{ __('Annual Leave Entitlement (days / year)') }}</label>
             <input id="annual_leave_entitlement" name="annual_leave_entitlement" type="number" min="0" max="365" class="input" value="{{ old('annual_leave_entitlement', $employee?->annual_leave_entitlement ?? 21) }}"/>

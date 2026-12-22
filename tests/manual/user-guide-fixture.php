@@ -63,7 +63,21 @@ $project->update(['name' => 'Training Warehouse Renovation', 'code' => 'PRJ-TRAI
 $site = App\Models\Site::where('project_id', $project->id)->firstOrFail();
 $site->update(['name' => 'Training Main Site']);
 $employee = App\Models\Employee::firstOrFail();
-$employee->update(['first_name' => 'Ahmed', 'last_name' => 'Training', 'email' => 'employee@example.test']);
+$employee->update(['first_name' => 'Ahmed', 'last_name' => 'Training', 'email' => 'employee@example.test',
+    'joining_date' => now()->subDays(150)->toDateString(), 'probation_end_date' => now()->addDays(30)->toDateString(),
+    'contract_end_date' => now()->addDays(75)->toDateString(), 'work_permit_number' => 'WP-TRAIN-01', 'work_permit_expiry_date' => now()->addDays(45)->toDateString()]);
+$employee->visas()->create(['visa_type' => 'multiple', 'duration_days' => 90, 'start_date' => now()->subDays(20)->toDateString(),
+    'end_date' => now()->addDays(70)->toDateString(), 'visa_number' => 'EV-TRAIN-2026', 'status' => 'active', 'notes' => 'Training visa, fictional.']);
+$trainingShift = App\Models\Shift::first();
+foreach (range(1, 12) as $dayOffset) {
+    $day = now()->startOfMonth()->addDays($dayOffset - 1);
+    if ($day->isFriday() || $day->gt(now())) continue;
+    $employee->attendanceRecords()->updateOrCreate(['attendance_date' => $day->toDateString()], [
+        'shift_id' => $trainingShift?->id, 'project_id' => $project->id, 'site_id' => $site->id,
+        'check_in' => $dayOffset % 4 === 0 ? '08:40:00' : '08:00:00', 'check_out' => $dayOffset % 5 === 0 ? '22:00:00' : '17:00:00',
+        'late_minutes' => $dayOffset % 4 === 0 ? 40 : 0, 'overtime_minutes' => $dayOffset % 5 === 0 ? 300 : 0,
+        'status' => $dayOffset % 4 === 0 ? 'late' : 'present', 'source' => 'manual', 'geofence_status' => 'unknown']);
+}
 App\Models\CompanyProfile::first()?->update(['name' => 'SEERA Training Company', 'name_ar' => 'شركة سيرا للتدريب', 'email' => 'company@example.test', 'website' => null, 'logo_path' => null]);
 $manifest = ['synthetic' => true, 'id' => basename($root), 'source' => trim(shell_exec('git rev-parse HEAD')),
     'user' => $admin->email, 'password' => $password,

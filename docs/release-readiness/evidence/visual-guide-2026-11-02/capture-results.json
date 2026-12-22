@@ -1,12 +1,12 @@
 {
-  "source": "1833270b542217c9668aff90314209fb9308b4af",
+  "source": "c9a4e0c2f685c9f8b50cd1c05eb0fa7d9ec451ad",
   "base": "http://127.0.0.1:18773",
   "synthetic": true,
   "summary": {
-    "scenes": 43,
-    "screenshots": 94,
-    "checks": 736,
-    "passed": 736,
+    "scenes": 46,
+    "screenshots": 100,
+    "checks": 740,
+    "passed": 740,
     "failed": 0
   },
   "results": [
@@ -67,16 +67,6 @@
     },
     {
       "name": "en customer-create value name",
-      "ok": true,
-      "detail": null
-    },
-    {
-      "name": "en customer-create input code",
-      "ok": true,
-      "detail": null
-    },
-    {
-      "name": "en customer-create value code",
       "ok": true,
       "detail": null
     },
@@ -207,16 +197,6 @@
     },
     {
       "name": "en supplier-create value name",
-      "ok": true,
-      "detail": null
-    },
-    {
-      "name": "en supplier-create input code",
-      "ok": true,
-      "detail": null
-    },
-    {
-      "name": "en supplier-create value code",
       "ok": true,
       "detail": null
     },
@@ -667,6 +647,36 @@
     },
     {
       "name": "en employee-salary value transport_allowance",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "en employee-visas route",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "en employee-visas document direction",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "en attendance-sheet route",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "en attendance-sheet document direction",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "en hr-dashboard route",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "en hr-dashboard document direction",
       "ok": true,
       "detail": null
     },
@@ -1891,16 +1901,6 @@
       "detail": null
     },
     {
-      "name": "ar customer-create input code",
-      "ok": true,
-      "detail": null
-    },
-    {
-      "name": "ar customer-create value code",
-      "ok": true,
-      "detail": null
-    },
-    {
       "name": "ar customer-create input contact_person",
       "ok": true,
       "detail": null
@@ -2027,16 +2027,6 @@
     },
     {
       "name": "ar supplier-create value name",
-      "ok": true,
-      "detail": null
-    },
-    {
-      "name": "ar supplier-create input code",
-      "ok": true,
-      "detail": null
-    },
-    {
-      "name": "ar supplier-create value code",
       "ok": true,
       "detail": null
     },
@@ -2487,6 +2477,36 @@
     },
     {
       "name": "ar employee-salary value transport_allowance",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ar employee-visas route",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ar employee-visas document direction",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ar attendance-sheet route",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ar attendance-sheet document direction",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ar hr-dashboard route",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "name": "ar hr-dashboard document direction",
       "ok": true,
       "detail": null
     },
@@ -3669,7 +3689,7 @@
       "name": "All business tables and row contents unchanged",
       "ok": true,
       "detail": {
-        "tables": 96,
+        "tables": 103,
         "changed": []
       }
     },
@@ -3751,35 +3771,35 @@
     },
     "approval_workflow_steps": {
       "rows": 7,
-      "sha256": "38b024ee5c34f8210b3955ab618fc8b869268f70c7c5bdcc476d1ea7fc1b05c6"
+      "sha256": "8ad8a53af532383d50cb6321dfcf4a96b5092547007ed580aa3d633ac1ee948b"
     },
     "approval_workflows": {
       "rows": 3,
-      "sha256": "c3694022cd9fd0cf21ddc723ed8d448552c942af3ca9833043d6cdc3c13d1cd4"
+      "sha256": "d4ba34849832208d10b25628a23927c5827547892f2c07da4043e5605ebec2f7"
     },
     "attendance_records": {
-      "rows": 114,
-      "sha256": "4d01f2f2a563f1752c7f672924124b6477b05492545389c8ad6ebb28e40ae85d"
+      "rows": 124,
+      "sha256": "ee30de914c6b5b322dbe118cdc47dd729ba0b427755dba880fa7c91ab0dc5f34"
     },
     "automatic_posting_rules": {
       "rows": 9,
-      "sha256": "8c5da523286db7aef9eccdf664923aa7044b74b83d6cfc87b97451d153f375af"
+      "sha256": "d48206f7ee2f3acc9d4b9925138d8286544988ac8698d836db86333659398a41"
     },
     "branches": {
       "rows": 3,
-      "sha256": "7c30fd51d270a1a49edecf91d8288851d5f676a39282b4e6c6a94b8adf91f54a"
+      "sha256": "f2c74513f2377421c9f4db266bd6fd0ba0e09a8042d352eb02d048756667385c"
     },
     "chart_of_accounts": {
       "rows": 26,
-      "sha256": "8843fbe6a0bcc65881f1c31f9bc0dd979412b10b7f53a4d903911afb5c059cf9"
+      "sha256": "c1fe498c3f9b982322ac4a40cc6e13fb8091a7659fc0b4192dcca337d6c8a296"
     },
     "company_profiles": {
       "rows": 1,
-      "sha256": "aeca361331b59ba6dadf05f6be8b824317ab5e5cb14068c912147bf2b22798f7"
+      "sha256": "ef4611f4b63f2600196e87af388c4bdf107319a052803c67b50d203c05d0217b"
     },
     "cost_centers": {
       "rows": 20,
-      "sha256": "4b7c8d1b0d05dcd0abcb7548276bc133f3e6f42bd1e48b8342b583643f7a05ba"
+      "sha256": "f939a4724a0517598e66d5cff31f9225e16f0f48f4bd0145af3bc95ba70ce6c4"
     },
     "customer_adjustment_note_lines": {
       "rows": 0,
@@ -3801,13 +3821,17 @@
       "rows": 0,
       "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
+    "customer_documents": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
     "customer_invoice_lines": {
       "rows": 4,
-      "sha256": "f74ae8f2f51d5172921aae5c4a3ef704851147be0111fdf279928486297d7c66"
+      "sha256": "9e9730c71c1b4b9c0e592b4e0a12f8517732733062d778ac4173d3c472006a87"
     },
     "customer_invoices": {
       "rows": 4,
-      "sha256": "99797b3cbc46ffb924e1e9931f5d1de65b2613497abdcbd33121bae7ed022bef"
+      "sha256": "8d2003525c795ef705b15fab72576bc10ca76af01a809755cfd8e2711df9b2df"
     },
     "customer_notes": {
       "rows": 0,
@@ -3815,39 +3839,43 @@
     },
     "customer_receipts": {
       "rows": 2,
-      "sha256": "d9e645481eacab67752258e2eefc04ebe8f782f186b7166f878fbd65eb46b5c6"
+      "sha256": "3429eadaec9b25d4c25fa2942d99e5440a3e50a3be8fe6235e6f6983272b37d6"
     },
     "customers": {
       "rows": 3,
-      "sha256": "5606c9ab1a358672827e224785b8bfce3ca24f8e5cb401f1a8315be0ca4a558d"
+      "sha256": "37582732cbb5d6a9788c655553a23278059eb609a5f2965dabdcc29935e3b90c"
     },
     "departments": {
       "rows": 7,
-      "sha256": "f9eb761dc147dee255154a3d8fcdc7c7e3c51ec3dd0fe2aeca5e2535bf6d769f"
+      "sha256": "7082ac2187dd294326a129894f93f74b2bd759fdc1734cfcbcdfe2a35ae79d42"
     },
     "designations": {
       "rows": 12,
-      "sha256": "860bcb4e5d8a8b3662356bf28752dd64322f3599383dfb43c17fbd0b093da583"
+      "sha256": "3896afe7c68817e5902f7dcb1fade044e0d955312c36395593f2712f289baf7d"
     },
     "document_sequences": {
       "rows": 8,
-      "sha256": "b3dd819c48b8fa3d1f285d7cf0d03c052f548bad0230f6227b4eba5bba525776"
+      "sha256": "c4f2b6c9447d6367d145389209bbd92817b5b12fc1100e7887a8d17766e15d07"
     },
     "employee_documents": {
       "rows": 46,
-      "sha256": "a1505d3ded9985c322ba618942d9cf804aa4e366ac814642699954838dae46e0"
+      "sha256": "040dcfd382d2246986b6473d59cd1526fc9a0727b5699731d8fc8569ba38a6e7"
     },
     "employee_shift_assignments": {
       "rows": 20,
-      "sha256": "da2be9dfc8f196284d36d1a65dc44b5d7bb281fa9b1081519ba11fd5d80d6cf1"
+      "sha256": "e2cf61928f39242a6f888fd4c77ff758f1f157b9dcd28f58121af1f8c8606317"
+    },
+    "employee_visas": {
+      "rows": 1,
+      "sha256": "08d14c2cb9cb987c302ae38eb536c21fafd3e0a49a1f993fc0c05cffd421f2a6"
     },
     "employees": {
       "rows": 21,
-      "sha256": "219061e29ef9f1ae989b5b51082d16e4f6e687b1efb1364bff3d53b206950296"
+      "sha256": "bb76b75ed9d7ee7460458a192a0bc20290b46a711e6e498e3a7bdd7248c8ce9d"
     },
     "end_of_service_records": {
       "rows": 3,
-      "sha256": "a9bb83bdb8a0ff6e3fc2ec65d1b5fe965f22a48cbd0ee36a22d7b4111828107c"
+      "sha256": "dbdf88b6d79de185f04f20ff22909f6368d3e4b1bb6248abefb680bc944845ea"
     },
     "equipment_assets": {
       "rows": 0,
@@ -3871,7 +3899,7 @@
     },
     "expense_categories": {
       "rows": 5,
-      "sha256": "a7f9122da857e9f020d23a22668228299cd1397282479518bbec49563addb61b"
+      "sha256": "d168afb40ae0fe20c6f6f04dfbe1aa0e6f82e8fc15a7ecf83de7613284470032"
     },
     "failed_jobs": {
       "rows": 0,
@@ -3879,19 +3907,19 @@
     },
     "goods_receipt_lines": {
       "rows": 15,
-      "sha256": "8a3763ce5320333db0f403385b2ac42a6a47480320c8d0ce5fd954f865cbbbeb"
+      "sha256": "0c61270250865dde83d16d7015695a0a1cd5e20184d16cc9d7a3717e5256cfcb"
     },
     "goods_receipts": {
       "rows": 5,
-      "sha256": "09437cfdb92f49ff1c0a02d83de298cff25d86e2545de408f1f803fee9209fae"
+      "sha256": "3162b5b6c53dfc48bd902c899c212ec3c329ed7b538351650f82fd969769d673"
     },
     "item_categories": {
       "rows": 8,
-      "sha256": "a77bdb6ad736a4ce53b3df9e8ea5f0a06132b389a9cfef0538441de34ec2dc3f"
+      "sha256": "ac738aa9e23aecf1cb72ddec2f2137669fc3617b73f56b6a26819bbfa150ba08"
     },
     "items": {
       "rows": 40,
-      "sha256": "7da5426fd21b7684fbfc0064d0ee6a767fb2c4d59bc3dc8774e00fbbb60f8440"
+      "sha256": "e2fc4b8ea2801cfe11f465dd583a3986eb3df4eb1078fa36965395da203987be"
     },
     "job_batches": {
       "rows": 0,
@@ -3903,23 +3931,23 @@
     },
     "journal_entries": {
       "rows": 27,
-      "sha256": "b4476450956b2ae444f89d1770f8913b62517b5ccca0dad148850e28b679fb46"
+      "sha256": "6d16146de8e8988c6cec312c21eb633d3a166fa3e840a9f2afa9911d94d7617f"
     },
     "journal_entry_lines": {
       "rows": 84,
-      "sha256": "653622fbd611f31058e8ea7232db4793f1f30da1d8116e94e92150f0f9d8dd00"
+      "sha256": "db48fd9098b125c62295accb962647a06e710c8876581ac5b298e3ac68b4b59f"
     },
     "leave_requests": {
       "rows": 8,
-      "sha256": "1ac1f63cd04e0840e3a23d10d86a4e816b2b9692b21398dbee696c734992a559"
+      "sha256": "aaf4dd0df753b9aa64521afdb0cfe28d4260d687e9c39700ed0aa4132ea8670f"
     },
     "leave_types": {
       "rows": 4,
-      "sha256": "8405aec1db860efbda3ed6014d43bd52347f620cd2dc89a744928341413c3cb0"
+      "sha256": "5b1fc7ee0055701a8e9713b00dac7000d6cf2b0160dea27bf68870d6c4e5efd6"
     },
     "lookup_values": {
       "rows": 24,
-      "sha256": "311c204297109fe3ae2fa3dc52114413d29358e479af178f0c68aab4cfc69f4b"
+      "sha256": "1e0a82bd547e0174962e6637fdd8e6b31e1092f5bd299f69e23b3c83be995e2b"
     },
     "marketing_leads": {
       "rows": 0,
@@ -3930,8 +3958,12 @@
       "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "migrations": {
-      "rows": 39,
-      "sha256": "c0294ecda62d5a9a7987160809a1a49c11c48318fd226eb58cdab0d2ffbce2a1"
+      "rows": 44,
+      "sha256": "ea1bc0af86c3ffc16d3455d23be7803faa70c671404167bfe19c5ec9b7cc4e78"
+    },
+    "notifications": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "offline_sync_receipts": {
       "rows": 0,
@@ -3939,7 +3971,7 @@
     },
     "overtime_records": {
       "rows": 6,
-      "sha256": "04921567a12d5d8e40ceda3d01acfada67ede183499f88f8734ad854a918f768"
+      "sha256": "3c87691f7a0b5b7b5f3260bf9da382ce7ae3258cfe200f8501da59a068d60f60"
     },
     "password_reset_tokens": {
       "rows": 0,
@@ -3947,7 +3979,7 @@
     },
     "payment_terms": {
       "rows": 4,
-      "sha256": "35c5726d0359f4783a750a7fef0e2f10932583c782eec94f6f666c5426d05237"
+      "sha256": "798b3643f7732185f016ad7a2555867683859fc3108d478bf11c96f72f782257"
     },
     "payroll_bank_exports": {
       "rows": 0,
@@ -3955,11 +3987,11 @@
     },
     "payroll_run_items": {
       "rows": 19,
-      "sha256": "79c364e3997f8abad53ae9ca14190d0666a38ad71756b77e0c78df36f532265f"
+      "sha256": "d6e8b25a52a27503e69aacf65947bc75eaf9b44c45a8d6ab65c55ed50e0e85f3"
     },
     "payroll_runs": {
       "rows": 1,
-      "sha256": "b0225231825464f488f1353ace8059e0b02bf80b8ff112c9e75085a7747e7a14"
+      "sha256": "2172149cab1b392037bbdcd8ce712b46e688e76af13213c9ae2d787f0ad512a3"
     },
     "payroll_settlements": {
       "rows": 0,
@@ -3967,7 +3999,7 @@
     },
     "permissions": {
       "rows": 750,
-      "sha256": "6fd192fa076982f500a7fa90cba3753557b9a44f6eeec9fb018b3cd69a68d9c3"
+      "sha256": "f6afb75e3c9b89c699460c4f8c4504343d93fadc1846bdadfd12dbaa7412d13f"
     },
     "project_budget_lines": {
       "rows": 0,
@@ -3983,7 +4015,7 @@
     },
     "projects": {
       "rows": 3,
-      "sha256": "707a91f0cbb801ef51c511280a91d9753ab858078088b9dbc13d34e075dfe27f"
+      "sha256": "947f91a104cca49313ed151aab90dfd5c7caaca7524814ce50e02a8b45e4f947"
     },
     "purchase_order_attachments": {
       "rows": 0,
@@ -3991,19 +4023,19 @@
     },
     "purchase_order_lines": {
       "rows": 18,
-      "sha256": "7d0a88ba036978e94493ed62e4cd25030766a51674400c3ac6462fe6c7370fd6"
+      "sha256": "2f4a99e1d98564377e5666cc572107957c504c75bacb358a1f7c748ddaf1e4a2"
     },
     "purchase_orders": {
       "rows": 6,
-      "sha256": "8b649f5fb9b3c6c8c0f347400b0e6db420326d3fde6de55656e202298421b43e"
+      "sha256": "f357f09ada0ac74c18b63c59c840d72c284bbd9fe134daba2ac68963b5f21744"
     },
     "purchase_request_lines": {
       "rows": 24,
-      "sha256": "c81b0605d19c23aace1e955c4b33a3db26f6acb6fe750aac46146cf6cd36d198"
+      "sha256": "90c1af7a06cd322c1080394d3318ae7ef2e36be121e3af320c6ea81d6a810bdb"
     },
     "purchase_requests": {
       "rows": 8,
-      "sha256": "8fe59b84e36d1c48d19f1073f725e8ed71cd71cff281049e583b3b7d51750f62"
+      "sha256": "8fd4b741a55ad1b33a35b1fb3895ad9a0f387bc1ab39a073f501c24b0e7711eb"
     },
     "role_permissions": {
       "rows": 1056,
@@ -4015,19 +4047,19 @@
     },
     "roles": {
       "rows": 14,
-      "sha256": "aff17355d5deefcc22403a4335287d28d806c817b172c783ee2488b7b4ce95d8"
+      "sha256": "b9efab9453e8d531bfad9846f244bf72d8fac257325aed620f6cc4553e1eaa5e"
     },
     "salary_structure_items": {
       "rows": 10,
-      "sha256": "e9a8f5f343af3ac2ab6c4cbc12f15c19dd8f6f8cd919e02ec8f024d6d7a9130d"
+      "sha256": "52388b5188dc7317c4e77644515f44593686c6cfcf9ba38e05e31c4a2d289056"
     },
     "salary_structures": {
       "rows": 20,
-      "sha256": "a7dcf769dabf0a78aeacd6b68575125739cb2317e798931ccdc685688379c781"
+      "sha256": "400ef1a3fb009b5b598707a30a02c4a266e6a0feab57e3ab2c8b411a6183d953"
     },
     "shifts": {
       "rows": 3,
-      "sha256": "eb39cda8f425c61a077065c9bbdf959c72238b7c420dc3ed67fa677a5e292b1b"
+      "sha256": "553c79a319569552c8544bfcb331143fcadfc584239ab6039f9a915e22c41fc9"
     },
     "site_expense_receipts": {
       "rows": 0,
@@ -4039,31 +4071,39 @@
     },
     "sites": {
       "rows": 4,
-      "sha256": "4193ba2b7af8351e5d8f1fc21b5c022167a72908277f5502bdb2590a78625497"
+      "sha256": "a815721bc06b3926e3aa40d8536d55eb7311e98f3542399af198c77982246132"
     },
     "stock_adjustments": {
       "rows": 5,
-      "sha256": "d1d97031a92bc1b612c9867163c0eb0e68043cc5effd9638848b8992f91eaa27"
+      "sha256": "9d6caa00f03cbb15ca81f6e635ed2e9f8bbdc9830cdddca3e175440e9834f1f4"
     },
     "stock_issue_lines": {
       "rows": 20,
-      "sha256": "c95bcb859e79b152061dc342352b1568545258ee0b9c38604cd14fbf354f20d6"
+      "sha256": "f7d41f600f0aa40785dcdba4f21113419cfb8d6951cc67686927ab0d1d369932"
     },
     "stock_issues": {
       "rows": 10,
-      "sha256": "2074505e42068564efc6fca1abe57edc6a2a4fdd96351c7e243b03cde9e64e01"
+      "sha256": "2c8fea7d05c62307e394462b7606eeebe3524541ec3acfa1617b40d5d1080fb3"
     },
     "stock_ledger_entries": {
       "rows": 83,
-      "sha256": "4d70f2474e3dd3218f502a5e9ae01d698715d9be9ea45456c77e57ef5a5ae36f"
+      "sha256": "c540a9a9539e77573da13920f54fedf72253005e60758dcb5d3d10920fa0eda8"
     },
     "stock_transfer_lines": {
       "rows": 12,
-      "sha256": "09924ab8121f581d202aafb41a5f46fe8f0da25f2f6dad9642b0f51d91e16ca6"
+      "sha256": "d8d1857b72a27341297660a3f5a0b50e635cc1a45439b3d76b03e8b6be90905e"
     },
     "stock_transfers": {
       "rows": 6,
-      "sha256": "6000eea0efc8fcef2f5e0eae0e29d2d3ee198710399684d624d647216ead7c30"
+      "sha256": "62fed90bb95c854f281744eb30f81d199b88737375c306fee9270c1c959f95a1"
+    },
+    "supplier_advance_movements": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "supplier_advances": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "supplier_bill_grn_matches": {
       "rows": 0,
@@ -4071,15 +4111,19 @@
     },
     "supplier_bill_lines": {
       "rows": 4,
-      "sha256": "f0fab5f8bdb84d33856e8df737ff12a40af9d1f407b6463c892589c78b9c7190"
+      "sha256": "153acd4fc8164511e6bcf670ab0124923796329ccc2262b6f56fac5330ec29ca"
     },
     "supplier_bills": {
       "rows": 4,
-      "sha256": "f106e34b13fa171b2f31d9eb154c6007a7121955c52eb38355eaa212e93a30d3"
+      "sha256": "d5b49c787d614a199e5f9e6cd63063ab900d2fad0064462f04012defc9a36ed4"
+    },
+    "supplier_documents": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "supplier_payments": {
       "rows": 2,
-      "sha256": "46cc2edb5155574e0aee894528a6fa32a70365c0a9ac062df4fb4734add0d471"
+      "sha256": "41180268766ac08f031c8e424c1b2db2b5e94b87508f0fa431299b253e98bfa5"
     },
     "supplier_projects": {
       "rows": 0,
@@ -4087,31 +4131,35 @@
     },
     "suppliers": {
       "rows": 3,
-      "sha256": "52fe8454eaca2085ac41d7d881d570fd264f2c469c595f54b81de73ded5def83"
+      "sha256": "e6cce7a31fd89198aa41465465eb5b242a3ffa079d334e445de3f267c8eb48ef"
     },
     "units": {
       "rows": 8,
-      "sha256": "f4865e64b039325282d342efefe39594690711f041a73fde95f337ee5d474d0a"
+      "sha256": "a0cfb2738806dd1c09ed58b5f201d6e3cdb10bdd16718e7af18aed6226a22c45"
+    },
+    "user_permission_overrides": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "user_roles": {
       "rows": 12,
-      "sha256": "fa378dbdeb4e54f36698007020548995b8a35d287811dc05c352819788bbe57e"
+      "sha256": "96fa71d7075c86c37e9508ff5eb09376f60e00e72b543b41886f683e8d3c5c38"
     },
     "vat_periods": {
       "rows": 2,
-      "sha256": "fb4d5ecc82471c48d3ecdaa29cd761f4ee3f5f35249e1c50b5f12921c949b79d"
+      "sha256": "ec81068bfcd231fc490577c8bed3dad7a854768102c01dcb9825568955fa8897"
     },
     "vat_transactions": {
       "rows": 6,
-      "sha256": "79dab7e1efc3aec151fa818d5decf8af8f5729a6ae9fbb34fcf273dd036c248a"
+      "sha256": "34f066230e466a201fcdc44b457af2fe696997f9fa934f5ee69b65a1ba31c63c"
     },
     "warehouse_stocks": {
       "rows": 52,
-      "sha256": "f55f2433c07121155d3107fc60980cf92f025df9df74ac41b4cccd0ba41d7c38"
+      "sha256": "b29c2c2c1b39cdea2d4df10fd4a63ae63c42f8b90cc956c35cef20480520dd2e"
     },
     "warehouses": {
       "rows": 3,
-      "sha256": "265fce1d765ed40a100f3328fb33ecb644531804c2859c2b390876f892cf921e"
+      "sha256": "2a148210664d0132cdb1dbde0a475c87d507fe880788fc6b1d85b76ba774d860"
     },
     "zatca_egs_units": {
       "rows": 0,
@@ -4119,7 +4167,7 @@
     },
     "zatca_invoice_records": {
       "rows": 3,
-      "sha256": "e3072b78ab6b67a56cdca71806333a193dc741674e0fb806a5228e1291e99179"
+      "sha256": "12644e6f07fdf6980f8f7d1e17db0c76ffd79a38d6c142fb7f91273a6e5add24"
     },
     "zatca_submissions": {
       "rows": 0,
@@ -4137,35 +4185,35 @@
     },
     "approval_workflow_steps": {
       "rows": 7,
-      "sha256": "38b024ee5c34f8210b3955ab618fc8b869268f70c7c5bdcc476d1ea7fc1b05c6"
+      "sha256": "8ad8a53af532383d50cb6321dfcf4a96b5092547007ed580aa3d633ac1ee948b"
     },
     "approval_workflows": {
       "rows": 3,
-      "sha256": "c3694022cd9fd0cf21ddc723ed8d448552c942af3ca9833043d6cdc3c13d1cd4"
+      "sha256": "d4ba34849832208d10b25628a23927c5827547892f2c07da4043e5605ebec2f7"
     },
     "attendance_records": {
-      "rows": 114,
-      "sha256": "4d01f2f2a563f1752c7f672924124b6477b05492545389c8ad6ebb28e40ae85d"
+      "rows": 124,
+      "sha256": "ee30de914c6b5b322dbe118cdc47dd729ba0b427755dba880fa7c91ab0dc5f34"
     },
     "automatic_posting_rules": {
       "rows": 9,
-      "sha256": "8c5da523286db7aef9eccdf664923aa7044b74b83d6cfc87b97451d153f375af"
+      "sha256": "d48206f7ee2f3acc9d4b9925138d8286544988ac8698d836db86333659398a41"
     },
     "branches": {
       "rows": 3,
-      "sha256": "7c30fd51d270a1a49edecf91d8288851d5f676a39282b4e6c6a94b8adf91f54a"
+      "sha256": "f2c74513f2377421c9f4db266bd6fd0ba0e09a8042d352eb02d048756667385c"
     },
     "chart_of_accounts": {
       "rows": 26,
-      "sha256": "8843fbe6a0bcc65881f1c31f9bc0dd979412b10b7f53a4d903911afb5c059cf9"
+      "sha256": "c1fe498c3f9b982322ac4a40cc6e13fb8091a7659fc0b4192dcca337d6c8a296"
     },
     "company_profiles": {
       "rows": 1,
-      "sha256": "aeca361331b59ba6dadf05f6be8b824317ab5e5cb14068c912147bf2b22798f7"
+      "sha256": "ef4611f4b63f2600196e87af388c4bdf107319a052803c67b50d203c05d0217b"
     },
     "cost_centers": {
       "rows": 20,
-      "sha256": "4b7c8d1b0d05dcd0abcb7548276bc133f3e6f42bd1e48b8342b583643f7a05ba"
+      "sha256": "f939a4724a0517598e66d5cff31f9225e16f0f48f4bd0145af3bc95ba70ce6c4"
     },
     "customer_adjustment_note_lines": {
       "rows": 0,
@@ -4187,13 +4235,17 @@
       "rows": 0,
       "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
+    "customer_documents": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
     "customer_invoice_lines": {
       "rows": 4,
-      "sha256": "f74ae8f2f51d5172921aae5c4a3ef704851147be0111fdf279928486297d7c66"
+      "sha256": "9e9730c71c1b4b9c0e592b4e0a12f8517732733062d778ac4173d3c472006a87"
     },
     "customer_invoices": {
       "rows": 4,
-      "sha256": "99797b3cbc46ffb924e1e9931f5d1de65b2613497abdcbd33121bae7ed022bef"
+      "sha256": "8d2003525c795ef705b15fab72576bc10ca76af01a809755cfd8e2711df9b2df"
     },
     "customer_notes": {
       "rows": 0,
@@ -4201,39 +4253,43 @@
     },
     "customer_receipts": {
       "rows": 2,
-      "sha256": "d9e645481eacab67752258e2eefc04ebe8f782f186b7166f878fbd65eb46b5c6"
+      "sha256": "3429eadaec9b25d4c25fa2942d99e5440a3e50a3be8fe6235e6f6983272b37d6"
     },
     "customers": {
       "rows": 3,
-      "sha256": "5606c9ab1a358672827e224785b8bfce3ca24f8e5cb401f1a8315be0ca4a558d"
+      "sha256": "37582732cbb5d6a9788c655553a23278059eb609a5f2965dabdcc29935e3b90c"
     },
     "departments": {
       "rows": 7,
-      "sha256": "f9eb761dc147dee255154a3d8fcdc7c7e3c51ec3dd0fe2aeca5e2535bf6d769f"
+      "sha256": "7082ac2187dd294326a129894f93f74b2bd759fdc1734cfcbcdfe2a35ae79d42"
     },
     "designations": {
       "rows": 12,
-      "sha256": "860bcb4e5d8a8b3662356bf28752dd64322f3599383dfb43c17fbd0b093da583"
+      "sha256": "3896afe7c68817e5902f7dcb1fade044e0d955312c36395593f2712f289baf7d"
     },
     "document_sequences": {
       "rows": 8,
-      "sha256": "b3dd819c48b8fa3d1f285d7cf0d03c052f548bad0230f6227b4eba5bba525776"
+      "sha256": "c4f2b6c9447d6367d145389209bbd92817b5b12fc1100e7887a8d17766e15d07"
     },
     "employee_documents": {
       "rows": 46,
-      "sha256": "a1505d3ded9985c322ba618942d9cf804aa4e366ac814642699954838dae46e0"
+      "sha256": "040dcfd382d2246986b6473d59cd1526fc9a0727b5699731d8fc8569ba38a6e7"
     },
     "employee_shift_assignments": {
       "rows": 20,
-      "sha256": "da2be9dfc8f196284d36d1a65dc44b5d7bb281fa9b1081519ba11fd5d80d6cf1"
+      "sha256": "e2cf61928f39242a6f888fd4c77ff758f1f157b9dcd28f58121af1f8c8606317"
+    },
+    "employee_visas": {
+      "rows": 1,
+      "sha256": "08d14c2cb9cb987c302ae38eb536c21fafd3e0a49a1f993fc0c05cffd421f2a6"
     },
     "employees": {
       "rows": 21,
-      "sha256": "219061e29ef9f1ae989b5b51082d16e4f6e687b1efb1364bff3d53b206950296"
+      "sha256": "bb76b75ed9d7ee7460458a192a0bc20290b46a711e6e498e3a7bdd7248c8ce9d"
     },
     "end_of_service_records": {
       "rows": 3,
-      "sha256": "a9bb83bdb8a0ff6e3fc2ec65d1b5fe965f22a48cbd0ee36a22d7b4111828107c"
+      "sha256": "dbdf88b6d79de185f04f20ff22909f6368d3e4b1bb6248abefb680bc944845ea"
     },
     "equipment_assets": {
       "rows": 0,
@@ -4257,7 +4313,7 @@
     },
     "expense_categories": {
       "rows": 5,
-      "sha256": "a7f9122da857e9f020d23a22668228299cd1397282479518bbec49563addb61b"
+      "sha256": "d168afb40ae0fe20c6f6f04dfbe1aa0e6f82e8fc15a7ecf83de7613284470032"
     },
     "failed_jobs": {
       "rows": 0,
@@ -4265,19 +4321,19 @@
     },
     "goods_receipt_lines": {
       "rows": 15,
-      "sha256": "8a3763ce5320333db0f403385b2ac42a6a47480320c8d0ce5fd954f865cbbbeb"
+      "sha256": "0c61270250865dde83d16d7015695a0a1cd5e20184d16cc9d7a3717e5256cfcb"
     },
     "goods_receipts": {
       "rows": 5,
-      "sha256": "09437cfdb92f49ff1c0a02d83de298cff25d86e2545de408f1f803fee9209fae"
+      "sha256": "3162b5b6c53dfc48bd902c899c212ec3c329ed7b538351650f82fd969769d673"
     },
     "item_categories": {
       "rows": 8,
-      "sha256": "a77bdb6ad736a4ce53b3df9e8ea5f0a06132b389a9cfef0538441de34ec2dc3f"
+      "sha256": "ac738aa9e23aecf1cb72ddec2f2137669fc3617b73f56b6a26819bbfa150ba08"
     },
     "items": {
       "rows": 40,
-      "sha256": "7da5426fd21b7684fbfc0064d0ee6a767fb2c4d59bc3dc8774e00fbbb60f8440"
+      "sha256": "e2fc4b8ea2801cfe11f465dd583a3986eb3df4eb1078fa36965395da203987be"
     },
     "job_batches": {
       "rows": 0,
@@ -4289,23 +4345,23 @@
     },
     "journal_entries": {
       "rows": 27,
-      "sha256": "b4476450956b2ae444f89d1770f8913b62517b5ccca0dad148850e28b679fb46"
+      "sha256": "6d16146de8e8988c6cec312c21eb633d3a166fa3e840a9f2afa9911d94d7617f"
     },
     "journal_entry_lines": {
       "rows": 84,
-      "sha256": "653622fbd611f31058e8ea7232db4793f1f30da1d8116e94e92150f0f9d8dd00"
+      "sha256": "db48fd9098b125c62295accb962647a06e710c8876581ac5b298e3ac68b4b59f"
     },
     "leave_requests": {
       "rows": 8,
-      "sha256": "1ac1f63cd04e0840e3a23d10d86a4e816b2b9692b21398dbee696c734992a559"
+      "sha256": "aaf4dd0df753b9aa64521afdb0cfe28d4260d687e9c39700ed0aa4132ea8670f"
     },
     "leave_types": {
       "rows": 4,
-      "sha256": "8405aec1db860efbda3ed6014d43bd52347f620cd2dc89a744928341413c3cb0"
+      "sha256": "5b1fc7ee0055701a8e9713b00dac7000d6cf2b0160dea27bf68870d6c4e5efd6"
     },
     "lookup_values": {
       "rows": 24,
-      "sha256": "311c204297109fe3ae2fa3dc52114413d29358e479af178f0c68aab4cfc69f4b"
+      "sha256": "1e0a82bd547e0174962e6637fdd8e6b31e1092f5bd299f69e23b3c83be995e2b"
     },
     "marketing_leads": {
       "rows": 0,
@@ -4316,8 +4372,12 @@
       "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "migrations": {
-      "rows": 39,
-      "sha256": "c0294ecda62d5a9a7987160809a1a49c11c48318fd226eb58cdab0d2ffbce2a1"
+      "rows": 44,
+      "sha256": "ea1bc0af86c3ffc16d3455d23be7803faa70c671404167bfe19c5ec9b7cc4e78"
+    },
+    "notifications": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "offline_sync_receipts": {
       "rows": 0,
@@ -4325,7 +4385,7 @@
     },
     "overtime_records": {
       "rows": 6,
-      "sha256": "04921567a12d5d8e40ceda3d01acfada67ede183499f88f8734ad854a918f768"
+      "sha256": "3c87691f7a0b5b7b5f3260bf9da382ce7ae3258cfe200f8501da59a068d60f60"
     },
     "password_reset_tokens": {
       "rows": 0,
@@ -4333,7 +4393,7 @@
     },
     "payment_terms": {
       "rows": 4,
-      "sha256": "35c5726d0359f4783a750a7fef0e2f10932583c782eec94f6f666c5426d05237"
+      "sha256": "798b3643f7732185f016ad7a2555867683859fc3108d478bf11c96f72f782257"
     },
     "payroll_bank_exports": {
       "rows": 0,
@@ -4341,11 +4401,11 @@
     },
     "payroll_run_items": {
       "rows": 19,
-      "sha256": "79c364e3997f8abad53ae9ca14190d0666a38ad71756b77e0c78df36f532265f"
+      "sha256": "d6e8b25a52a27503e69aacf65947bc75eaf9b44c45a8d6ab65c55ed50e0e85f3"
     },
     "payroll_runs": {
       "rows": 1,
-      "sha256": "b0225231825464f488f1353ace8059e0b02bf80b8ff112c9e75085a7747e7a14"
+      "sha256": "2172149cab1b392037bbdcd8ce712b46e688e76af13213c9ae2d787f0ad512a3"
     },
     "payroll_settlements": {
       "rows": 0,
@@ -4353,7 +4413,7 @@
     },
     "permissions": {
       "rows": 750,
-      "sha256": "6fd192fa076982f500a7fa90cba3753557b9a44f6eeec9fb018b3cd69a68d9c3"
+      "sha256": "f6afb75e3c9b89c699460c4f8c4504343d93fadc1846bdadfd12dbaa7412d13f"
     },
     "project_budget_lines": {
       "rows": 0,
@@ -4369,7 +4429,7 @@
     },
     "projects": {
       "rows": 3,
-      "sha256": "707a91f0cbb801ef51c511280a91d9753ab858078088b9dbc13d34e075dfe27f"
+      "sha256": "947f91a104cca49313ed151aab90dfd5c7caaca7524814ce50e02a8b45e4f947"
     },
     "purchase_order_attachments": {
       "rows": 0,
@@ -4377,19 +4437,19 @@
     },
     "purchase_order_lines": {
       "rows": 18,
-      "sha256": "7d0a88ba036978e94493ed62e4cd25030766a51674400c3ac6462fe6c7370fd6"
+      "sha256": "2f4a99e1d98564377e5666cc572107957c504c75bacb358a1f7c748ddaf1e4a2"
     },
     "purchase_orders": {
       "rows": 6,
-      "sha256": "8b649f5fb9b3c6c8c0f347400b0e6db420326d3fde6de55656e202298421b43e"
+      "sha256": "f357f09ada0ac74c18b63c59c840d72c284bbd9fe134daba2ac68963b5f21744"
     },
     "purchase_request_lines": {
       "rows": 24,
-      "sha256": "c81b0605d19c23aace1e955c4b33a3db26f6acb6fe750aac46146cf6cd36d198"
+      "sha256": "90c1af7a06cd322c1080394d3318ae7ef2e36be121e3af320c6ea81d6a810bdb"
     },
     "purchase_requests": {
       "rows": 8,
-      "sha256": "8fe59b84e36d1c48d19f1073f725e8ed71cd71cff281049e583b3b7d51750f62"
+      "sha256": "8fd4b741a55ad1b33a35b1fb3895ad9a0f387bc1ab39a073f501c24b0e7711eb"
     },
     "role_permissions": {
       "rows": 1056,
@@ -4401,19 +4461,19 @@
     },
     "roles": {
       "rows": 14,
-      "sha256": "aff17355d5deefcc22403a4335287d28d806c817b172c783ee2488b7b4ce95d8"
+      "sha256": "b9efab9453e8d531bfad9846f244bf72d8fac257325aed620f6cc4553e1eaa5e"
     },
     "salary_structure_items": {
       "rows": 10,
-      "sha256": "e9a8f5f343af3ac2ab6c4cbc12f15c19dd8f6f8cd919e02ec8f024d6d7a9130d"
+      "sha256": "52388b5188dc7317c4e77644515f44593686c6cfcf9ba38e05e31c4a2d289056"
     },
     "salary_structures": {
       "rows": 20,
-      "sha256": "a7dcf769dabf0a78aeacd6b68575125739cb2317e798931ccdc685688379c781"
+      "sha256": "400ef1a3fb009b5b598707a30a02c4a266e6a0feab57e3ab2c8b411a6183d953"
     },
     "shifts": {
       "rows": 3,
-      "sha256": "eb39cda8f425c61a077065c9bbdf959c72238b7c420dc3ed67fa677a5e292b1b"
+      "sha256": "553c79a319569552c8544bfcb331143fcadfc584239ab6039f9a915e22c41fc9"
     },
     "site_expense_receipts": {
       "rows": 0,
@@ -4425,31 +4485,39 @@
     },
     "sites": {
       "rows": 4,
-      "sha256": "4193ba2b7af8351e5d8f1fc21b5c022167a72908277f5502bdb2590a78625497"
+      "sha256": "a815721bc06b3926e3aa40d8536d55eb7311e98f3542399af198c77982246132"
     },
     "stock_adjustments": {
       "rows": 5,
-      "sha256": "d1d97031a92bc1b612c9867163c0eb0e68043cc5effd9638848b8992f91eaa27"
+      "sha256": "9d6caa00f03cbb15ca81f6e635ed2e9f8bbdc9830cdddca3e175440e9834f1f4"
     },
     "stock_issue_lines": {
       "rows": 20,
-      "sha256": "c95bcb859e79b152061dc342352b1568545258ee0b9c38604cd14fbf354f20d6"
+      "sha256": "f7d41f600f0aa40785dcdba4f21113419cfb8d6951cc67686927ab0d1d369932"
     },
     "stock_issues": {
       "rows": 10,
-      "sha256": "2074505e42068564efc6fca1abe57edc6a2a4fdd96351c7e243b03cde9e64e01"
+      "sha256": "2c8fea7d05c62307e394462b7606eeebe3524541ec3acfa1617b40d5d1080fb3"
     },
     "stock_ledger_entries": {
       "rows": 83,
-      "sha256": "4d70f2474e3dd3218f502a5e9ae01d698715d9be9ea45456c77e57ef5a5ae36f"
+      "sha256": "c540a9a9539e77573da13920f54fedf72253005e60758dcb5d3d10920fa0eda8"
     },
     "stock_transfer_lines": {
       "rows": 12,
-      "sha256": "09924ab8121f581d202aafb41a5f46fe8f0da25f2f6dad9642b0f51d91e16ca6"
+      "sha256": "d8d1857b72a27341297660a3f5a0b50e635cc1a45439b3d76b03e8b6be90905e"
     },
     "stock_transfers": {
       "rows": 6,
-      "sha256": "6000eea0efc8fcef2f5e0eae0e29d2d3ee198710399684d624d647216ead7c30"
+      "sha256": "62fed90bb95c854f281744eb30f81d199b88737375c306fee9270c1c959f95a1"
+    },
+    "supplier_advance_movements": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "supplier_advances": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "supplier_bill_grn_matches": {
       "rows": 0,
@@ -4457,15 +4525,19 @@
     },
     "supplier_bill_lines": {
       "rows": 4,
-      "sha256": "f0fab5f8bdb84d33856e8df737ff12a40af9d1f407b6463c892589c78b9c7190"
+      "sha256": "153acd4fc8164511e6bcf670ab0124923796329ccc2262b6f56fac5330ec29ca"
     },
     "supplier_bills": {
       "rows": 4,
-      "sha256": "f106e34b13fa171b2f31d9eb154c6007a7121955c52eb38355eaa212e93a30d3"
+      "sha256": "d5b49c787d614a199e5f9e6cd63063ab900d2fad0064462f04012defc9a36ed4"
+    },
+    "supplier_documents": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "supplier_payments": {
       "rows": 2,
-      "sha256": "46cc2edb5155574e0aee894528a6fa32a70365c0a9ac062df4fb4734add0d471"
+      "sha256": "41180268766ac08f031c8e424c1b2db2b5e94b87508f0fa431299b253e98bfa5"
     },
     "supplier_projects": {
       "rows": 0,
@@ -4473,31 +4545,35 @@
     },
     "suppliers": {
       "rows": 3,
-      "sha256": "52fe8454eaca2085ac41d7d881d570fd264f2c469c595f54b81de73ded5def83"
+      "sha256": "e6cce7a31fd89198aa41465465eb5b242a3ffa079d334e445de3f267c8eb48ef"
     },
     "units": {
       "rows": 8,
-      "sha256": "f4865e64b039325282d342efefe39594690711f041a73fde95f337ee5d474d0a"
+      "sha256": "a0cfb2738806dd1c09ed58b5f201d6e3cdb10bdd16718e7af18aed6226a22c45"
+    },
+    "user_permission_overrides": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
     "user_roles": {
       "rows": 12,
-      "sha256": "fa378dbdeb4e54f36698007020548995b8a35d287811dc05c352819788bbe57e"
+      "sha256": "96fa71d7075c86c37e9508ff5eb09376f60e00e72b543b41886f683e8d3c5c38"
     },
     "vat_periods": {
       "rows": 2,
-      "sha256": "fb4d5ecc82471c48d3ecdaa29cd761f4ee3f5f35249e1c50b5f12921c949b79d"
+      "sha256": "ec81068bfcd231fc490577c8bed3dad7a854768102c01dcb9825568955fa8897"
     },
     "vat_transactions": {
       "rows": 6,
-      "sha256": "79dab7e1efc3aec151fa818d5decf8af8f5729a6ae9fbb34fcf273dd036c248a"
+      "sha256": "34f066230e466a201fcdc44b457af2fe696997f9fa934f5ee69b65a1ba31c63c"
     },
     "warehouse_stocks": {
       "rows": 52,
-      "sha256": "f55f2433c07121155d3107fc60980cf92f025df9df74ac41b4cccd0ba41d7c38"
+      "sha256": "b29c2c2c1b39cdea2d4df10fd4a63ae63c42f8b90cc956c35cef20480520dd2e"
     },
     "warehouses": {
       "rows": 3,
-      "sha256": "265fce1d765ed40a100f3328fb33ecb644531804c2859c2b390876f892cf921e"
+      "sha256": "2a148210664d0132cdb1dbde0a475c87d507fe880788fc6b1d85b76ba774d860"
     },
     "zatca_egs_units": {
       "rows": 0,
@@ -4505,7 +4581,7 @@
     },
     "zatca_invoice_records": {
       "rows": 3,
-      "sha256": "e3072b78ab6b67a56cdca71806333a193dc741674e0fb806a5228e1291e99179"
+      "sha256": "12644e6f07fdf6980f8f7d1e17db0c76ffd79a38d6c142fb7f91273a6e5add24"
     },
     "zatca_submissions": {
       "rows": 0,
@@ -4525,14 +4601,14 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "74dde58a34fcd0a502a8d54e8b61646d36865d97b1f549eecf90cda6ae887f93"
+      "sha256": "26caae3f828a088136527cc7cf2fe95cc67254ee6910b31a030877f521dbcff1"
     },
     {
       "slug": "dashboard",
       "lang": "en",
       "mobile": true,
       "image": "en-dashboard-390.jpg",
-      "sha256": "fad62ddf8632153ebb7a4c0a801a55cd1b72c158b47a24ef54b33d79f738f696"
+      "sha256": "aee864fd196723af4b79355fe22768db86eb274b77fa0583cbecaf9a5ceffd0b"
     },
     {
       "slug": "customer-create",
@@ -4548,11 +4624,6 @@
           "name": "name",
           "label": "Customer Name *",
           "value": "Al Noor Training Development"
-        },
-        {
-          "name": "code",
-          "label": "Customer Code",
-          "value": "CUS-TRAIN-NEW"
         },
         {
           "name": "contact_person",
@@ -4588,21 +4659,23 @@
       "remaining": [],
       "buttons": [
         "+ New",
+        "Remove",
+        "Add another document",
         "Cancel",
         "Save",
         "Save & new",
         "Save & close"
       ],
       "width": 1440,
-      "height": 1870,
-      "sha256": "3d9a6472cc2fec0b50666b5af7b2a7127749699b8b73e23302c4dec656d32de2"
+      "height": 2309,
+      "sha256": "883acc85d6bd784f9cff5fdeb96e30682f3060fdd151d03280a87b9b017a2ebd"
     },
     {
       "slug": "customer-create",
       "lang": "en",
       "mobile": true,
       "image": "en-customer-create-390.jpg",
-      "sha256": "1276fafb30518cd6aacb15f75442dccbdc218ca366c198a4b719566c9a3b48c4"
+      "sha256": "253e03d768294238437cec73cacf53a8149b6ddf8cf6faec09bdbc0ba70edec2"
     },
     {
       "slug": "customer-view",
@@ -4620,8 +4693,8 @@
         "View record"
       ],
       "width": 1440,
-      "height": 4336,
-      "sha256": "04d38f661a2fd581629106642863a9f65aec2d8de4d0046e3e61bc09d20dabec"
+      "height": 4541,
+      "sha256": "a54c277799b369099db34312f6428aa16e52358c5bb3e00c0028eee10c4d6855"
     },
     {
       "slug": "customer-manage",
@@ -4639,14 +4712,16 @@
         "View (read-only)",
         "Back to Customers",
         "+ New",
+        "Remove",
+        "Add another document",
         "Cancel",
         "Save",
         "Save & new",
         "Save & close"
       ],
       "width": 1440,
-      "height": 1357,
-      "sha256": "4e20f8f1761791d7e2695321064b16f7ce3a4b16a24649e9a3eed06e2b080231"
+      "height": 1841,
+      "sha256": "143267c9cddc01517ea96960787bed0cf5e2a28f4cb5ab062a4e178fd9c0cd35"
     },
     {
       "slug": "supplier-create",
@@ -4667,11 +4742,6 @@
           "name": "name",
           "label": "Supplier Name *",
           "value": "Gulf Training Materials"
-        },
-        {
-          "name": "code",
-          "label": "Supplier Code",
-          "value": "SUP-TRAIN-NEW"
         },
         {
           "name": "contact_person",
@@ -4712,21 +4782,23 @@
       "remaining": [],
       "buttons": [
         "+ New",
+        "Remove",
+        "Add another document",
         "Cancel",
         "Save",
         "Save & new",
         "Save & close"
       ],
       "width": 1440,
-      "height": 1169,
-      "sha256": "6b7c9aad76248d91ae2c2ba6b5061167e6d9856c071fe1b0024982fd5aeda05c"
+      "height": 1608,
+      "sha256": "095becc0c6802ee5418ae9297a835966ba3329f9320e70bcb5df76edd3e19f7c"
     },
     {
       "slug": "supplier-create",
       "lang": "en",
       "mobile": true,
       "image": "en-supplier-create-390.jpg",
-      "sha256": "e3eb89ee6380b3940414454bbda87acd4d42495b14d592518ad28fd2ae7d4621"
+      "sha256": "589992180a401860b11fa4af9af22c81b5a7749ab040c3b632eefb06e03056e8"
     },
     {
       "slug": "supplier-view",
@@ -4745,8 +4817,8 @@
         "Edit draft"
       ],
       "width": 1440,
-      "height": 3405,
-      "sha256": "98a907463480539a1d9e5a102c3a06d212253f2b3f9edfed4910787bf667df52"
+      "height": 3836,
+      "sha256": "a57c2c6237c22b5f31fa769f8c39bffc47fdc8256b742437617c9107199ca078"
     },
     {
       "slug": "supplier-manage",
@@ -4764,14 +4836,16 @@
         "View (read-only)",
         "Back to Suppliers",
         "+ New",
+        "Remove",
+        "Add another document",
         "Cancel",
         "Save",
         "Save & new",
         "Save & close"
       ],
       "width": 1440,
-      "height": 1210,
-      "sha256": "ac75df54284c5d0eb6e6501c32c7a1e37f95973ae1a04aaa8d902295fba3fc48"
+      "height": 1694,
+      "sha256": "eaddb7032d8e0db43a56fa31140c5a4a694978b22ac3d0566412ff5dbd9bbc71"
     },
     {
       "slug": "project-create",
@@ -4825,7 +4899,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "767f9a0afe42d11e11b8f6c966ad46adafa2104d9c50ad387abb3397e599270f"
+      "sha256": "eb48235aad34eccafd897090ac9e9aff46ac5e2fd9f62b28ff53d98a27c070e8"
     },
     {
       "slug": "project-view",
@@ -4841,7 +4915,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "879019fbc05e5662a20d866a743de984e7d6ce9752290030b50241991e521183"
+      "sha256": "af78e6ec4aab85307c317a2c0a528ee6ec620673df2722823c401db4bb6b7bcd"
     },
     {
       "slug": "project-manage",
@@ -4869,7 +4943,7 @@
       ],
       "width": 1440,
       "height": 1340,
-      "sha256": "9f8148e17df8450a72091357ca81a1628d2f9f36f15511d9bf7d7910224b1ea3"
+      "sha256": "a93053c16d4e03db6b686453bbe1525e4bea4012e528425b02debbe271e67bf3"
     },
     {
       "slug": "project-budget",
@@ -4883,7 +4957,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "f841b2599dbc292669f64d22117e85b72ab6aae183f387f5ac9a8bdef343e0cb"
+      "sha256": "86c579e9be86465fd7a4618b709170d268a5fbd13d13a4327b97f7ab9853cdc4"
     },
     {
       "slug": "site-create",
@@ -4925,7 +4999,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "39ae2e8c6bf8da9e87330fa1b14e334b8f4f0dbbd748d722924f0f1ad89b4434"
+      "sha256": "cd32ed579be1363a71c9497463546dceaa76fcdc1a88fb0cafb69bf52a5dc934"
     },
     {
       "slug": "site-view",
@@ -4939,7 +5013,7 @@
       ],
       "width": 1440,
       "height": 1074,
-      "sha256": "8cb2ab220029d9bb7d34e5012158c9b1e8521290f9c028a39c4c673251163c9c"
+      "sha256": "912207ce6f5b32e2a21a7b53a21113fce0085cdd83041207b5fc647cf1cf204f"
     },
     {
       "slug": "employee-create",
@@ -4991,8 +5065,8 @@
         "Save & close"
       ],
       "width": 1440,
-      "height": 2055,
-      "sha256": "54b786f6fd05b39d7aa9e01e78645879dd1c06b34737ce6ba9c1cb8a4685fc84"
+      "height": 2142,
+      "sha256": "5b8ed03feeb33106ce4e50f00de519b502041077e554f82c5a53077ea644b440"
     },
     {
       "slug": "employee-view",
@@ -5007,8 +5081,15 @@
         "View linked record",
         "Edit linked record",
         "View register",
+        "Manage visas",
         "Add attendance",
+        "Monthly sheet",
         "Edit",
+        "2",
+        "Next »",
+        "2025",
+        "2026",
+        "2027",
         "Create leave",
         "View",
         "Add overtime",
@@ -5018,8 +5099,8 @@
         "View all"
       ],
       "width": 1440,
-      "height": 3612,
-      "sha256": "f2e48c6e802356bede8939b6288d00d261d67a076951f3256821d51ae40a63f9"
+      "height": 4089,
+      "sha256": "8657943e31571c71c90679c74a7509f302e554f29674d6c0b89cff41a8603a98"
     },
     {
       "slug": "employee-personal",
@@ -5053,14 +5134,14 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "8f9ddedb47687b108c9c337cb44491ce0859629636f071ae08b01b931c669028"
+      "sha256": "ec0affd61cc33107d88f3ae0629b26701c759b02065cfa70cf554483d6ca1c1e"
     },
     {
       "slug": "employee-personal",
       "lang": "en",
       "mobile": true,
       "image": "en-employee-personal-390.jpg",
-      "sha256": "ca24a4fa04280b79ee72d59f0327d5895c96bfc72e66a4bb2fd9f74deced42df"
+      "sha256": "50680698a3af7c876ef8e84b3a58e1d7cb7d072b8080b126e9492cb1a30c813d"
     },
     {
       "slug": "employee-employment",
@@ -5083,7 +5164,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "1d973ac19d6543e4c3e1018b3e41d94e581cbbaa256baa23eba9e24b4d027a80"
+      "sha256": "938f01a8812f3e9935010ab07a87a7ab0bcab6972c5a01ae7e4b77432656a9a2"
     },
     {
       "slug": "employee-salary",
@@ -5122,7 +5203,65 @@
       ],
       "width": 1440,
       "height": 1016,
-      "sha256": "27e62e4d60bd841c6b2a2353418984afbd196d3316f390f47a867956c9710a1a"
+      "sha256": "4feedb2c5c90e9b03e20cf97eb670683207ab54ee70cf6c6dcfed90c797628e0"
+    },
+    {
+      "slug": "employee-visas",
+      "lang": "en",
+      "image": "en-employee-visas.jpg",
+      "values": [],
+      "remaining": [],
+      "buttons": [
+        "Back to Employees",
+        "View linked record",
+        "Edit linked record",
+        "Show all sections",
+        "Back / previous section",
+        "Cancel",
+        "Save & stay",
+        "Save & next",
+        "Save & close",
+        "Edit here",
+        "Delete"
+      ],
+      "width": 1440,
+      "height": 1135,
+      "sha256": "57454718686bc6235df4b1caf602d384f4dc7ce8bb9066c3c9558744e2e056fc"
+    },
+    {
+      "slug": "attendance-sheet",
+      "lang": "en",
+      "image": "en-attendance-sheet.jpg",
+      "values": [],
+      "remaining": [],
+      "buttons": [
+        "Back to Employee",
+        "Attendance Register",
+        "Print",
+        "Show",
+        "Previous month",
+        "Next month"
+      ],
+      "width": 1440,
+      "height": 1999,
+      "sha256": "c7863c0611a1fb037e218659276fedcb79b384174ea364f5de4747140d91c7fd"
+    },
+    {
+      "slug": "hr-dashboard",
+      "lang": "en",
+      "image": "en-hr-dashboard.jpg",
+      "values": [],
+      "remaining": [],
+      "buttons": [
+        "+ Manual Attendance",
+        "+ Add Employee",
+        "Open Attendance",
+        "Open",
+        "View All"
+      ],
+      "width": 1440,
+      "height": 1993,
+      "sha256": "c1e41e25b0993670a4ff1502c3689a79a6a4af5a3079a861dc7ffba6ba73df40"
     },
     {
       "slug": "leave-create",
@@ -5163,7 +5302,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "fdae04bb74b12c66deb1a02755a8e6f5159ee5eb038be71abab2cb9217b3e789"
+      "sha256": "b17485a9257ef2eac8f7e36207c3e03d2e690f2cf614fbac428bee2a7a88ab9b"
     },
     {
       "slug": "shift-create",
@@ -5208,7 +5347,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "087bf56f737c67e31d2a0b89892091678686a593ae9f6aca4de3ccead3059dfb"
+      "sha256": "76a07cc5698da2b3c5c8fafffeb0a87e9b45c872ff4c9269e1251eaab7db135e"
     },
     {
       "slug": "payroll-create",
@@ -5248,7 +5387,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "6fcf9986805a3a98da52e0c076caee6b909eec395ece186f786c74a8e8945b82"
+      "sha256": "93f5c740def56d3f0099141319182b53d9cc440c56e866cf4204d2cd6d6f4721"
     },
     {
       "slug": "user-create",
@@ -5275,7 +5414,6 @@
         "Primary Role"
       ],
       "buttons": [
-        "Upload Profile Photo",
         "+ New",
         "Clear employee link",
         "Cancel",
@@ -5285,7 +5423,7 @@
       ],
       "width": 1440,
       "height": 1424,
-      "sha256": "7f1d10ca485431f1927c349526879817a445d40bc658260bb0ad0f8847361634"
+      "sha256": "f8489679353ad99f5f2374dcf4d140d5b5cc1df5d836510d1baad221b6763e4d"
     },
     {
       "slug": "employee-to-user",
@@ -5312,7 +5450,6 @@
         "Primary Role"
       ],
       "buttons": [
-        "Upload Profile Photo",
         "+ New",
         "Clear employee link",
         "Cancel",
@@ -5322,7 +5459,7 @@
       ],
       "width": 1440,
       "height": 1442,
-      "sha256": "c2a617b37fb5209fd387ef57561fe96ab315e12daa5a7682ca2eb31461e720e1"
+      "sha256": "933213dcd95a1e522727dcb17fea72c9717266fd8303b21b6e33f1613dae07ae"
     },
     {
       "slug": "role-create",
@@ -5350,7 +5487,7 @@
       ],
       "width": 1440,
       "height": 1989,
-      "sha256": "110e3b1f37818f47947b6859ec14a162212816bf8ee3120035dbb25c8ce65979"
+      "sha256": "85f509d823292f8932bd27109227420ecf77e49c3c37565ab620fad43ba30697"
     },
     {
       "slug": "permissions",
@@ -5359,6 +5496,7 @@
       "values": [],
       "remaining": [],
       "buttons": [
+        "Individual permissions",
         "Apply",
         "Save Permissions",
         "Select all visible",
@@ -5366,8 +5504,8 @@
         "Reset"
       ],
       "width": 1440,
-      "height": 1213,
-      "sha256": "880593fd55cf66fd7b9083c56cd83d188786cb73e684725c81938b56d3199ca8"
+      "height": 1277,
+      "sha256": "343ac1fa1ca82b60d1106c37912ce294abae169e48679299edcf68422c1ba92f"
     },
     {
       "slug": "item-create",
@@ -5424,7 +5562,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "a782867ce98cfbff3ed1ea35805992b63f244c13ab555a02cf4eca94c406230a"
+      "sha256": "aa98c8414d044a946f726ea6a14a2e5bab9dd291c8278f1b80905c3a41ca68cb"
     },
     {
       "slug": "warehouse-manage",
@@ -5442,7 +5580,7 @@
       ],
       "width": 1440,
       "height": 1030,
-      "sha256": "734b93a9ef33050c3dc504a790a5407174eec99b48a5503fa999fd29695cb845"
+      "sha256": "258d1c7e2fc15aec7c7be355dbcee9e1477607ea471cb5fc4bdd7a9e4e051b19"
     },
     {
       "slug": "purchase-request",
@@ -5482,7 +5620,7 @@
       ],
       "width": 1440,
       "height": 1072,
-      "sha256": "a32347b9886cdb303c63b550d974a2841cdd7416c2fa4d5c0038776cfcd2d6aa"
+      "sha256": "2bd572a683d81a4a30580af104bdce5fec0d308e4498f98e2426abf059a5e434"
     },
     {
       "slug": "purchase-order",
@@ -5530,7 +5668,7 @@
       ],
       "width": 1440,
       "height": 1336,
-      "sha256": "83c95a3650d9ac0d430526c1114ecfcf04db99bca621f749bb3fbcb6f49987a2"
+      "sha256": "a952e73fb4906a570bed16cd885228fdd2f7ed920d2e195192a83ca34d9174ac"
     },
     {
       "slug": "goods-receipt",
@@ -5586,7 +5724,7 @@
       ],
       "width": 1440,
       "height": 1060,
-      "sha256": "86b74788565ebf18996c56e44598b8a24c912a529fde5f5f8a6038aba1b816fa"
+      "sha256": "30e3b302f1e8bd5abcdb1afe883e127f30d8190e79b91f4b778248435ab01dc4"
     },
     {
       "slug": "stock-issue",
@@ -5626,7 +5764,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "748b2cca1fd87431f9f1fbeff5357c961f35b6ac8636b116960faf93d6575cb9"
+      "sha256": "a698dd962c3047317df072a3ef70a86d96e89fcf8746bace55e1a0b7767d56b2"
     },
     {
       "slug": "stock-transfer",
@@ -5663,7 +5801,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "1669507a1913c51f086a02b032c84f32ccb3a6abe46ae26fbbd93cf02663ad3a"
+      "sha256": "13cbfa56c8b4fb4c1627bccb54f06451486ebed0022fcf45783c3790d0371e74"
     },
     {
       "slug": "supplier-bill",
@@ -5715,7 +5853,7 @@
       ],
       "width": 1440,
       "height": 1025,
-      "sha256": "22f7864f377b022b5ddae0ba41abba027a8eee425d0726018f3e7170babe40f2"
+      "sha256": "ef38ef0e47f8a7dd573b5b062ac9511d864f92f05a3c6009af82cb1699ad10ae"
     },
     {
       "slug": "customer-invoice",
@@ -5767,7 +5905,7 @@
       ],
       "width": 1440,
       "height": 1101,
-      "sha256": "334b6693fbb82369488f35b60957c9b61302bb71bd5c5d4124a47976f745ad27"
+      "sha256": "b746b8b56205eb7f9ad9ef80f1aaad3edfedc4b45522c311b22113a8e6b6b6db"
     },
     {
       "slug": "journal-create",
@@ -5799,7 +5937,7 @@
       ],
       "width": 1440,
       "height": 1019,
-      "sha256": "fe1bcb4056fcd6421dd380ebd1f6207542f76af589aab02f83a203085f5ad341"
+      "sha256": "27c45e1baf1bb252451b65da4654317f47ad1c1c497b9b726a9be3774419f7c0"
     },
     {
       "slug": "site-expense",
@@ -5844,7 +5982,7 @@
       ],
       "width": 1440,
       "height": 1220,
-      "sha256": "d36a37354e915e76c0feec13a06861aff1855ed1af555636a02a37d3150a25de"
+      "sha256": "ded238ff031fe9da4201a30071458d716bdbb4d9ae16f8b0a48c5be3469d6559"
     },
     {
       "slug": "equipment-create",
@@ -5890,14 +6028,16 @@
       "remaining": [],
       "buttons": [
         "Back to Equipment",
+        "Remove",
+        "Add another document",
         "Cancel",
         "Save",
         "Save & new",
         "Save & close"
       ],
       "width": 1440,
-      "height": 1329,
-      "sha256": "cdeaf3207059be981b2eafa50eb602c0c60273fac1e8664d6ed2c9463254010e"
+      "height": 1722,
+      "sha256": "b82c4c4e05fc9b03cce9edd8cfa83188abd65f98933ca51e211f6055a26a4e9b"
     },
     {
       "slug": "marketing-lead",
@@ -5943,7 +6083,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "8dbaaaa419a11ef20ebe24b4943061a0335cf94bcbac56c0f3d514d3aebd367d"
+      "sha256": "20a671fece2d0b86f539520dc07d7274b6022f2bb692e1c0e25f94afe1b724b9"
     },
     {
       "slug": "hr-reports",
@@ -5958,7 +6098,7 @@
       ],
       "width": 1440,
       "height": 1128,
-      "sha256": "4d6cde8e9a92c787e6b5a14529b19f7d8464a92d1f0676888b9fc183b132819b"
+      "sha256": "e66ab9dc226fd0d80d9121681dfe241baec2b8ec5bf06675a787458ae70b88b6"
     },
     {
       "slug": "project-reports",
@@ -5974,7 +6114,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "012373f63dce72fbd4bdb8bf921c7a7c9450f22466bb03fcfd7e01d577cd1e61"
+      "sha256": "aef65df14e0278863ef0fe5b1f6e1c6a32ea5031e2d9721d51559f83d6ba88a6"
     },
     {
       "slug": "trial-balance",
@@ -5991,7 +6131,7 @@
       ],
       "width": 1440,
       "height": 1225,
-      "sha256": "a460fc8030d8b415bfff779c578776552d2d685ef0224dfd58de0502b7ce6102"
+      "sha256": "02f59d6e0a922f0f3dcfcb81e69abeefa30aa28c488e5e1c3bae1257b7d1c0ac"
     },
     {
       "slug": "vat-report",
@@ -6009,7 +6149,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "bcb9dda1e1acb2475e5627dbbfeab290c2b6a8c499fd8a3be2928fa730b64f23"
+      "sha256": "a70b56a9588c24c449f15167d67ed2a82a150197958ee19516bc55cce8441a46"
     },
     {
       "slug": "my-approvals",
@@ -6023,7 +6163,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "7197a0eb95d345ca31920df87929a8aad6bbd361272d973aea1561a14f21d700"
+      "sha256": "db923e5ce9621d8cb3f84cb83379ec4cdd779384c2a26b43ff3cbb2354998ed4"
     },
     {
       "slug": "dashboard",
@@ -6037,14 +6177,14 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "89baaa5912a84ea6e40df2a32bf2b3a9e8f8a95383cc018e09d2a86c5b1132fb"
+      "sha256": "bd4111c7361f3e38367a8fd3905e3deb2792cbed7dc4a18d6a3fe6530b7ddb00"
     },
     {
       "slug": "dashboard",
       "lang": "ar",
       "mobile": true,
       "image": "ar-dashboard-390.jpg",
-      "sha256": "55adcda9135aa61b66e1cab11cac659b201236176be7618d14c39aefb051aa9b"
+      "sha256": "0073ceb43dd4c6fb198772849d154c8cd8a2439c9bfa6f6251544e41c8a66898"
     },
     {
       "slug": "customer-create",
@@ -6060,11 +6200,6 @@
           "name": "name",
           "label": "اسم العميل *",
           "value": "Al Noor Training Development"
-        },
-        {
-          "name": "code",
-          "label": "رمز العميل",
-          "value": "CUS-TRAIN-NEW"
         },
         {
           "name": "contact_person",
@@ -6100,21 +6235,23 @@
       "remaining": [],
       "buttons": [
         "+ جديد",
+        "إزالة",
+        "إضافة مستند آخر",
         "إلغاء",
         "حفظ",
         "حفظ وجديد",
         "حفظ وإغلاق"
       ],
       "width": 1440,
-      "height": 1870,
-      "sha256": "191910e8b7a326100e4901b9ac620e0876069b0b4a627054d4589b4a1376f022"
+      "height": 2295,
+      "sha256": "d2d2296d11be1091c49db1e251a4a2da3b6237df7d15adadb413007cd9e5b42e"
     },
     {
       "slug": "customer-create",
       "lang": "ar",
       "mobile": true,
       "image": "ar-customer-create-390.jpg",
-      "sha256": "7e348aee5475c38980544bc62d4474b7f67af344b68637866abc1e184ddfc927"
+      "sha256": "b412ebe84303c89d0d12982621c786446131fbb2b63dcbf0c98771a8a308cf13"
     },
     {
       "slug": "customer-view",
@@ -6132,8 +6269,8 @@
         "عرض السجل"
       ],
       "width": 1440,
-      "height": 4335,
-      "sha256": "b8dd8fa1e34c47f81e9bf7484a2f7b0fe7a59ff1491b3cfcd658674d0ec00c63"
+      "height": 4540,
+      "sha256": "3c98a709ef7db7b73e1098ba6ffa3766cd739f130644df3fba315a6565f6b9ca"
     },
     {
       "slug": "customer-manage",
@@ -6151,14 +6288,16 @@
         "عرض (للقراءة فقط)",
         "العودة إلى العملاء",
         "+ جديد",
+        "إزالة",
+        "إضافة مستند آخر",
         "إلغاء",
         "حفظ",
         "حفظ وجديد",
         "حفظ وإغلاق"
       ],
       "width": 1440,
-      "height": 1342,
-      "sha256": "68879ac25365030f6d127b56e2834353176f96ed898bfb4437c410affb1f99c8"
+      "height": 1826,
+      "sha256": "1928f3f077836e2f7b7b21cb4a71a883ec3dce83194a5758c786587a4263afe5"
     },
     {
       "slug": "supplier-create",
@@ -6179,11 +6318,6 @@
           "name": "name",
           "label": "اسم المورد *",
           "value": "Gulf Training Materials"
-        },
-        {
-          "name": "code",
-          "label": "رمز المورد",
-          "value": "SUP-TRAIN-NEW"
         },
         {
           "name": "contact_person",
@@ -6224,21 +6358,23 @@
       "remaining": [],
       "buttons": [
         "+ جديد",
+        "إزالة",
+        "إضافة مستند آخر",
         "إلغاء",
         "حفظ",
         "حفظ وجديد",
         "حفظ وإغلاق"
       ],
       "width": 1440,
-      "height": 1155,
-      "sha256": "1dbc62c1dee816cfe1044d951db21f29d196a6b7b2a40c057f70281380389774"
+      "height": 1580,
+      "sha256": "3d589759ed37c452abe57977b0f6b05032729f06e2b0ada984b414fd8d051f32"
     },
     {
       "slug": "supplier-create",
       "lang": "ar",
       "mobile": true,
       "image": "ar-supplier-create-390.jpg",
-      "sha256": "a999c223d86a1a7770812b5f463a0e6bbf8337ae77e889be90aa11e24ebb9be2"
+      "sha256": "965380faf3118ba89884adc6cbaa8d9d84b5ccb07d108055e20dc9cc52db4194"
     },
     {
       "slug": "supplier-view",
@@ -6257,8 +6393,8 @@
         "تعديل المسودة"
       ],
       "width": 1440,
-      "height": 3405,
-      "sha256": "d590241033d55883cc7d64daacdf3299c00400139e3d71c81081d20601045231"
+      "height": 3818,
+      "sha256": "0670af361db81befb197f0bf63c01fa29a8153c089ebe31cba11ad80d4d41f20"
     },
     {
       "slug": "supplier-manage",
@@ -6276,14 +6412,16 @@
         "عرض (للقراءة فقط)",
         "العودة إلى الموردين",
         "+ جديد",
+        "إزالة",
+        "إضافة مستند آخر",
         "إلغاء",
         "حفظ",
         "حفظ وجديد",
         "حفظ وإغلاق"
       ],
       "width": 1440,
-      "height": 1196,
-      "sha256": "e7dec0f074a26db8012284c9b16a57c555d661b4089e69e00703e9ce51ac3dc4"
+      "height": 1680,
+      "sha256": "846c25249aa3d0cf01f8aea2f0632b57a2350b3b97763fe826de879a6c58b9fb"
     },
     {
       "slug": "project-create",
@@ -6337,7 +6475,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "812c5f5adf61eb188cd9fd4e9221cfdd9073ce92702a37a367d276d2a4427b5a"
+      "sha256": "a6ca4f7b8c89836bfedc513d86ea952ea8684d077c66d8561674b5c904ce36e3"
     },
     {
       "slug": "project-view",
@@ -6353,7 +6491,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "4d7dea6bece7f31016b01ee1277fb44aa27104383de45a105825eaa0d18dde5f"
+      "sha256": "100d12f6c69df7dc7f5a8d08cfa1bc17e2ee92851b271da3bfd13d418348e861"
     },
     {
       "slug": "project-manage",
@@ -6381,7 +6519,7 @@
       ],
       "width": 1440,
       "height": 1260,
-      "sha256": "a490059b74d5d0fb02205c6785dffc19befcadfd81c84b3f47110b90ff3a112a"
+      "sha256": "b558802d18cafee3a9f51a824419bfc1519f693338ee58dbe26f4b0749e0cf69"
     },
     {
       "slug": "project-budget",
@@ -6395,7 +6533,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "4f829e23f685e8b0c12d266ec307b09b21766321b7034ac7a90a5f51f4367d49"
+      "sha256": "87ab0565dcc97109b6dad4b50994f465453dc6edd4f0f469a7cbd97bcb6d2d4b"
     },
     {
       "slug": "site-create",
@@ -6437,7 +6575,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "4f1eaa653f73cecd384e0aff8982d0f472f7a6f10f36ed5e8ae3c8b0744ece6a"
+      "sha256": "7d78297ad4032983f6fb706da5e965eb7f667b6899a6b21644c6f22cab0d8619"
     },
     {
       "slug": "site-view",
@@ -6451,7 +6589,7 @@
       ],
       "width": 1440,
       "height": 1059,
-      "sha256": "36fdff0424f56b53c39ea93013b193e426ce644e8d49611e32d7d3e634cad737"
+      "sha256": "97a66bf74ba8c6c89bccaa7c33cdc139b59b92b1b4a0668d90e952fe05b798d1"
     },
     {
       "slug": "employee-create",
@@ -6503,8 +6641,8 @@
         "حفظ وإغلاق"
       ],
       "width": 1440,
-      "height": 2026,
-      "sha256": "0566a814c491a721f3947b91d53256f67a894286aa771071e717ef8237f971dc"
+      "height": 2113,
+      "sha256": "afa310352840c895d01bd2dc15b2e52cc2ee07d2501021419ec818fa2de502a2"
     },
     {
       "slug": "employee-view",
@@ -6519,8 +6657,15 @@
         "عرض السجل المرتبط",
         "تعديل السجل المرتبط",
         "عرض السجل",
+        "إدارة التأشيرات",
         "إضافة حضور",
+        "الكشف الشهري",
         "تعديل",
+        "2",
+        "Next »",
+        "2025",
+        "2026",
+        "2027",
         "إنشاء إجازة",
         "عرض",
         "إضافة عمل إضافي",
@@ -6530,8 +6675,8 @@
         "عرض الكل"
       ],
       "width": 1440,
-      "height": 3450,
-      "sha256": "374687e9784e83662259cf8b2ff6e780bb9c23f77d1b9d0fdb36d639759b8cb6"
+      "height": 3927,
+      "sha256": "536f79e17e2affa137f9df800429dcf60faf30cfad1c3fb3c4357c5616b80f16"
     },
     {
       "slug": "employee-personal",
@@ -6565,14 +6710,14 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "eb9c2a76b390bd98af7f51f3435905e278a969bb19eeb202f8f69d897449f45e"
+      "sha256": "05a0cf3cb8abc1164460bbec4efbf9c87650c83a4f54666486f774f71c37dec9"
     },
     {
       "slug": "employee-personal",
       "lang": "ar",
       "mobile": true,
       "image": "ar-employee-personal-390.jpg",
-      "sha256": "33f10b4e679420f3f4ad1d11ea74f7fce19822c07e20089c0aafc8b62a233e77"
+      "sha256": "64e64d99fb38a4ef96464e458cae5e5cf4a2a8fb74b5046282ee4f14a8f7f348"
     },
     {
       "slug": "employee-employment",
@@ -6595,7 +6740,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "f82e1597656299830eae9df19bcc2c7ae78f88507eec6254dfa6ea6707c1a30e"
+      "sha256": "8635eb36121f9a78490823612d5136397d67dd58ba95e8195c97b8a48284388a"
     },
     {
       "slug": "employee-salary",
@@ -6633,8 +6778,66 @@
         "حفظ وإغلاق"
       ],
       "width": 1440,
-      "height": 1000,
-      "sha256": "b82bb64a6eb821aec37ffe5573c8cdf719c4a3497d9ff63100c9bc78e4956907"
+      "height": 1001,
+      "sha256": "fb73108ca5e66eb7148ea6a634c533d038b83fd50c02147ddeb76875c1d878b0"
+    },
+    {
+      "slug": "employee-visas",
+      "lang": "ar",
+      "image": "ar-employee-visas.jpg",
+      "values": [],
+      "remaining": [],
+      "buttons": [
+        "العودة إلى الموظفين",
+        "عرض السجل المرتبط",
+        "تعديل السجل المرتبط",
+        "عرض جميع الأقسام",
+        "رجوع / القسم السابق",
+        "إلغاء",
+        "حفظ والبقاء",
+        "حفظ والتالي",
+        "حفظ وإغلاق",
+        "تعديل هنا",
+        "حذف"
+      ],
+      "width": 1440,
+      "height": 1135,
+      "sha256": "f2d4c5326a0a854ceaa084c83919d460c34dc768085207aa2d2407b063286bc9"
+    },
+    {
+      "slug": "attendance-sheet",
+      "lang": "ar",
+      "image": "ar-attendance-sheet.jpg",
+      "values": [],
+      "remaining": [],
+      "buttons": [
+        "العودة إلى الموظف",
+        "سجل الحضور",
+        "طباعة",
+        "عرض",
+        "الشهر السابق",
+        "الشهر التالي"
+      ],
+      "width": 1440,
+      "height": 1985,
+      "sha256": "5802bfa0bbc1509ca97a0fbd5755fb5654bf79d27b38755ad388464abd67c6ad"
+    },
+    {
+      "slug": "hr-dashboard",
+      "lang": "ar",
+      "image": "ar-hr-dashboard.jpg",
+      "values": [],
+      "remaining": [],
+      "buttons": [
+        "+ تسجيل حضور يدوي",
+        "+ إضافة موظف",
+        "فتح الحضور",
+        "فتح",
+        "عرض الكل"
+      ],
+      "width": 1440,
+      "height": 1993,
+      "sha256": "5f230fcd98073bfd5295f952d8a00ad67ab61190b8bc41ed29347d28134a04a1"
     },
     {
       "slug": "leave-create",
@@ -6675,7 +6878,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "8d3658c86a2fd2db1717f2ce3839332ebfb0c0ffe78ba557d057179e1a69342a"
+      "sha256": "79f58e469670a1dc0180c07a145b1d6c96baedfc348cbedbfcad986926cd99b6"
     },
     {
       "slug": "shift-create",
@@ -6720,7 +6923,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "fdedd2a2b177a09591d2c33aea203b54d5cd7556f5bc7628d857943104ea6eef"
+      "sha256": "d5f9d4dc5addc6a1ce4132f95a91c5172a70c11ce93dadc72f51806327ef358e"
     },
     {
       "slug": "payroll-create",
@@ -6760,7 +6963,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "b5d9028386dab2e371901429c4395fff1aedd3128398892b35b0e3b90302ad69"
+      "sha256": "4f3585d7d753b32d1286f4756cbd19f392c71256fcb6f796d2eb49b0a1f6f878"
     },
     {
       "slug": "user-create",
@@ -6787,7 +6990,6 @@
         "Primary Role"
       ],
       "buttons": [
-        "Upload Profile Photo",
         "+ جديد",
         "إلغاء ربط الموظف",
         "إلغاء",
@@ -6797,7 +6999,7 @@
       ],
       "width": 1440,
       "height": 1410,
-      "sha256": "d6ce04947a4e3955ae99c25f7046db0be19a867f20b85a27f50647bad9eab9c4"
+      "sha256": "c5fbe2a488733c58473ece247081fcfd6d9c85c69fd013603e8a01d7ca48160f"
     },
     {
       "slug": "employee-to-user",
@@ -6824,7 +7026,6 @@
         "Primary Role"
       ],
       "buttons": [
-        "Upload Profile Photo",
         "+ جديد",
         "إلغاء ربط الموظف",
         "إلغاء",
@@ -6834,7 +7035,7 @@
       ],
       "width": 1440,
       "height": 1428,
-      "sha256": "63b93dca8788a457b3457e7f013ea7944b2214c02943893a18441d83f041edd6"
+      "sha256": "c0785688cb6ff22229e5d2f139a15784cca4e0b82268d0bd0784b550519bc272"
     },
     {
       "slug": "role-create",
@@ -6862,7 +7063,7 @@
       ],
       "width": 1440,
       "height": 1989,
-      "sha256": "2097f40466f9edb73b8013dba727f082634863f702949d3222ac6e45b0b46834"
+      "sha256": "e35e335f683fb3d57f55deb7f5e29c4e6448465a1bc5753d8eec5bf4364e2163"
     },
     {
       "slug": "permissions",
@@ -6871,6 +7072,7 @@
       "values": [],
       "remaining": [],
       "buttons": [
+        "الصلاحيات الفردية",
         "Apply",
         "Save Permissions",
         "Select all visible",
@@ -6878,8 +7080,8 @@
         "Reset"
       ],
       "width": 1440,
-      "height": 1213,
-      "sha256": "e1a24d10c0275edd12effc3d7333a543609b1b60d62d0c4e150a30e2b431551e"
+      "height": 1277,
+      "sha256": "3d3b9cf81fdcabd7785bd89a1b7383ff8181f001db84e3db30dabba35e0ed158"
     },
     {
       "slug": "item-create",
@@ -6936,7 +7138,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "66a7fdedf8fbc1c9c1e886dd6fbe9178eda4e1cd681af74ff0cbe0240f2881a2"
+      "sha256": "5d71af525dded94900b77375f920fbae5f4160c1e683a16ed53f89a617c4dc34"
     },
     {
       "slug": "warehouse-manage",
@@ -6954,7 +7156,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "30edb2efea39f6dde3a11f9129e545717a7a75d28b36949c01336210b476ec06"
+      "sha256": "3c156a6f527e35c1e860dde7f1b3d8a428599aad3d9cb421af868c6ce4391820"
     },
     {
       "slug": "purchase-request",
@@ -6994,7 +7196,7 @@
       ],
       "width": 1440,
       "height": 1072,
-      "sha256": "b74e252b6d0ba528b4cae44953dd4c04908db36be8024a37895fa81bfc105dd0"
+      "sha256": "baf65940a86ddb0ab9b84784f8691223c1f6af9651f3c0684cea77fae113fbe5"
     },
     {
       "slug": "purchase-order",
@@ -7042,7 +7244,7 @@
       ],
       "width": 1440,
       "height": 1336,
-      "sha256": "01d96e79a8654d96e06764009eb0787de8c7305ad2162720b224fab412cf8539"
+      "sha256": "7ce59f1caf056f18ec799df1f45f7c6641d98799a2089dfb8a444c4b1db7777c"
     },
     {
       "slug": "goods-receipt",
@@ -7098,7 +7300,7 @@
       ],
       "width": 1440,
       "height": 1060,
-      "sha256": "3521f327417e9014b7442f5087307894054bedefb2bc1f0c629f1f2549be0989"
+      "sha256": "3f3445df52567820f31263deab587cfa72d56d2558ad9ed82a4eef0a8f785ac3"
     },
     {
       "slug": "stock-issue",
@@ -7138,7 +7340,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "059e0d57a5d6c2cea1c595e7cdd64dea138d03fd0f5709434d05e4907ee3b089"
+      "sha256": "208a2d514e2519b8f229f0a61f57b7f4703594adc8a044b2067436008b155436"
     },
     {
       "slug": "stock-transfer",
@@ -7175,7 +7377,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "390bcf54aa59f3b774cbbae1b68fecdbf07e88b9c9cec38dccd4f10656501620"
+      "sha256": "54cfce56d33a5e08f0965a322a374690720c729756e42685943fb1b905946df1"
     },
     {
       "slug": "supplier-bill",
@@ -7227,7 +7429,7 @@
       ],
       "width": 1440,
       "height": 1025,
-      "sha256": "3fb66bce1ef9ab5eca7dbdd4bcd821450d41c70a29c3917acbf3ba70be31bd34"
+      "sha256": "9aa5a0e2e416d4364a7e8b3bd10d1ebbf8fa332c7285bf978dceaf047fc3c2f9"
     },
     {
       "slug": "customer-invoice",
@@ -7279,7 +7481,7 @@
       ],
       "width": 1440,
       "height": 1087,
-      "sha256": "9cef72a55afc309693685628ca229faec8e16042e0b091db8567f2a2605f501e"
+      "sha256": "d6de501de7427e55f5799954c642a4303531f7d697fd122ce06ae5de1987f758"
     },
     {
       "slug": "journal-create",
@@ -7311,7 +7513,7 @@
       ],
       "width": 1440,
       "height": 1019,
-      "sha256": "b0b5fd47b16468706fc8866ba1dd2a26d3b772a02088a9b7acdb5a5b7d52da9b"
+      "sha256": "eef69d2984a1333373425283d9938271ce3e76aa9fd31a6d62926c029841a3a0"
     },
     {
       "slug": "site-expense",
@@ -7356,7 +7558,7 @@
       ],
       "width": 1440,
       "height": 1220,
-      "sha256": "0fd6789e4c6db5a0b50c86f5d5ec0e1ccaacdf4363d065b29f921f0c6b3eb209"
+      "sha256": "62f5dade04b923368841155904916c35ce99b37201f1732927df8558ae888742"
     },
     {
       "slug": "equipment-create",
@@ -7402,14 +7604,16 @@
       "remaining": [],
       "buttons": [
         "العودة إلى المعدات",
+        "إزالة",
+        "إضافة مستند آخر",
         "إلغاء",
         "حفظ",
         "حفظ وجديد",
         "حفظ وإغلاق"
       ],
       "width": 1440,
-      "height": 1329,
-      "sha256": "12ff35138a6d2340e5a1c2d4f044bfdb9afbdd04ef0dbccbc8a94db004f2d78d"
+      "height": 1722,
+      "sha256": "4f6ad24df98a0984c7ced62520468166d3dd3cb1cd5f5fcf869c40e778635f71"
     },
     {
       "slug": "marketing-lead",
@@ -7455,7 +7659,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "458c143b77f3584264e2192ec6c9e474c04fd9beb2dd9f19ddcca676abdd0892"
+      "sha256": "266f427b7b6813afe54cda2d306fd04bb80bd09cd5ff32489b7556d9f0aff323"
     },
     {
       "slug": "hr-reports",
@@ -7470,7 +7674,7 @@
       ],
       "width": 1440,
       "height": 1128,
-      "sha256": "acb20ab057365985abff9ce865ca956c64d9bd46ffe1eb5be4b2069a8d88b5af"
+      "sha256": "615982d5f649ec0aa5cb9fc4c956cb71919e211933476c8fbf85c23b4f2878f2"
     },
     {
       "slug": "project-reports",
@@ -7486,7 +7690,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "26943757491d8b0f5f3867919339f59af5b7f24135519a80789ea5790c08897c"
+      "sha256": "4141030d3eb462558ff0326822489d27e046ab6162d09a0478e4bb10491a022e"
     },
     {
       "slug": "trial-balance",
@@ -7503,7 +7707,7 @@
       ],
       "width": 1440,
       "height": 1225,
-      "sha256": "8c29dade85ca5bd639d6b22aa6709d2e7ccf4f5b81122527d7c8a38680a21f79"
+      "sha256": "fbcb5fb912aca01d503d8d566a83ef26654f0ae191857923fe4ee3e139a1d160"
     },
     {
       "slug": "vat-report",
@@ -7521,7 +7725,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "08b6867b91e115817702236a352166b80fb3de5dd0fe026c5aba937ed67d4735"
+      "sha256": "bc3ffa4a5c9d0eccb9484354bc3b18f8e54ae9bc636bfceb4759aeaa58ff77b2"
     },
     {
       "slug": "my-approvals",
@@ -7535,7 +7739,7 @@
       ],
       "width": 1440,
       "height": 1000,
-      "sha256": "a10fc80486b03ee65aa7bdc11b3d53312494a27204e17b31ebb91793603d7ef4"
+      "sha256": "4902c140a24a00e6812844a5b2822a40faeaa3ba20999139e7c5d84694f54d6d"
     }
   ]
 }

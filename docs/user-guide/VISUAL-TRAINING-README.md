@@ -6,7 +6,7 @@ The supplement accompanies the existing 23-chapter manual, Screen Index and 28-w
 
 ## Coverage
 
-- 43 screens in each interface language: Dashboard; Customer and Supplier Create/View/Manage; Project Create/View/Manage/BOQ; Site Create/View; Employee Create/View/Manage and salary; Leave, Shift, Payroll; User Create and actual employee lookup/autofill; Role and Permission Matrix; Item and Warehouse; PR/PO/GRN, stock issue/transfer; Supplier Bill, Customer Invoice and balanced journal draft; Site Expense; Equipment; Marketing; HR/Project/Trial Balance/VAT reports; My Approvals.
+- 46 screens in each interface language (December 2026 adds the employee Visas panel, the monthly Attendance Sheet and the HR Dashboard with upcoming HR dates): Dashboard; Customer and Supplier Create/View/Manage; Project Create/View/Manage/BOQ; Site Create/View; Employee Create/View/Manage and salary; Leave, Shift, Payroll; User Create and actual employee lookup/autofill; Role and Permission Matrix; Item and Warehouse; PR/PO/GRN, stock issue/transfer; Supplier Bill, Customer Invoice and balanced journal draft; Site Expense; Equipment; Marketing; HR/Project/Trial Balance/VAT reports; My Approvals.
 - Four additional 390px full-page mobile screenshots per language: Dashboard, Customer Create, Supplier Create and Employee Personal.
 - Verified sample fields and selected fixture dropdown labels; remaining required fields are listed instead of pretending every example is ready to submit.
 - Bilingual explanations of View versus Manage, save/stay/next/new/close, previous/back, quick-create, distinct approval/posting/payment actions and connected workflows.

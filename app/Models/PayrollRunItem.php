@@ -9,7 +9,7 @@ class PayrollRunItem extends Model
     protected $fillable = [
         'payroll_run_id', 'employee_id', 'basic_salary', 'total_allowances',
         'overtime_amount', 'total_deductions', 'gross_amount', 'net_amount',
-        'present_days', 'leave_days', 'remarks',
+        'present_days', 'leave_days', 'absent_days', 'late_minutes', 'worked_minutes', 'attendance_overtime_minutes', 'remarks',
     ];
 
     protected function casts(): array

@@ -293,6 +293,7 @@ Route::middleware(['auth', 'active', 'password.changed', 'permission', 'scope'])
         Route::post('attendance/mobile/locate', [MobileAttendanceController::class, 'locate'])->name('attendance.mobile.locate');
         Route::post('attendance/mobile/check-in', [MobileAttendanceController::class, 'checkIn'])->name('attendance.mobile.check-in');
         Route::post('attendance/mobile/check-out', [MobileAttendanceController::class, 'checkOut'])->name('attendance.mobile.check-out');
+        Route::get('attendance/sheet/{employee}', [AttendanceController::class, 'sheet'])->whereNumber('employee')->name('attendance.sheet');
         Route::resource('attendance', AttendanceController::class)
             ->except(['show'])
             ->parameters(['attendance' => 'attendance_record']);
