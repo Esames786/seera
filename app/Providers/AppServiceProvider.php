@@ -14,6 +14,8 @@ use App\Models\EndOfServiceRecord;
 use App\Models\EquipmentAsset;
 use App\Models\EquipmentAssignment;
 use App\Models\EquipmentDocument;
+use App\Models\EquipmentRentalContract;
+use App\Models\EquipmentRentalTimesheet;
 use App\Models\EquipmentFuelLog;
 use App\Models\EquipmentMaintenanceRecord;
 use App\Models\GoodsReceipt;
@@ -75,6 +77,7 @@ class AppServiceProvider extends ServiceProvider
             Project::class, Site::class, Warehouse::class, SiteExpense::class,
             Employee::class, AttendanceRecord::class,
             EquipmentAsset::class, EquipmentAssignment::class, EquipmentFuelLog::class, EquipmentMaintenanceRecord::class, EquipmentDocument::class,
+            EquipmentRentalContract::class, EquipmentRentalTimesheet::class,
             EmployeeDocument::class, LeaveRequest::class,
             OvertimeRecord::class, SalaryStructure::class,
             EndOfServiceRecord::class, PayrollRunItem::class,

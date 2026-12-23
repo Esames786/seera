@@ -13,35 +13,35 @@
   },
   "approval_workflow_steps": {
     "rows": 7,
-    "sha256": "b4b4dc05b20efd4351a053bb206edc14b295245867fad7b29b07bae5652f027f"
+    "sha256": "ad48407430734a77c3042eb1a8bf1e1a932a65d8d53e61af64cd3580b0cd2b25"
   },
   "approval_workflows": {
     "rows": 3,
-    "sha256": "2a79ae2db5d5379eab84cc5ba60bc9e4f94ea8fa3e2096f279be63553931b1a8"
+    "sha256": "4dbe0c098856ae829ef6e48ddca0f0f70a9c83cdb3ea34c4b2ab54c703c82204"
   },
   "attendance_records": {
     "rows": 124,
-    "sha256": "b728e17d2d0bebaf2145faa312bdea84288bbc121db409749be6f9eaac837214"
+    "sha256": "013b35d4529569ef88d68534abb1539488910d7b0f023b7a383e8a30d4d74287"
   },
   "automatic_posting_rules": {
     "rows": 9,
-    "sha256": "95d9c57372463319d1c4db36efc0d36a5173ee43253691146c9a99775ca07567"
+    "sha256": "51c8b0fd073356813f248c5ed039694ebac93694075ba7a60c15a3fe3579ad1a"
   },
   "branches": {
     "rows": 3,
-    "sha256": "a486abec92bef305e1115e8c88c0036748b342cdb0cf60636ca4ae00b27f6440"
+    "sha256": "d8109d1cbd0ae440403289b4b48a0cd40159b6d77cd03827ea64fcce6251a2eb"
   },
   "chart_of_accounts": {
     "rows": 26,
-    "sha256": "0ff85cab17f07dafbcd227687f62ad6d23cac040fa22f5d494bd8857c21ff482"
+    "sha256": "74f2dfd8c68a160dada0e4adae7d526ca87b1849a1af370b7aa23f74c0f76d4d"
   },
   "company_profiles": {
     "rows": 1,
-    "sha256": "b8f14f1400435d7a729e78a0416917393d85a75e17981d7d1999888521955b50"
+    "sha256": "cce088e547fb2fbaa9ee160119d9c6595a30246125ee9049ce0531d54592867c"
   },
   "cost_centers": {
     "rows": 20,
-    "sha256": "e61f2f8305f3cd128893b9c76b73f60d5ea7ace831f30b6478edb7997de3e0fc"
+    "sha256": "dab712c9b320e494ed030da4099bf37efe071281e41a0ac0c6003593659e146f"
   },
   "customer_adjustment_note_lines": {
     "rows": 0,
@@ -69,11 +69,11 @@
   },
   "customer_invoice_lines": {
     "rows": 4,
-    "sha256": "8e2b82368774fc573fc34e1575f8397c69b39ad07120bf61cfe467a53539c5e0"
+    "sha256": "77b6a0f503af3d9a7bbca49ada27531c3d1b0a8a15cab9c7c858622fcabae9fd"
   },
   "customer_invoices": {
     "rows": 4,
-    "sha256": "d20f89d4c45c06ea2d61074b95b436169a04651300924b3c2ba8738469ab68ff"
+    "sha256": "ff954883580bd8965bd974bf199a010d5e70d251b7528e9fbceadc058030ba01"
   },
   "customer_notes": {
     "rows": 0,
@@ -81,47 +81,47 @@
   },
   "customer_receipts": {
     "rows": 2,
-    "sha256": "afcf3ee67b3976665345a4056be2856901a3981ec60aa5605649a85cd434934c"
+    "sha256": "5554b8316775a34af1c43ba1d037769ce29b21e274427b96c65868416b692122"
   },
   "customers": {
     "rows": 3,
-    "sha256": "cfc5c74a103a9350eaa0ce75103070d049389d82543caeaa2cb571b4f04f55aa"
+    "sha256": "12288d935cbf98daec1879a367d5315f788077a6a01ddfe25bf4762e17e68f4f"
   },
   "departments": {
     "rows": 7,
-    "sha256": "79ebcd70ad52b86ad33b5a8dffebbaf80549ea5ea4dcfad259dcaaf23b958f3d"
+    "sha256": "c9793e7d20fbaee7b0f53b98f51bc5715ed9abacb51754d6e44803a7f5fe1e9e"
   },
   "designations": {
     "rows": 12,
-    "sha256": "a158b5a40e984bc3d9f2e461380ca62e603e440790d9969d562d348e37f61e98"
+    "sha256": "7d0a2f71a4dc46eb76293ccd91a97f0057dac1138db9d3d142ef8ba35c1af295"
   },
   "document_sequences": {
-    "rows": 8,
-    "sha256": "4d8d89c24b3bdb965c394114c8c56be853dbff060f2bd032874d6e73dca6fd8b"
+    "rows": 9,
+    "sha256": "d160b7ef480cc28711eda9899965bfe8e5b4daae67c586d9393efc388062060a"
   },
   "employee_documents": {
     "rows": 46,
-    "sha256": "da56b22d65ec9fda74f0e4281cffc70d7f7d6cf42e043b4dd7f053c611361c43"
+    "sha256": "5eb10ad10780d4545758db6bdbcf4351bb68f1f96e6589641c50b2f58d5ef06c"
   },
   "employee_shift_assignments": {
     "rows": 20,
-    "sha256": "bb45e4625403ed088158b2241f91b2bc115d33643580716014280cd186bfa2fa"
+    "sha256": "bf634a8e87e7740c3ae94b64bb07c5f372dbb6f69fe8248601f6ad7529609a7b"
   },
   "employee_visas": {
     "rows": 1,
-    "sha256": "c98832ba582648213f5e32422210eb39ebcca02bf22e8e170aad69c486ccfa1a"
+    "sha256": "7c0c5ca69faa7cf2c252622c12b71b59c4bcff316352ea784868f119eba6692e"
   },
   "employees": {
     "rows": 21,
-    "sha256": "85464154a6f19420a912b884c2bb7d2fa9eca65a8a3f349ef21388d44575deef"
+    "sha256": "2a0a752f9ac082ae42a5ea48295f1e5da6f97fe70927508db5e39b23a1e53bef"
   },
   "end_of_service_records": {
     "rows": 3,
-    "sha256": "ea206dd52604995b7ccd4e7caf623f5246d94f544eabdca1a7eede5d03aab7d9"
+    "sha256": "0a6397dbb15a626d5240384b7018070043c361aba06fc238ffc5a87a55458c3d"
   },
   "equipment_assets": {
-    "rows": 0,
-    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    "rows": 1,
+    "sha256": "9281b56b22e9151ce5c16013f51c17021c80ed3d467aa1c70770a531f83e8261"
   },
   "equipment_assignments": {
     "rows": 0,
@@ -139,9 +139,21 @@
     "rows": 0,
     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
+  "equipment_rental_contracts": {
+    "rows": 1,
+    "sha256": "390ca20f353d280d12c418af040bddb67b466b5c697a6865cf66fe275cca81cc"
+  },
+  "equipment_rental_timesheet_days": {
+    "rows": 30,
+    "sha256": "3af27861bb8dd065c4d5fef83ed65cf9030e3f2a3538068061833d60dba10e20"
+  },
+  "equipment_rental_timesheets": {
+    "rows": 1,
+    "sha256": "182e2fa944b16760fc35eb4b5c15eb576fb7815f93f958538885df434dad270b"
+  },
   "expense_categories": {
     "rows": 5,
-    "sha256": "271e2f244e8459c78c1f84500d98132d08f81fbcf329999b4cfa83fe7c478984"
+    "sha256": "ce9abc655bb280b1fcc36bd7bcbaf759fc19e0183105f75201ef9cec615f15a0"
   },
   "failed_jobs": {
     "rows": 0,
@@ -149,19 +161,19 @@
   },
   "goods_receipt_lines": {
     "rows": 15,
-    "sha256": "941c15c3f1277d65386eb9f628d41fe76f3d02e67ca92e644a420a933a2a451b"
+    "sha256": "0835528da294ec81106f9a0a70a8db360f92e600e210a6107fba11fbfad6ed0d"
   },
   "goods_receipts": {
     "rows": 5,
-    "sha256": "c6527f5dc90409e42a138432ba9faafc73f74d2a5a1cecca12245ccd9b5c9b6c"
+    "sha256": "9afc873234374201573f3eb2071c3900fc1c7c6179441efe6115873290384fc2"
   },
   "item_categories": {
     "rows": 8,
-    "sha256": "d618eb2ffdc49e13038cc0749b3e3ceb544a163a38db7d0c57a3be2fcfea5b1c"
+    "sha256": "0509079172dd14245362af0bbfb4ec40e931dc853f40885ddb2200a84a1407ba"
   },
   "items": {
     "rows": 40,
-    "sha256": "88e7a2589a8c029f41155bb1af159b82f12dd9220102f54af3d16870d159bc40"
+    "sha256": "ed8131a34e2e9bff2cfca059566af6ba9ef646f72379202591cfe00e9c28e235"
   },
   "job_batches": {
     "rows": 0,
@@ -173,23 +185,23 @@
   },
   "journal_entries": {
     "rows": 27,
-    "sha256": "62eaeabb87e087e6bf8520cada19d48050aa87e187926210b71aedbb93ea069d"
+    "sha256": "2b4e09c4fce6d09d438f505c5542fd2a895b66f3a1b50af0643ebe7c1ae35571"
   },
   "journal_entry_lines": {
     "rows": 84,
-    "sha256": "fc2233bb8748a0dc34b8d0fc360f79e5174bb0d074f3ee4870e0093daa7d394e"
+    "sha256": "16a85351d339929d63290fc49e56f75e1933b3e9ed4ee9620ff524fca7e8636b"
   },
   "leave_requests": {
     "rows": 8,
-    "sha256": "9781fa3fb4570e82b3e867b2aec35bc2a47b24230222c4e732a59adfd5a33c14"
+    "sha256": "5f1d015c9518a32280cc5f5da88dbd9814ea1307a2c2136163f2ddc668d65458"
   },
   "leave_types": {
     "rows": 4,
-    "sha256": "39f1dda805c9e21059b0d1f6a7cf51df8881b302aaf167ee4d1317fd3dccf2ce"
+    "sha256": "30dbd45500f0d5acf87ac03a39c8836bb9ee020cb4c5c13d897cdd79a7465efe"
   },
   "lookup_values": {
     "rows": 26,
-    "sha256": "2367099380060ab130a42fed7e9175d627d66f7e87e1f3e836159036d7e46c26"
+    "sha256": "93301cdfc0d1ced0a843fc0bcaaecf080fc8c963194ae419d298530cf367f1b4"
   },
   "marketing_leads": {
     "rows": 0,
@@ -200,8 +212,8 @@
     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
   },
   "migrations": {
-    "rows": 45,
-    "sha256": "000f18d39088697fc309f3f30facc5e565e3320b6bba02e372c2ccf113dbc654"
+    "rows": 46,
+    "sha256": "7edb7865dd3e5addf5a872c30a0b2974f3bfb45206ee6857d68d635b1db4b475"
   },
   "notifications": {
     "rows": 0,
@@ -213,7 +225,7 @@
   },
   "overtime_records": {
     "rows": 6,
-    "sha256": "a0d2bf66f54ca5a144c27621ba72ef54d943139bf415216f9e4c268e92366e8f"
+    "sha256": "14524f272f557e670f3e3bc102d662cb595d7928e86e55803252fa75b313ef08"
   },
   "password_reset_tokens": {
     "rows": 0,
@@ -221,7 +233,7 @@
   },
   "payment_terms": {
     "rows": 4,
-    "sha256": "840d981603ea92bad0c78af05a20edbd7112a70870cd1433f955b0e64e2473cc"
+    "sha256": "0c9009d39856cf0796fdcb34e10fb0c2f8ebdf61aa9c5cfa9a864f5c85b6feab"
   },
   "payroll_bank_exports": {
     "rows": 0,
@@ -229,11 +241,11 @@
   },
   "payroll_run_items": {
     "rows": 19,
-    "sha256": "eaea28cf481e00511a9fa73f0f16abdfe26b93ec50e94afac42b03d2e813492d"
+    "sha256": "6ae85f9139d262b800a9d5535a63ed117bd20fe24d7e9b97520375e49305f10a"
   },
   "payroll_runs": {
     "rows": 1,
-    "sha256": "463f8c20407c0305abf5e99a9b2d3c1eeee4224d1dfd429556495e2b81d1d222"
+    "sha256": "cbbbf9211685ec5eaba2c8077aa783a6b061c27cafea926df362c64e8b97e7f6"
   },
   "payroll_settlements": {
     "rows": 0,
@@ -241,7 +253,7 @@
   },
   "permissions": {
     "rows": 750,
-    "sha256": "21c3e34b12849b66df911ba0ee5cefcf773e4b8e096461fb04d59ce93064df81"
+    "sha256": "5ddf114ecc0ba516aef2449196a95e8f69f1fffe0fa9200952bf7153c82b4e31"
   },
   "project_budget_lines": {
     "rows": 0,
@@ -257,7 +269,7 @@
   },
   "projects": {
     "rows": 3,
-    "sha256": "cacba937dbd24b1534533c162d1a35cb25319f296bc1ac855ffb5663d4993c5c"
+    "sha256": "f3f93ab01d024a62fd3d4a2b41cda4d38b304c6e9a7bfb12a5b5e0f5e5aed149"
   },
   "purchase_order_attachments": {
     "rows": 0,
@@ -265,19 +277,19 @@
   },
   "purchase_order_lines": {
     "rows": 18,
-    "sha256": "158c96cfee258df0be1f96e866e784490d1ec9cac7b720826adfa7025ca7b14a"
+    "sha256": "e6c18cb93620266578d545c29cc10e8a54ec95ce87f0b5ea46c5bec3c110ce96"
   },
   "purchase_orders": {
     "rows": 6,
-    "sha256": "1db86faa1cae0aa040457f3ac8e7042e99af8e328fb671f36dd81cabc496ba74"
+    "sha256": "ef0769c376f2118aa63f5114858ca323b2bffb1bb546318476dcfada929be653"
   },
   "purchase_request_lines": {
     "rows": 24,
-    "sha256": "2bfa2bce0b64430f47053b1c7dc17cdac4a4c8198565db663a46159ddb965b8d"
+    "sha256": "5b55783d2af4ab61d90a85ae4f5fee8f00ab04223f63d1431a6deb84c83d0e45"
   },
   "purchase_requests": {
     "rows": 8,
-    "sha256": "0d85108a53c6d0d2655b51aff99975e2f4062cba51f416ca019d030f63b7aa6f"
+    "sha256": "2ade83d9d98afe7006b3eb3aeb65af8466e6e597bc4a528164201e846813583b"
   },
   "role_permissions": {
     "rows": 1056,
@@ -289,19 +301,19 @@
   },
   "roles": {
     "rows": 14,
-    "sha256": "6d3bcb301b6054f89745a153ecffcad793d37d80c4c1297c9c32ccffe980d8bc"
+    "sha256": "62a6a6262270cff5c8c9dad7f363237b977b6921bb64fd756cd4e1ced393a7ea"
   },
   "salary_structure_items": {
     "rows": 10,
-    "sha256": "ddb1ba9c71dff210b38b34b24bc3c8dd46cf40c15076eec76acb22b952be2d1e"
+    "sha256": "212655b8e4544d59eb5e4a4f47c45f885471f089d7f517556ae3faa26abfd636"
   },
   "salary_structures": {
     "rows": 20,
-    "sha256": "846419f8cd507c8a45167e46e217988c1c09cb88a3e94f9fd3600c8f86ec937a"
+    "sha256": "44de4cde46eb41dd9b35c3d3d423810ae2f4eb1c0a5f7cbed030181d3c76367b"
   },
   "shifts": {
     "rows": 3,
-    "sha256": "08f2bb3eb2bfdc7cb3024f5a925e6fdc0e6c7e458efd94204e7a337bb6edc934"
+    "sha256": "218e802fad0ff5005e919f2cfd95d64f3aeb390a9b4bf305859b6077a1f9dda9"
   },
   "site_expense_receipts": {
     "rows": 0,
@@ -313,31 +325,31 @@
   },
   "sites": {
     "rows": 4,
-    "sha256": "6c89c321d96399e24a6faa3960bd299000352c04ef3a61ca83f6b258bceb8e98"
+    "sha256": "3e802d0836479030eec471e63da498c195099d3dbcec8774f1723ba55a2b754b"
   },
   "stock_adjustments": {
     "rows": 5,
-    "sha256": "ce4795255899684c6dbd6965f850ff36cb397990fbab4728a3d0909c9d52b926"
+    "sha256": "e31303404cbb83ba5959de42c54d1e3521696dd764fdc95ea50a57bbd15d7c16"
   },
   "stock_issue_lines": {
     "rows": 20,
-    "sha256": "05e528c3033634dc5c8b3f7d80f0f04ff7d4eb6e92e2aa8d492466d97a11d8b6"
+    "sha256": "c26542b53fd343e293a89fd195bd1bcddbabcafe4c252ae8b05dc5c0d1e24d66"
   },
   "stock_issues": {
     "rows": 10,
-    "sha256": "38752d9310c09aab0fd2c4f6e66d66cac93d258ed64c81cffcbb281f338e9218"
+    "sha256": "c6ca8081f97203f541cd16e316ec333659564144e743e09d3e8270f743485a79"
   },
   "stock_ledger_entries": {
     "rows": 83,
-    "sha256": "91579c23237c7b8bfa5317573eae075c196a9453dd2b53d701ee510b09b07868"
+    "sha256": "88186508c12314ca08952035fcdb0a662f6fa6a191c07dec0385e6bedc98ab78"
   },
   "stock_transfer_lines": {
     "rows": 12,
-    "sha256": "6b745d2c8f983ec644ce2121065bddffeffe944b8fc6b42732434932d26947dd"
+    "sha256": "3e1b1201ce4ac4040c9f156b5fe2ffc21e59489f01b6499931b69fa6cce4d59c"
   },
   "stock_transfers": {
     "rows": 6,
-    "sha256": "a7daaa3b8f401b206dd4546f90c2795163e7ac6d99f413f5535dc6a2eefe8d57"
+    "sha256": "dea62024eb3d62847e94f0b2eca30abc5d745bb8ec60476cc6deaf39ae96b994"
   },
   "supplier_advance_movements": {
     "rows": 0,
@@ -353,11 +365,11 @@
   },
   "supplier_bill_lines": {
     "rows": 4,
-    "sha256": "d9198fb8ec189062a828ff0bcbf0e31e14c140ee40b316346d248be700b450a2"
+    "sha256": "d17706ea23eaeeaffcd787085155fdd27fcbaebff1933274bc67761e618f398c"
   },
   "supplier_bills": {
     "rows": 4,
-    "sha256": "16a0b77a69d4baef2eee3b618b8f864513f5fdd90c90f499a49514bda334ab58"
+    "sha256": "0a74eca332358c3ca2552b354316bea56c984f03842df33e1cd6e8a74d99448c"
   },
   "supplier_documents": {
     "rows": 0,
@@ -365,7 +377,7 @@
   },
   "supplier_payments": {
     "rows": 2,
-    "sha256": "49ce1104b946dbbd65f3eb6c1a139fba08fa607d3fc8248893bee9f683ff6dc1"
+    "sha256": "02d7e4960f50c43fae51fcc7b7141d6e4d62bd8b3b49e48326b37ad1d440799e"
   },
   "supplier_projects": {
     "rows": 0,
@@ -373,11 +385,11 @@
   },
   "suppliers": {
     "rows": 3,
-    "sha256": "33c8d415463b1acde224bbbb614915740c1ad3c76bec0ac84c2fae3f133e372a"
+    "sha256": "b63ca6fbf963251445362c8942b08f212861005677ba6732e4257860a2224597"
   },
   "units": {
     "rows": 8,
-    "sha256": "8bc4231004dd63509fb6e6668e22edb78695f1aa34637da36a8a5e45fadc2298"
+    "sha256": "3e86561f57821fe06897d02f64d6ff221ba446e85aff91482ff531a2eca2fa16"
   },
   "user_permission_overrides": {
     "rows": 0,
@@ -385,23 +397,23 @@
   },
   "user_roles": {
     "rows": 12,
-    "sha256": "75f8f4cf3170bdf5be52979770bcb3d97bcb3fbf94efdac5eca62c4b0022eebe"
+    "sha256": "19e0c06aa1a6a2d194b1df1abcbd5fcf9d794bcfbe16ca3ba4324d5f0e8fbd1c"
   },
   "vat_periods": {
     "rows": 2,
-    "sha256": "940d21e8bc527a51afd1a39dc188bf769a59b654d2d4d95013de81577522a099"
+    "sha256": "ad3d9335ffd742996e78b1b817e142076a313161ea698a2bfb4fa9803b2032bd"
   },
   "vat_transactions": {
     "rows": 6,
-    "sha256": "0357d2e9e2b81017a7899a35d562ad4cabdefbcec8900fecd7bb4f98f18faf88"
+    "sha256": "1f5d4b9affd27297400bf686d60eefcce3ba059a582b72b03fff82836e9b2a37"
   },
   "warehouse_stocks": {
     "rows": 52,
-    "sha256": "985b8a0371179cc50c695b0864e2b3ff2269bc41f9c4bc0fc12fca94ecb95353"
+    "sha256": "55993e55cda5f4004367bc07d1af544b08a0fd27a49fc1d7485e92bdae2e1c52"
   },
   "warehouses": {
     "rows": 3,
-    "sha256": "534d2860817a2b4887c46b68c1161f61d26a72e831a745eaca96fb6c9e7ca3dc"
+    "sha256": "4a13b577bf2ec9756652b385fc64a979be007cfe637406b245821f9b7dfcd24c"
   },
   "zatca_egs_units": {
     "rows": 0,
@@ -409,7 +421,7 @@
   },
   "zatca_invoice_records": {
     "rows": 3,
-    "sha256": "7f8f2c0793156ff1c307393ac2542e377b6f8749ecfd684727f6209a9675bd45"
+    "sha256": "143f9b015c33d325dd2c23d82169886096ea4fcc100274e65fa3f11095105d5e"
   },
   "zatca_submissions": {
     "rows": 0,

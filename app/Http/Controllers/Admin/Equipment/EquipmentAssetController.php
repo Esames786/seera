@@ -193,6 +193,7 @@ class EquipmentAssetController extends Controller
             'chassis_number' => ['nullable', 'string', 'max:60'],
             'serial_number' => ['nullable', 'string', 'max:80'],
             'ownership_type' => ['required', Rule::in(array_keys(EquipmentAsset::OWNERSHIP))],
+            'owner_name' => ['nullable', 'string', 'max:120'],
             'acquisition_date' => ['nullable', 'date', 'before_or_equal:today'],
             'acquisition_cost' => ['nullable', 'numeric', 'min:0'],
             'status' => [$asset ? 'required' : 'nullable', Rule::in(array_keys(EquipmentAsset::STATUSES))],

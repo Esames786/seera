@@ -15,6 +15,7 @@
         <div><label for="year">{{ __('Year') }}</label><input id="year" name="year" type="number" min="1950" max="{{ now()->year + 1 }}" class="input" value="{{ old('year', $asset?->year) }}"/></div>
         <div><label for="serial_number">{{ __('Serial number') }}</label><input id="serial_number" name="serial_number" class="input" maxlength="80" value="{{ old('serial_number', $asset?->serial_number) }}"/></div>
         <div><label for="ownership_type">{{ __('Ownership *') }}</label><select id="ownership_type" name="ownership_type" class="select" required>@foreach ($ownership as $key => $label)<option value="{{ $key }}" @selected(old('ownership_type', $asset?->ownership_type ?? 'owned') === $key)>{{ __($label) }}</option>@endforeach</select></div>
+        <div><label for="owner_name">{{ __('Owner (rented / leased machine)') }}</label><input id="owner_name" name="owner_name" class="input" maxlength="120" value="{{ old('owner_name', $asset?->owner_name) }}" placeholder="{{ __('Printed on rental timesheets') }}"/></div>
     </x-admin.form-section>
 
     <x-admin.form-section :title="__('Vehicle details (vehicles only)')" columns="3">

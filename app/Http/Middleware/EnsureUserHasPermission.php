@@ -223,13 +223,20 @@ class EnsureUserHasPermission
                 default => 'view',
             }];
         }
+        if (str_starts_with($routeName, 'admin.equipment.timesheet-rules')) {
+            // Rental timesheet rules: anyone with Equipment view may read them; changing or restoring them needs Equipment edit.
+            return ['Equipment', $routeName === 'admin.equipment.timesheet-rules' ? 'view' : 'edit'];
+        }
         if (str_starts_with($routeName, 'admin.equipment.')) {
-            // Equipment: view (register, workspace, private files), create (asset, fuel, maintenance, documents), edit (asset,
-            // complete / cancel maintenance), process (assign / release), post (accounting), export (CSV).
+            // Equipment: view (register, workspace, private files, timesheet print), create (asset, fuel, maintenance, documents,
+            // rental contract, timesheet), edit (asset, complete / cancel maintenance, timesheet hours), process (assign / release),
+            // approve (timesheet approve / reopen), post (accounting, customer invoice from a timesheet), export (CSV).
             return ['Equipment', match (str($routeName)->afterLast('.')->toString()) {
-                'index', 'show', 'file' => 'view',
+                'index', 'show', 'file', 'print' => 'view',
                 'create', 'store' => 'create',
                 'edit', 'update', 'complete', 'cancel' => 'edit',
+                'approve', 'reopen' => 'approve',
+                'invoice' => 'post',
                 'assign', 'release' => 'process',
                 'post' => 'post',
                 'export' => 'export',

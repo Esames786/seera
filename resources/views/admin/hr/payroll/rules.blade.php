@@ -45,8 +45,14 @@
                 <select id="month_basis" name="month_basis" class="select" @disabled(! $canEdit)>
                     <option value="fixed30" @selected(old('month_basis', $v['month_basis']) === 'fixed30')>{{ __('Monthly wage ÷ 30 (default)') }}</option>
                     <option value="calendar" @selected(old('month_basis', $v['month_basis']) === 'calendar')>{{ __('Monthly wage ÷ days in the month (28-31)') }}</option>
+                    <option value="working" @selected(old('month_basis', $v['month_basis']) === 'working')>{{ __('Monthly wage ÷ working days (e.g. 26 = Fridays off)') }}</option>
                 </select>
                 <span class="small">{{ __('Saudi practice: every month counts as 30 days.') }}</span>
+            </div>
+            <div>
+                <label for="working_days_per_month">{{ __('Working days per month') }}</label>
+                <input id="working_days_per_month" name="working_days_per_month" type="number" min="1" max="31" class="input" value="{{ old('working_days_per_month', $v['working_days_per_month']) }}" @disabled(! $canEdit)/>
+                <span class="small">{{ __('Used only with the working-days divisor: 26 days × 8 hours = 208 hours, × 10 hours = 260 hours a month.') }}</span>
             </div>
             <div>
                 <label for="hours_per_day">{{ __('Working hours per day') }}</label>

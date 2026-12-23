@@ -68,6 +68,7 @@ class GoLiveReset extends Command
         'customer_receipts', 'customer_invoice_lines', 'customer_invoices', 'customer_notes',
         'zatca_submissions', 'zatca_invoice_records', 'vat_transactions', 'journal_entry_lines', 'journal_entries',
         'project_budget_lines', 'project_budgets',
+        'equipment_rental_timesheet_days', 'equipment_rental_timesheets', 'equipment_rental_contracts',
         'equipment_fuel_logs', 'equipment_maintenance_records', 'equipment_documents', 'equipment_assignments',
         'marketing_visits', 'marketing_leads', 'supplier_projects',
     ];

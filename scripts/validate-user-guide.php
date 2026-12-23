@@ -14,8 +14,8 @@ foreach ($files as $file) {
     if (str_starts_with($file, 'VISUAL-EXAMPLES')) {
         $expectedLang = str_contains($file, '-AR') ? 'ar' : 'en';
         if ($dom->documentElement->getAttribute('lang') !== $expectedLang
-            || $documents[$file]->query('//img')->length !== 51) {
-            throw new RuntimeException('Expected 47 desktop and four mobile images in '.$file);
+            || $documents[$file]->query('//img')->length !== 55) {
+            throw new RuntimeException('Expected 51 desktop and four mobile images in '.$file);
         }
         foreach ($documents[$file]->query('//img') as $image) {
             $src = $image->getAttribute('src');
@@ -87,4 +87,4 @@ for ($number = 1; $number <= 13; $number++) {
         throw new RuntimeException($id.' must appear exactly once as a client issue table row.');
     }
 }
-echo 'PASS '.count($files)." guide pages; $checked internal links/anchors; 102 valid embedded JPEG images; 13 client issue rows; stable screen/workflow IDs.\n";
+echo 'PASS '.count($files)." guide pages; $checked internal links/anchors; 110 valid embedded JPEG images; 13 client issue rows; stable screen/workflow IDs.\n";

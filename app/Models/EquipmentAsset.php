@@ -22,7 +22,7 @@ class EquipmentAsset extends Model
 
     protected $fillable = [
         'asset_code', 'name', 'asset_type', 'category', 'make', 'model', 'year', 'registration_number', 'chassis_number', 'serial_number',
-        'ownership_type', 'acquisition_date', 'acquisition_cost', 'status', 'current_project_id', 'current_site_id', 'current_operator_id',
+        'ownership_type', 'owner_name', 'acquisition_date', 'acquisition_cost', 'status', 'current_project_id', 'current_site_id', 'current_operator_id',
         'current_assignment_id', 'meter_type', 'current_meter', 'registration_expiry_date', 'insurance_expiry_date',
         'tracker_provider', 'tracker_device_id', 'notes', 'created_by',
     ];

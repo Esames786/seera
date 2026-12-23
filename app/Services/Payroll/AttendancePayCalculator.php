@@ -58,7 +58,11 @@ class AttendancePayCalculator
         }
 
         $v = $rules->values;
-        $daysInMonth = $v['month_basis'] === 'fixed30' ? 30 : max(1, $periodStart->diffInDays($periodEnd) + 1);
+        $daysInMonth = match ($v['month_basis']) {
+            'fixed30' => 30,
+            'working' => max(1, (int) $v['working_days_per_month']),
+            default => max(1, $periodStart->diffInDays($periodEnd) + 1),
+        };
         $absenceWage = $v['absence_base'] === 'gross' ? $basic + $allowances : $basic;
         $dailyRate = $absenceWage / $daysInMonth;
         $hourlyRate = $dailyRate / max(1, (int) $v['hours_per_day']);

@@ -78,12 +78,27 @@ foreach (range(1, 12) as $dayOffset) {
         'late_minutes' => $dayOffset % 4 === 0 ? 40 : 0, 'overtime_minutes' => $dayOffset % 5 === 0 ? 300 : 0,
         'status' => $dayOffset % 4 === 0 ? 'late' : 'present', 'source' => 'manual', 'geofence_status' => 'unknown']);
 }
+$excavator = App\Models\EquipmentAsset::updateOrCreate(['asset_code' => 'EQ-TRAIN-02'], ['name' => 'Wheel Excavator', 'asset_type' => 'vehicle', 'registration_number' => '3517-TRN',
+    'ownership_type' => 'rented', 'owner_name' => 'Training Owner', 'status' => 'available', 'meter_type' => 'hours', 'current_meter' => 0, 'created_by' => $admin->id]);
+$rentalRules = App\Support\Equipment\RentalTimesheetRules::current();
+$rentalMonth = now()->subMonthNoOverflow()->startOfMonth();
+$rentalContract = App\Models\EquipmentRentalContract::updateOrCreate(['contract_number' => 'RC-TRAIN-01'], ['equipment_asset_id' => $excavator->id, 'customer_id' => $customer->id,
+    'project_id' => $project->id, 'operator_employee_id' => $employee->id, 'po_number' => 'PO-TRAIN-4471', 'subject' => $rentalRules->get('subject'), 'po_value' => 18000,
+    'working_days' => 26, 'hours_per_day' => 10, 'monthly_hours' => 260, 'hourly_rate' => 69.230769, 'overtime_rate' => 69.230769, 'vat_rate' => 15,
+    'start_date' => $rentalMonth->toDateString(), 'status' => 'active', 'created_by' => $admin->id]);
+$rentalService = app(App\Services\Equipment\RentalTimesheetService::class);
+$rentalSheet = $rentalService->open($rentalContract, $rentalMonth, $admin, $rentalRules);
+$rentalHours = [];
+foreach ($rentalSheet->days as $sheetDay) {
+    $rentalHours[$sheetDay->work_date->toDateString()] = ['regular' => $sheetDay->is_off ? '' : ($sheetDay->work_date->day === 3 ? '6.5' : '10'), 'overtime' => $sheetDay->work_date->day === 12 ? '2' : ''];
+}
+$rentalService->saveHours($rentalSheet, $rentalHours, 'Training timesheet, fictional hours.', $admin, App\Support\Equipment\RentalTimesheetRules::fromArray(['sync_attendance' => false] + $rentalRules->values));
 App\Models\CompanyProfile::first()?->update(['name' => 'SEERA Training Company', 'name_ar' => 'شركة سيرا للتدريب', 'email' => 'company@example.test', 'website' => null, 'logo_path' => null]);
 $manifest = ['synthetic' => true, 'id' => basename($root), 'source' => trim(shell_exec('git rev-parse HEAD')),
     'user' => $admin->email, 'password' => $password,
     'ids' => ['customer' => $customer->id, 'supplier' => $supplier->id, 'project' => $project->id,
         'site' => $site->id, 'employee' => $employee->id, 'user' => $admin->id,
         'item' => App\Models\Item::firstOrFail()->id, 'warehouse' => App\Models\Warehouse::firstOrFail()->id,
-        'unlinked_employee' => unlinkedTrainingEmployee()->id]];
+        'unlinked_employee' => unlinkedTrainingEmployee()->id, 'rental_timesheet' => $rentalSheet->id, 'rental_contract' => $rentalContract->id]];
 file_put_contents($root.'/fixture.private.json', json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 echo "Fresh synthetic training fixture ready. Credentials remain in its private directory.\n";

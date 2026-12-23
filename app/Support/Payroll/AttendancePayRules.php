@@ -19,7 +19,9 @@ final class AttendancePayRules
     public const DEFAULTS = [
         'enabled' => true,
         // fixed30: every month has 30 days (daily rate = monthly wage / 30). calendar: the real number of days.
+        // working: the company's working days a month (26 = 30 days minus Fridays), so hourly = wage / (26 × hours).
         'month_basis' => 'fixed30',
+        'working_days_per_month' => 26,
         'hours_per_day' => 8,
         // Wage the daily / hourly rate for absence and late deductions is taken from: gross = basic + allowances.
         'absence_base' => 'gross',
@@ -39,7 +41,7 @@ final class AttendancePayRules
     ];
 
     public const OPTIONS = [
-        'month_basis' => ['fixed30', 'calendar'],
+        'month_basis' => ['fixed30', 'calendar', 'working'],
         'absence_base' => ['gross', 'basic'],
         'missing_days' => ['ignore', 'absent'],
         'late_rule' => ['minutes', 'days', 'none'],
@@ -99,7 +101,8 @@ final class AttendancePayRules
     {
         return [
             'enabled' => ['required', 'boolean'],
-            'month_basis' => ['required', 'in:fixed30,calendar'],
+            'month_basis' => ['required', 'in:fixed30,calendar,working'],
+            'working_days_per_month' => ['required', 'integer', 'min:1', 'max:31'],
             'hours_per_day' => ['required', 'integer', 'min:1', 'max:24'],
             'absence_base' => ['required', 'in:gross,basic'],
             'deduct_absent' => ['required', 'boolean'],
@@ -128,7 +131,11 @@ final class AttendancePayRules
         $v = $this->values;
         $multiplier = rtrim(rtrim(number_format((float) $v['overtime_multiplier'], 2, '.', ''), '0'), '.');
         $parts = [
-            [$v['month_basis'] === 'fixed30' ? 'Daily rate = monthly wage ÷ 30' : 'Daily rate = monthly wage ÷ days in the month', []],
+            match ($v['month_basis']) {
+                'fixed30' => ['Daily rate = monthly wage ÷ 30', []],
+                'working' => ['Daily rate = monthly wage ÷ :days working days', ['days' => $v['working_days_per_month']]],
+                default => ['Daily rate = monthly wage ÷ days in the month', []],
+            },
             ['Hourly rate = daily rate ÷ :hours', ['hours' => $v['hours_per_day']]],
             [$v['absence_base'] === 'gross' ? 'Absence on basic + allowances' : 'Absence on basic salary only', []],
         ];

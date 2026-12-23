@@ -20,6 +20,9 @@ use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\ApprovalWorkflowController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\Equipment\EquipmentAssetController;
+use App\Http\Controllers\Admin\Equipment\RentalContractController;
+use App\Http\Controllers\Admin\Equipment\RentalTimesheetController;
+use App\Http\Controllers\Admin\Equipment\RentalTimesheetRulesController;
 use App\Http\Controllers\Admin\Equipment\EquipmentOperationsController;
 use App\Http\Controllers\Admin\Hr\AttendanceController;
 use App\Http\Controllers\Admin\Hr\EmployeeController;
@@ -174,6 +177,25 @@ Route::middleware(['auth', 'active', 'password.changed', 'permission', 'scope'])
 
     // Equipment & Vehicles (Phase 1): register, workspace, assignment, fuel, maintenance, private documents, Finance posting.
     Route::get('equipment/export', [EquipmentAssetController::class, 'export'])->name('equipment.export');
+    // Rental timesheets (client request, December 2026): contracts, monthly hours, approval, print, customer invoice, company rules.
+    Route::get('equipment/timesheet-rules', [RentalTimesheetRulesController::class, 'edit'])->name('equipment.timesheet-rules');
+    Route::put('equipment/timesheet-rules', [RentalTimesheetRulesController::class, 'update'])->name('equipment.timesheet-rules.update');
+    Route::post('equipment/timesheet-rules/reset', [RentalTimesheetRulesController::class, 'reset'])->name('equipment.timesheet-rules.reset');
+    Route::get('equipment/rentals', [RentalContractController::class, 'index'])->name('equipment.rentals.index');
+    Route::get('equipment/rentals/create', [RentalContractController::class, 'create'])->name('equipment.rentals.create');
+    Route::post('equipment/rentals', [RentalContractController::class, 'store'])->name('equipment.rentals.store');
+    Route::get('equipment/rentals/{rental}/edit', [RentalContractController::class, 'edit'])->whereNumber('rental')->name('equipment.rentals.edit');
+    Route::put('equipment/rentals/{rental}', [RentalContractController::class, 'update'])->whereNumber('rental')->name('equipment.rentals.update');
+    Route::get('equipment/timesheets', [RentalTimesheetController::class, 'index'])->name('equipment.timesheets.index');
+    Route::get('equipment/timesheets/create', [RentalTimesheetController::class, 'create'])->name('equipment.timesheets.create');
+    Route::post('equipment/timesheets', [RentalTimesheetController::class, 'store'])->name('equipment.timesheets.store');
+    Route::get('equipment/timesheets/{timesheet}', [RentalTimesheetController::class, 'show'])->whereNumber('timesheet')->name('equipment.timesheets.show');
+    Route::get('equipment/timesheets/{timesheet}/edit', [RentalTimesheetController::class, 'edit'])->whereNumber('timesheet')->name('equipment.timesheets.edit');
+    Route::put('equipment/timesheets/{timesheet}', [RentalTimesheetController::class, 'update'])->whereNumber('timesheet')->name('equipment.timesheets.update');
+    Route::post('equipment/timesheets/{timesheet}/approve', [RentalTimesheetController::class, 'approve'])->whereNumber('timesheet')->name('equipment.timesheets.approve');
+    Route::post('equipment/timesheets/{timesheet}/reopen', [RentalTimesheetController::class, 'reopen'])->whereNumber('timesheet')->name('equipment.timesheets.reopen');
+    Route::post('equipment/timesheets/{timesheet}/invoice', [RentalTimesheetController::class, 'invoice'])->whereNumber('timesheet')->name('equipment.timesheets.invoice');
+    Route::get('equipment/timesheets/{timesheet}/print', [RentalTimesheetController::class, 'print'])->whereNumber('timesheet')->name('equipment.timesheets.print');
     Route::post('equipment/{equipment}/assign', [EquipmentOperationsController::class, 'assign'])->name('equipment.assign');
     Route::post('equipment/{equipment}/release', [EquipmentOperationsController::class, 'release'])->name('equipment.release');
     Route::post('equipment/{equipment}/fuel', [EquipmentOperationsController::class, 'storeFuel'])->name('equipment.fuel.store');

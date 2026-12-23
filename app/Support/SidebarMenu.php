@@ -78,6 +78,7 @@ class SidebarMenu
                     static::link('admin.hr.employees.index', 'admin.hr.employees.*', '👷', 'Employees'),
                     static::link('admin.site-expenses.index', 'admin.site-expenses.*', '📊', 'Site Expenses'),
                     static::link('admin.equipment.index', 'admin.equipment.*', '🚜', 'Equipment & Vehicles'),
+                    static::link('admin.equipment.timesheets.index', 'admin.equipment.timesheets.*', '🗓️', 'Rental Timesheets'),
                 ],
             ],
             [

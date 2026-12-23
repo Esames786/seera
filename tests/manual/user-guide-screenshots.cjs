@@ -90,7 +90,7 @@ if(process.argv.includes('--render-reviewed')){
     if(hash!==capture.sha256)throw new Error('Screenshot hash differs: '+capture.image);
   }
   for(const lang of ['en','ar'])fs.writeFileSync(path.join(OUT,lang==='en'?'VISUAL-EXAMPLES.html':'VISUAL-EXAMPLES-AR.html'),render(lang,reviewed.captures,reviewed.source));
-  console.log('Both guide editions rendered from 102 hash-verified screenshots; no browser or database operation.');
+  console.log('Both guide editions rendered from 110 hash-verified screenshots; no browser or database operation.');
 }else (async()=>{
   fs.mkdirSync(IMAGES,{recursive:true}); fs.mkdirSync(EVIDENCE,{recursive:true});
   const attestation=await (await fetch(BASE+'/__guide_fixture_attestation')).json();

@@ -60,7 +60,11 @@ class PayrollRulesController extends Controller
         $v = $rules->values;
         $basic = 3000.0;
         $allowances = 1500.0;
-        $days = $v['month_basis'] === 'fixed30' ? 30 : 31;
+        $days = match ($v['month_basis']) {
+            'fixed30' => 30,
+            'working' => max(1, (int) $v['working_days_per_month']),
+            default => 31,
+        };
         $absenceWage = $v['absence_base'] === 'gross' ? $basic + $allowances : $basic;
         $daily = $absenceWage / $days;
         $hourly = $daily / $v['hours_per_day'];

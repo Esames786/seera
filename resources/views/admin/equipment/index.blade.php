@@ -9,6 +9,8 @@
         @if ($user->hasPermission('Equipment', 'create'))
             <a class="btn primary" href="{{ route('admin.equipment.create') }}">{{ __('+ Add Equipment / Vehicle') }}</a>
         @endif
+        <a class="btn outline" href="{{ route('admin.equipment.rentals.index') }}">{{ __('Rental Contracts') }}</a>
+        <a class="btn outline" href="{{ route('admin.equipment.timesheets.index') }}">{{ __('Rental Timesheets') }}</a>
         @if ($user->hasPermission('Equipment', 'export'))
             <a class="btn outline" href="{{ route('admin.equipment.export', request()->query()) }}">{{ __('Export CSV') }}</a>
         @endif
