@@ -3,7 +3,7 @@
 # Same branch as the 22 December release; the server is expected at f75f7a0. One additive migration (app_settings table and
 # five nullable / defaulted payroll_run_items columns). No Composer change, no frontend build change, no seeder, no data
 # reset, no ZATCA change. Existing payroll runs keep their stored amounts; the rules apply to runs processed afterwards.
-# Usage on the cPanel host:  bash /tmp/seera-deploy.sh   (asks once for the MySQL password for the backup dump)
+# Usage on the cPanel host:  bash /tmp/seera-deploy.sh   (unattended; the backup dump uses the credentials of the installed .env)
 set -euo pipefail
 cd ~/seera
 umask 077
@@ -33,8 +33,10 @@ test "$DBNAME" = "$EXPECTED_DB"
 printf 'Database: %s (user %s)\n' "$DBNAME" "$DBUSER"
 CNF="$(mktemp "$HOME/seera-my.XXXXXX")"
 trap 'rm -f "$CNF" "$CHANGES"' EXIT
-read -r -s -p "MySQL password for $DBUSER (typed by the operator, not echoed): " DBPW; echo
-printf '[client]\nhost=127.0.0.1\nport=3306\nuser=%s\npassword=%s\n' "$DBUSER" "$DBPW" > "$CNF"; unset DBPW
+# The dump credentials come from the installed .env through the application config, written only to the 0600
+# temp file above and removed on exit; nothing is typed or printed (the earlier interactive prompt stalled the web terminal).
+$PHP -r 'require "vendor/autoload.php"; $a=require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); $c=config("database.connections.mysql"); printf("[client]\nhost=%s\nport=%s\nuser=%s\npassword=%s\n", $c["host"] ?: "127.0.0.1", $c["port"] ?: 3306, $c["username"], $c["password"]);' > "$CNF"
+test -s "$CNF"
 mysql --defaults-extra-file="$CNF" -N -e "select count(*) from information_schema.tables where table_schema='$DBNAME'" | sed 's/^/tables now: /'
 
 $PHP artisan down

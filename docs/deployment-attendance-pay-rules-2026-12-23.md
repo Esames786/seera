@@ -18,7 +18,7 @@ $PHP artisan migrate:status | grep -c Pending               # expected 0
 
 ## 2. Deploy
 
-Fetch the guarded script from the branch and run it; it asks once for the database password (typed by the operator) for the backup dump, verifies the starting revision, the single migration and the unchanged Composer / build files, puts the site in maintenance, backs up `.env`, `.htaccess` and the database, fast-forwards, migrates, checks the schema and the rules in force, rebuilds the Blade cache and reopens the site.
+Fetch the guarded script from the branch and run it; it reads the database credentials from the installed `.env` for the backup dump (nothing is typed or printed), verifies the starting revision, the single migration and the unchanged Composer / build files, puts the site in maintenance, backs up `.env`, `.htaccess` and the database, fast-forwards, migrates, checks the schema and the rules in force, rebuilds the Blade cache and reopens the site.
 
 ```bash
 cd ~/seera
