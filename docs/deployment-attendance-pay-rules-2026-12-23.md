@@ -42,4 +42,6 @@ If a step fails after `artisan down`, the site stays in maintenance: send the ou
 
 ## Outcome
 
-Recorded after the deploy.
+
+
+Deployed 23 December 2026 from the cPanel terminal with the unattended script (`c3e0f59` on the branch): server moved from `f75f7a0` to `c3e0f59`; migration `2026_12_23_000001_add_app_settings_and_attendance_pay_rules` ran (53 ms); schema check OK; rules in force reported as the shipped defaults; Blade cache rebuilt; site live; exit code 0. Private backup folder `~/seera-pre-pay-rules-20261223-0058.*` (database dump 621,365 bytes, `.env`, `.htaccess`, previous head); the credentials temp file was removed by the script. An earlier attempt with the interactive password prompt stalled until the web-terminal session was aborted and changed nothing on the server, which is why the script now reads the dump credentials from the installed `.env`.
