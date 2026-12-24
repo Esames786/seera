@@ -47,3 +47,18 @@ The script refuses to run unless the server is at `c3e0f59`, the only local chan
 ## Rollback
 
 `git switch` back to `c3e0f59`, `php artisan optimize:clear && php artisan view:cache`, then `php artisan migrate:rollback --path=database/migrations/2026_12_24_000001_create_equipment_rental_timesheets.php --force` (drops the three tables and the column) or restore `before.sql` from the private folder.
+
+## Deploy outcome, 24 December 2026
+
+Run by the owner in the cPanel Terminal with `bash /tmp/seera-deploy.sh` (unattended script, credentials read from the installed `.env`). Result:
+
+- Started from `c3e0f59`, finished at `7ce6844` on `feature/seera-hr-dates-visas-attendance-2026-12-22`.
+- Database target and ZATCA guard: OK (`techbrit_seera_clean`, production ZATCA disabled).
+- Migration `2026_12_24_000001_create_equipment_rental_timesheets` ran (only migration of the release).
+- Schema check OK; timesheet rules in force: shipped defaults (26 working days × 10 hours = 260 hours, hourly rate = PO ÷ standard hours, Friday off, VAT 15 %, overtime at the same hourly rate, operator attendance filled from the timesheet).
+- Blade templates cached, application live, `EXIT=0`.
+- Private rollback folder kept on the server: `/home/techbrit/seera-pre-rental-20261224.*` (previous HEAD, local-changes patch, `.env`, `.htaccess`, build, storage/app, SQL dump).
+
+After-deploy HTTP check from outside: `/login` 200; `/admin/equipment/timesheets`, `/admin/equipment/rentals`, `/admin/equipment/timesheet-rules` and the user guide pages redirect to login (302) as expected for signed-out requests. Guide images are inlined in the HTML, so no separate image URL exists.
+
+Tinker check on the server after the deploy (read-only): HEAD `7ce6844`, database `techbrit_seera_clean`, migration batch 4, table `equipment_rental_timesheet_days` present, column `equipment_assets.owner_name` present, timesheet rules = working_days 26, hours_per_day 10.0, weekly_off friday, vat_rate 15.0, overtime_multiplier 1.0, sync_attendance true, subject "Supply of Rental Machines"; `zatca.production_enabled` false.
