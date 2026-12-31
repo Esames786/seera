@@ -30,7 +30,7 @@ class RentalTimesheetController extends Controller
     {
         $request->validate(['month' => ['nullable', 'date_format:Y-m']]);
         $timesheets = EquipmentRentalTimesheet::with(['asset', 'customer', 'operator', 'contract', 'invoice'])
-            ->when($request->filled('month'), fn ($q) => $q->whereDate('period_start', Carbon::createFromFormat('Y-m', $request->string('month'))->startOfMonth()->toDateString()))
+            ->when($request->filled('month'), fn ($q) => $q->whereDate('period_start', Carbon::createFromFormat('Y-m-d', $request->string('month').'-01')->startOfMonth()->toDateString()))
             ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')))
             ->when($request->filled('search'), function ($query) use ($request) {
                 $search = $request->string('search');
@@ -74,7 +74,7 @@ class RentalTimesheetController extends Controller
         if (! $contract->isActive()) {
             throw ValidationException::withMessages(['contract_id' => __('This rental contract is closed. Reopen it before adding a timesheet.')]);
         }
-        $month = Carbon::createFromFormat('Y-m', $data['month'])->startOfMonth();
+        $month = Carbon::createFromFormat('Y-m-d', $data['month'].'-01')->startOfMonth();
         if ($month->gt(now()->startOfMonth())) {
             throw ValidationException::withMessages(['month' => __('A timesheet can be opened for the current month or an earlier one.')]);
         }

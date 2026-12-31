@@ -10,6 +10,7 @@
     <x-admin.page-header :title="__('Attendance Sheet:').' '.$employee->name" :description="__('One row per calendar day: check-in, check-out, hours worked after the shift break, late and overtime minutes. Totals feed the payroll item of the same period for reference; salary amounts are not changed here.')">
         <a class="btn outline" href="{{ route('admin.hr.employees.show', $employee) }}">{{ __('Back to Employee') }}</a>
         <a class="btn outline" href="{{ route('admin.hr.attendance.index', ['employee' => $employee->id, 'from' => $from->toDateString(), 'to' => $to->toDateString()]) }}">{{ __('Attendance Register') }}</a>
+        <a class="btn outline" href="{{ route('admin.hr.attendance.monthly', ['employee' => $employee->id, 'month' => $from->format('Y-m')]) }}">{{ __('Monthly Entry') }}</a>
         <button type="button" class="btn outline" onclick="window.print()">{{ __('Print') }}</button>
     </x-admin.page-header>
 

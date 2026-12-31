@@ -193,6 +193,11 @@ class EnsureUserHasPermission
         if (str_starts_with($routeName, 'admin.hr.payroll.bank-export')) {
             return ['Payroll', 'export'];
         }
+        if (str_starts_with($routeName, 'admin.hr.attendance.monthly')) {
+            // Monthly attendance entry and its rules: anyone with Attendance view may open the month and print it;
+            // saving a month or changing / restoring the rules needs Attendance edit.
+            return ['Attendance', in_array($routeName, ['admin.hr.attendance.monthly', 'admin.hr.attendance.monthly.print', 'admin.hr.attendance.monthly.rules'], true) ? 'view' : 'edit'];
+        }
         if (str_starts_with($routeName, 'admin.hr.attendance.mobile')) {
             return ['Attendance', 'mobile'];
         }

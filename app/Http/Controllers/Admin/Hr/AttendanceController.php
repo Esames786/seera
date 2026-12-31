@@ -21,7 +21,7 @@ class AttendanceController extends Controller
     public function sheet(Request $request, Employee $employee): View
     {
         $request->validate(['month' => ['nullable', 'date_format:Y-m']]);
-        $from = $request->filled('month') ? \Illuminate\Support\Carbon::createFromFormat('Y-m', $request->string('month'))->startOfMonth() : now()->startOfMonth();
+        $from = $request->filled('month') ? \Illuminate\Support\Carbon::createFromFormat('Y-m-d', $request->string('month').'-01')->startOfMonth() : now()->startOfMonth();
         $to = $from->copy()->endOfMonth();
         $records = $employee->attendanceRecords()->with('shift')
             ->whereDate('attendance_date', '>=', $from->toDateString())->whereDate('attendance_date', '<=', $to->toDateString())

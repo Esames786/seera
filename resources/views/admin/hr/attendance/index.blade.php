@@ -9,6 +9,7 @@
             <a class="btn outline" href="{{ route('admin.hr.attendance.mobile') }}">{{ __('mobile_attendance.open_mobile') }}</a>
         @endif
         @if(auth()->user()->hasPermission('Attendance', 'create'))
+            <a class="btn primary" href="{{ route('admin.hr.attendance.monthly') }}">{{ __('Monthly Entry') }}</a>
             <a class="btn primary" href="{{ route('admin.hr.attendance.create') }}">+ Manual Attendance</a>
         @endif
     </x-admin.page-header>

@@ -25,6 +25,7 @@ use App\Http\Controllers\Admin\Equipment\RentalTimesheetController;
 use App\Http\Controllers\Admin\Equipment\RentalTimesheetRulesController;
 use App\Http\Controllers\Admin\Equipment\EquipmentOperationsController;
 use App\Http\Controllers\Admin\Hr\AttendanceController;
+use App\Http\Controllers\Admin\Hr\MonthlyAttendanceController;
 use App\Http\Controllers\Admin\Hr\EmployeeController;
 use App\Http\Controllers\Admin\Hr\EmployeeDocumentController;
 use App\Http\Controllers\Admin\Hr\EmployeeWorkspaceController;
@@ -317,6 +318,13 @@ Route::middleware(['auth', 'active', 'password.changed', 'permission', 'scope'])
         Route::post('attendance/mobile/check-in', [MobileAttendanceController::class, 'checkIn'])->name('attendance.mobile.check-in');
         Route::post('attendance/mobile/check-out', [MobileAttendanceController::class, 'checkOut'])->name('attendance.mobile.check-out');
         Route::get('attendance/sheet/{employee}', [AttendanceController::class, 'sheet'])->whereNumber('employee')->name('attendance.sheet');
+        // Monthly attendance entry (client request, December 2026): one employee, one month, every day on one screen; print; company rules.
+        Route::get('attendance/monthly', [MonthlyAttendanceController::class, 'index'])->name('attendance.monthly');
+        Route::put('attendance/monthly', [MonthlyAttendanceController::class, 'update'])->name('attendance.monthly.update');
+        Route::get('attendance/monthly/print', [MonthlyAttendanceController::class, 'print'])->name('attendance.monthly.print');
+        Route::get('attendance/monthly/rules', [MonthlyAttendanceController::class, 'rules'])->name('attendance.monthly.rules');
+        Route::put('attendance/monthly/rules', [MonthlyAttendanceController::class, 'updateRules'])->name('attendance.monthly.rules.update');
+        Route::post('attendance/monthly/rules/reset', [MonthlyAttendanceController::class, 'resetRules'])->name('attendance.monthly.rules.reset');
         Route::resource('attendance', AttendanceController::class)
             ->except(['show'])
             ->parameters(['attendance' => 'attendance_record']);

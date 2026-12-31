@@ -3,7 +3,7 @@
 
 | | |
 |---|---|
-| **Version** | 1.26 (24 December 2026, rental contracts and rental timesheets with customer invoicing; 1.25 added attendance pay rules; 1.24 added HR dates, exit / re-entry visas and the attendance sheet) |
+| **Version** | 1.27 (31 December 2026, monthly attendance entry: the whole month of one employee on one screen as hours or check-in / check-out, with its rules; 1.26 added rental contracts and rental timesheets with customer invoicing; 1.25 added attendance pay rules; 1.24 added HR dates, exit / re-entry visas and the attendance sheet) |
 | **System state** | Latest guide supplement: 10 November 2026 client-feedback candidate (photos, documents, party-code preview, annual-balance clarification, My Leave and individual permissions). See the November instructions and issue/fix table below. These changes await deployment and client acceptance. Earlier release history follows: Feature branch `feature/seera-connected-workspaces-2026-09-23`, 24 October 2026. ZATCA production-readiness gate: bilingual printable Customer Invoice (FIN-AR-011) sharing the note print layout, with the stored ZATCA QR drawn as a scannable code; certificate-expiry readiness check; production controls verified by tests; Finance VAT-rounding decision document and production-readiness checklist prepared; official SDK still NOT RUN (portal access), company simulation NOT RUN (owner inputs), production NOT ONBOARDED. Earlier, 23 October 2026. Customer Credit Resolution Phase 1 (chapter 9, FIN-AR-010, WF-028): the unapplied credit of a posted credit note is applied to another open invoice of the same customer (AR sub-ledger only, no journal) or refunded from bank / cash (Dr Accounts Receivable, Cr bank / cash), partially and repeatedly, with controlled reversals; no revenue, VAT or ZATCA effect; Customer Credits register, net customer position. Earlier, 22 October 2026. Customer Credit / Debit Notes Phase 1 (chapter 9, FIN-AR-006 … 009, WF-027): AR correction documents against posted customer invoices with their own journal, signed VAT correction, balance application, immutable snapshots, bilingual print view and ZATCA 381 / 383 e-documents on the shared chain; standard and simplified credit and debit notes CLEARED / REPORTED on the ZATCA Developer Portal sandbox on 22 October 2026 (SDK still NOT RUN, production NOT ONBOARDED). Earlier, 17 October 2026. ZATCA e-invoicing Phase 2, sprint 1 and official-validation gate (chapter 14): compliant UBL XML, local validation, cryptographic stamp, Phase-2 QR, hash chain, explicit sandbox / simulation / production environments, owner-controlled onboarding, clearance and reporting client with a truthful state machine (FIN-ZAT-001 … 003, WF-026); ZATCA sandbox submission, SDK validation and production onboarding NOT RUN / NOT YET OPERATIONAL. Earlier, 15 October 2026. Offline Mobile Sync Foundation Phase 1 (chapter 23): GPS check-in / check-out and site expense entry can be captured without a connection and synchronised later through server-validated, replay-safe receipts (MOB-001, WF-025). Earlier state, 12 October 2026: Wave 2 Batches A/B add connected User, Site, Item and Warehouse View/Manage workspaces; Batch C makes the Customer Invoice View a read-only finance document workspace (customer, project, VAT, accounting, receipts, balance / ageing, local e-invoice record, activity, return-to-context); Batch D makes the Employee View an employee-centred HR context page (contract / IQAMA summary, attendance, leave balance, overtime, salary, payroll and activity, each by permission, with register links and return-to-context). GPS Attendance + Geofence Runtime Phase 1 (online mobile web) adds location-validated check-in / check-out for the signed-in employee's own site (HR-ATT-004, WF-020). Payroll → GL Phase 1 (10 October 2026) posts approved payroll runs through the Finance-configured Payroll posting rule (salary expense per employee, payroll payable, deductions), adds the accounting state with Post / Retry / Reverse on the run and a printable payslip (HR-PAY-005, WF-021). Payroll Phase 2 (11 October 2026) adds the salary payment of a posted run from a bank / cash account (Dr payroll payable, Cr bank / cash) with replay protection and reversal, a generic bank transfer export frozen at generation, IBAN validation and masking (WF-022). The Project BOQ / Detailed Budget Engine Phase 1 (11 October 2026) adds budget versions and BOQ lines per project, Set as Current / revisions and Budget vs Actual on the posted ledger (MST-PRJ-006 / 007, WF-023). Equipment & Vehicles Phase 1 (12 October 2026) adds the asset register, project / site assignment history, fuel logs, maintenance records, private documents and Finance posting of equipment cost into the project ledger (EQP-001 … 004, WF-024). Offline attendance, an official Saudi WPS / Mudad file, GOSI, live GPS tracking, budget approval runtime and project scheduling remain NOT YET OPERATIONAL. Approval Runtime supports Purchase Requests, Site Expenses and Supplier Bills. Project Phase B remains PARTIAL beyond expenses. Other modules retain their existing approval behavior. This describes code, not production deployment. |
 | **Prepared** | 17 October 2026 |
 | **Status** | Current implemented system only. Planned features are not described as available. |
@@ -759,7 +759,7 @@ Small lists with an inline "Add" section and inline Save / Delete per row. Payme
 | **Chapter name** | HR & Payroll |
 | **Purpose** | Employees, documents, shifts, attendance, leave, overtime, salary structures, payroll runs and end of service. The Employee View (HR-EMP-003) is the employee-centred entry point to all of them. Status truth for this chapter: attendance is recorded manually by HR or by the employee's own location-validated mobile check-in / check-out (online; the server compares the device position with the site's pin and radius); offline attendance is NOT YET OPERATIONAL; payroll runs calculate pay, an approved run is posted to accounting through the Payroll posting rule (salary expense and payroll payable; Finance can retry or reverse) and each row has a printable payslip; Finance records the salary payment from a bank / cash account and can generate a generic bank transfer file; an official Saudi WPS / Mudad file, GOSI, loans and proration are NOT YET OPERATIONAL; leave, overtime and payroll approvals are single explicit actions (no approval runtime). |
 | **Primary roles** | HR Manager, Site In-Charge, Finance Manager |
-| **Screens in this chapter** | HR-DASH-001, HR-EMP-001, HR-EMP-002, HR-EMP-003, HR-EMP-004, HR-DOC-001, HR-SHF-001, HR-SHF-002, HR-SHF-003, HR-ATT-001, HR-ATT-002, HR-ATT-003, HR-ATT-004, HR-LV-001, HR-LV-002, HR-LV-003, HR-LV-004, HR-OT-001, HR-OT-002, HR-OT-003, HR-SAL-001, HR-SAL-002, HR-SAL-003, HR-SAL-004, HR-PAY-001, HR-PAY-002, HR-PAY-003, HR-PAY-004, HR-PAY-005, HR-EOS-001, HR-EOS-002, HR-EOS-003, HR-EOS-004 |
+| **Screens in this chapter** | HR-DASH-001, HR-EMP-001, HR-EMP-002, HR-EMP-003, HR-EMP-004, HR-DOC-001, HR-SHF-001, HR-SHF-002, HR-SHF-003, HR-ATT-001, HR-ATT-002, HR-ATT-003, HR-ATT-004, HR-ATT-005, HR-ATT-006, HR-ATT-007, HR-LV-001, HR-LV-002, HR-LV-003, HR-LV-004, HR-OT-001, HR-OT-002, HR-OT-003, HR-SAL-001, HR-SAL-002, HR-SAL-003, HR-SAL-004, HR-PAY-001, HR-PAY-002, HR-PAY-003, HR-PAY-004, HR-PAY-005, HR-EOS-001, HR-EOS-002, HR-EOS-003, HR-EOS-004 |
 
 ### [HR-DASH-001] HR Dashboard
 
@@ -1001,6 +1001,54 @@ Month selector with Previous / Next month, seven summary cards, the daily table 
 Important:
 The sheet is read-only. The same totals are stored on the payroll item of that period (present, leave, absent days; late, worked and overtime minutes) for reference only: salary amounts still follow the approved rule basic + allowances + approved overtime − deductions. Automatic deductions or hourly pay from these figures need a written policy decision first.
 
+#### [HR-ATT-006] Monthly Attendance (one employee, whole month on one screen)
+
+Web address: `https://seera.tech-brit.co.uk/admin/hr/attendance/monthly?employee={employee}&month=YYYY-MM` (add `&mode=hours` or `&mode=times`)
+
+Purpose:
+Enter a whole month of attendance for one employee at once (client request, 30 December 2026) instead of one Manual Attendance entry per day: pick the employee and the month, every calendar day of that month is listed once, type each day and press **Save Month**.
+
+Two ways to type a day, chosen with **Enter as** (the default comes from Monthly Entry Rules, HR-ATT-007):
+
+| Enter as | Columns per day | What is stored |
+|---|---|---|
+| Hours per day (default) | Status · Regular Hours · Over Time (h) | Check-in = the day start of the rules (07:00), check-out = start + hours, overtime minutes = hours × 60. 10 hours → 07:00–17:00; 6.5 hours → 07:00–13:30. |
+| Check-in and check-out | Status · Check In · Check Out · Over Time (h) | The typed times; hours worked = check-out − check-in. |
+
+Both write ordinary attendance records, so the Attendance register (HR-ATT-001), the Attendance Sheet (HR-ATT-005), the HR dashboard and payroll (Attendance Pay Rules) read them unchanged. Typing hours or times on a day with no status marks it **Present**; **Absent** and **Leave** store no times. Fridays (or the weekly off day of the rules) are highlighted; hours may still be typed on them.
+
+Navigation:
+HR Registers → Attendance → **Monthly Entry** button; Manual Attendance → *Enter a whole month*; Attendance Sheet → *Monthly Entry* (opens the same employee and month).
+
+Permission required:
+Attendance — view to open and print the month; Attendance — edit to save it. The employee must be inside your record scope.
+
+What you see:
+Employee and month picker (future months are not offered), five summary cards (days present, absent, leave, hours worked, overtime), the day table with live totals, **Fill working days with 10 h** (or the day start–end times), **Clear empty-able days**, **Save Month**, **Print Month Sheet**.
+
+Important:
+* Fill only touches empty working days; a day set to **— none —** with no hours or times is removed when you save. Save reports how many days were saved and cleared.
+* Days captured by Mobile Attendance (GPS) are shown locked and are never rewritten here; a day after today cannot be typed.
+* Opening a month typed as times in hours mode shows the worked hours of those times; saving it in hours mode rewrites the times from the day start.
+* **Print Month Sheet** opens the paper layout (days across, Regular Hours / Over Time / Status rows, No of Hour, Over Time, Total Hours, Days Present / Absent / Leave, Prepared By, Approved By, Signature, Date) for printing or Save as PDF. Pay amounts are not shown or changed here.
+
+#### [HR-ATT-007] Monthly Entry Rules
+
+Web address: `https://seera.tech-brit.co.uk/admin/hr/attendance/monthly/rules`
+
+Purpose:
+The company defaults the Monthly Attendance screen starts from, with a **Restore Default Rules** button.
+
+| Rule | Shipped default | Meaning |
+|---|---|---|
+| Default entry | Hours per day | Hours (Regular Hours / Over Time) or Check-in and check-out |
+| Users may switch | Yes | Shows the *Enter as* choice on the monthly screen |
+| Weekly off day | Friday | Highlighted and skipped by Fill |
+| Day starts at | 07:00 | Check-in written when hours are typed |
+| Hours per working day | 10 | What Fill puts on every empty working day (8 for an 8-hour site) |
+
+Permission required:
+Attendance — view to read; Attendance — edit to change or restore. Changes are logged in Activity Logs and apply to the next monthly entry; saved records are not changed.
 #### [HR-ATT-004] Mobile Attendance (Check In / Check Out)
 
 Web address: `https://seera.tech-brit.co.uk/admin/hr/attendance/mobile`

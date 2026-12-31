@@ -1,0 +1,43 @@
+# Deployment: Monthly Attendance entry (31 December 2026)
+
+Branch `feature/seera-hr-dates-visas-attendance-2026-12-22`, on top of the 24 December release (server at `7ce6844`).
+
+## What changes
+
+The client's voice notes of 30 December (forwarded with the Manual Attendance screen): "select the user, select the month, the whole month's sheet appears, enter every date's check-in and check-out there, not day by day". Delivered as:
+
+- **HR → Attendance → Monthly Entry** (screen HR-ATT-006): employee + month → every day of the month on one screen, typed as **hours per day** (Regular Hours / Over Time, the paper timesheet) or as **check-in and check-out** (*Enter as* switch), *Fill working days*, *Clear*, **Save Month**, **Print Month Sheet** (paper layout with days across, totals, Prepared / Approved / Signature / Date). Both modes write ordinary attendance records, so the register, the Attendance Sheet, the HR dashboard and payroll read them unchanged. GPS days stay as captured; future days are locked.
+- **Monthly Entry Rules** (HR-ATT-007): default entry (hours), users may switch (yes), weekly off day (Friday), day start (07:00), hours per working day (10); Restore Default Rules. Stored in `app_settings` under `hr.monthly_attendance_rules` only once saved.
+- Buttons: Attendance register → *Monthly Entry*; Manual Attendance → *Enter a whole month*; Attendance Sheet → *Monthly Entry*.
+- Fix: the Attendance Sheet month selector and the Rental Timesheet month (new timesheet, list filter) parsed `YYYY-MM` with today's day number, so on the 31st a 30-day month rolled over to the next month (a November timesheet opened on 31 December would have been December). All three now parse the first of the month; the new screen does too.
+- User guide 1.27: two new screens per language (53 desktop + 4 mobile per edition, 114 images), sections HR-ATT-006 / 007, screen index rows.
+
+No migration, no Composer or frontend build change, no seeder, no data reset, no ZATCA change.
+
+## Deploy (cPanel Terminal, unattended)
+
+```bash
+cd ~/seera
+git fetch origin feature/seera-hr-dates-visas-attendance-2026-12-22
+git show origin/feature/seera-hr-dates-visas-attendance-2026-12-22:scripts/deploy/2026-12-31-monthly-attendance.sh > /tmp/seera-deploy.sh
+bash -n /tmp/seera-deploy.sh
+bash /tmp/seera-deploy.sh; echo EXIT=$?
+```
+
+The script refuses to run unless the server is at `7ce6844`, the only local changes are `public/.htaccess` / `public/build.zip`, and the release adds no migration, Composer or build change. It takes a database dump (credentials from the installed `.env`, never typed), puts the site in maintenance, fast-forwards, rebuilds the autoloader and the view cache, checks the database name, the production-ZATCA flag, the rules class and the new routes, and reopens the site.
+
+## After-deploy checks
+
+| Screen | Check |
+|---|---|
+| Attendance register | *Monthly Entry* button next to *+ Manual Attendance* |
+| Monthly Entry | Pick an employee and last month: 30 / 31 rows, Fridays marked *(off)*, *Fill working days with 10 h* fills the empty working days, totals update, Save Month reports "N days saved" |
+| Enter as: Check-in and check-out | Same month shows Check In / Check Out columns with the worked hours of the saved days |
+| Print Month Sheet | Landscape sheet with days across, Regular Hours / Over Time / Status rows, totals box, signature lines |
+| Attendance Sheet | The same days appear with hours worked; totals match |
+| Monthly Entry Rules | 07:00, 10 hours, Friday, hours per day; change and Restore Default Rules work (Attendance edit) |
+| Arabic | Same screens in Arabic |
+
+## Rollback
+
+`git switch` back to `7ce6844`, `php artisan optimize:clear && php artisan view:cache`. No migration to undo; a saved `hr.monthly_attendance_rules` row in `app_settings` is harmless and can be deleted.
