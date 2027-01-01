@@ -41,3 +41,25 @@ The script refuses to run unless the server is at `7ce6844`, the only local chan
 ## Rollback
 
 `git switch` back to `7ce6844`, `php artisan optimize:clear && php artisan view:cache`. No migration to undo; a saved `hr.monthly_attendance_rules` row in `app_settings` is harmless and can be deleted.
+
+## Deploy outcome, 31 December 2026
+
+Deployed by the owner (server at `bb6bad9`); the client entered November 2026 for SP-007 the same day and printed the month sheet.
+
+## Follow-up release, 1 January 2027 (client feedback of 31 December)
+
+- Total Hours = regular + overtime on every row and in the totals row (10 + 2 reads 12; a Friday with 5 overtime hours only reads 5:00; totals 260 + 30 = 290 like the printed sheet). The live totals script had overwritten the column heading instead of the totals cell.
+- Printed sheets (monthly attendance and rental timesheet) keep their coloured headers and yellow off-day columns; browsers drop backgrounds by default.
+- Summary card *Total hours (incl. overtime)*; guide text and screenshots refreshed.
+
+Deploy with `scripts/deploy/2027-01-01-monthly-attendance-fixes.sh` (same procedure as above; expects the server at `bb6bad9`; code only):
+
+```bash
+cd ~/seera
+git fetch origin feature/seera-hr-dates-visas-attendance-2026-12-22
+git show origin/feature/seera-hr-dates-visas-attendance-2026-12-22:scripts/deploy/2027-01-01-monthly-attendance-fixes.sh > /tmp/seera-deploy.sh
+bash -n /tmp/seera-deploy.sh
+bash /tmp/seera-deploy.sh; echo EXIT=$?
+```
+
+Not a code issue, answered to the client: a payroll run lists employees only after **Process Payroll** (the run PR-202611-02 was still *Draft, not processed yet*). Under investigation with a read-only server check: the client reports employee bank names / IBANs missing on employees entered earlier; no December release touches employee rows (no migration on 31 December; 24 December added equipment columns only).
