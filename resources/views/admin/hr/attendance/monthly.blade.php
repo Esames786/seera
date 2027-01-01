@@ -72,6 +72,7 @@
             <x-admin.metric-card color="cyan" :value="$summary['leave']" :label="__('Leave days')"/>
             <x-admin.metric-card color="blue" :value="$hrs($summary['worked_minutes'])" :label="__('Hours worked')"/>
             <x-admin.metric-card color="blue" :value="$hrs($summary['overtime_minutes'])" :label="__('Overtime hours')"/>
+            <x-admin.metric-card color="green" :value="$hrs($summary['worked_minutes'] + $summary['overtime_minutes'])" :label="__('Total hours (incl. overtime)')"/>
         </div>
 
         <form method="POST" action="{{ route('admin.hr.attendance.monthly.update') }}" id="monthly-attendance-form" data-monthly-attendance data-mode="{{ $mode }}" data-fill-hours="{{ $num($rules->get('hours_per_day')) }}" data-day-start="{{ $rules->get('day_start') }}" data-day-end="{{ $rules->checkOutAfter((float) $rules->get('hours_per_day')) }}">
@@ -94,7 +95,7 @@
                             <th>{{ __('Check Out') }}</th>
                         @endif
                         <th>{{ __('Over Time (h)') }}</th>
-                        <th>{{ __('Hours worked') }}</th>
+                        <th>{{ __('Total Hours') }}</th>
                         <th>{{ __('Note') }}</th>
                     </tr>
                 </thead>
@@ -123,7 +124,7 @@
                                 <td><input name="days[{{ $k }}][check_out]" type="time" class="input" style="width:7em;padding:3px 4px" value="{{ old('days.'.$k.'.check_out', $row['check_out']) }}" data-field="check_out" @disabled($disabled) aria-label="{{ __('Check-out on :date', ['date' => $k]) }}"/></td>
                             @endif
                             <td><input name="days[{{ $k }}][overtime]" type="number" min="0" max="24" step="0.5" inputmode="decimal" class="input" style="width:4.5em;padding:3px 4px;text-align:center" value="{{ old('days.'.$k.'.overtime', $row['overtime']) }}" data-field="overtime" @disabled($disabled) aria-label="{{ __('Overtime hours on :date', ['date' => $k]) }}"/></td>
-                            <td data-worked>{{ $row['record'] ? $hrs($row['worked_minutes']) : '-' }}</td>
+                            <td data-worked>{{ $row['record'] ? $hrs($row['worked_minutes'] + (int) $row['record']->overtime_minutes) : '-' }}</td>
                             <td class="small">
                                 @if ($row['locked'])
                                     {{ __('GPS record, kept as captured') }} · {{ $row['record']->sourceLabel() }}
@@ -143,7 +144,7 @@
                             <th colspan="2" data-total="days">{{ $rows->filter(fn ($r) => $r['record'])->count() }} {{ __('days') }}</th>
                         @endif
                         <th data-total="overtime">{{ $num($summary['overtime_minutes'] / 60) }}</th>
-                        <th>{{ $hrs($summary['worked_minutes']) }}</th>
+                        <th data-total="hours">{{ $hrs($summary['worked_minutes'] + $summary['overtime_minutes']) }}</th>
                         <th></th>
                     </tr>
                 </tbody>
@@ -190,14 +191,14 @@
             var m = worked(row), status = field(row, 'status').value;
             var o = parseFloat(field(row, 'overtime').value); if (isNaN(o)) o = 0;
             var has = status !== '' || m > 0 || o > 0;
-            row.querySelector('[data-worked]').textContent = has ? fmt(m) : '-';
+            row.querySelector('[data-worked]').textContent = has ? fmt(m + Math.round(o * 60)) : '-';
             if (has) days++;
             total += m; ot += o;
         });
         var r = form.querySelector('[data-total="regular"]'); if (r) r.textContent = dec(total / 60);
         var d = form.querySelector('[data-total="days"]'); if (d) d.textContent = days + ' ' + d.textContent.replace(/^\d+\s*/, '');
         var t = form.querySelector('[data-total="overtime"]'); if (t) t.textContent = dec(ot);
-        var h = form.querySelector('tr:last-child th:nth-last-child(2)'); if (h) h.textContent = fmt(total);
+        var h = form.querySelector('[data-total="hours"]'); if (h) h.textContent = fmt(total + Math.round(ot * 60));
     };
     var autoStatus = function (row) {
         var s = field(row, 'status');

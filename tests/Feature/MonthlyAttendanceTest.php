@@ -191,6 +191,9 @@ class MonthlyAttendanceTest extends TestCase
         $this->actingAs($this->admin())->get(route('admin.hr.attendance.sheet', [$this->employee, 'month' => '2026-11']))->assertOk()->assertSee('256:30');
         $this->actingAs($this->admin())->get(route('admin.hr.attendance.monthly', ['employee' => $this->employee->id, 'month' => '2026-11']))
             ->assertOk()->assertSee('name="days[2026-11-03][regular]" type="number" min="0" max="24" step="0.5" inputmode="decimal" class="input" style="width:4.5em;padding:3px 4px;text-align:center" value="6.5"', false);
+        // Total Hours = regular + overtime, per row and in the totals row (the client: 10 + 2 must read 12; 256.5 h + 2 h = 258:30).
+        $this->actingAs($this->admin())->get(route('admin.hr.attendance.monthly', ['employee' => $this->employee->id, 'month' => '2026-11']))
+            ->assertOk()->assertSee('<td data-worked>12:00</td>', false)->assertSee('<th data-total="hours">258:30</th>', false)->assertSee('Total Hours')->assertDontSee('<th>258:30</th>', false);
     }
 
     public function test_second_save_updates_in_place_clears_blank_days_and_keeps_absent_days_without_times(): void
@@ -217,6 +220,10 @@ class MonthlyAttendanceTest extends TestCase
         $this->assertSame('15:00', substr($records->get('2026-11-05')->check_out, 0, 5));
         $this->assertSame(60, $records->get('2026-11-05')->overtime_minutes);
         $this->assertSame(300, $records->get('2026-11-06')->workedMinutes());
+        $days['2026-11-13'] = ['status' => 'present', 'regular' => '', 'overtime' => '5'];   // Friday: overtime only
+        $this->saveMonth($days)->assertSessionHasNoErrors();
+        $this->actingAs($this->admin())->get(route('admin.hr.attendance.monthly', ['employee' => $this->employee->id, 'month' => '2026-11']))
+            ->assertOk()->assertSee('data-day="2026-11-13" data-off="1"', false)->assertSee('<td data-worked>5:00</td>', false);
         $this->assertSame(1, AttendanceRecord::withoutGlobalScopes()->where('employee_id', $this->employee->id)->whereDate('attendance_date', '2026-11-03')->count());
         $this->assertNotSame($idBefore, $records->get('2026-11-03')->id, 'sanity: a different day');
         $this->followingRedirects()->saveMonth(['2026-11-30' => ['status' => '', 'regular' => '', 'overtime' => '']])->assertSee('0 days saved and 1 cleared');

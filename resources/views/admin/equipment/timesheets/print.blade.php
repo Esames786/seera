@@ -8,6 +8,8 @@
     @include('admin.accounting.partials._print-styles')
     <style>
         @page { size: A4 landscape; margin: 10mm; }
+        /* Keep the coloured headers and the yellow off-day columns when printing (browsers drop backgrounds by default). */
+        *, th, td { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         .sheet { max-width: 277mm; }
         .ts-title { text-align: center; font-size: 18px; font-weight: 700; text-decoration: underline; margin: 10px 0 8px; }
         .ts-head { background: #4fc3c3; color: #fff; text-align: center; font-weight: 700; padding: 6px; }

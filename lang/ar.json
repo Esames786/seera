@@ -1663,5 +1663,6 @@
     "Day starts at :time": "يبدأ اليوم في :time",
     "Fill working days with :hours hours": "تعبئة أيام العمل بـ :hours ساعة",
     "Users may switch between hours and times": "يمكن للمستخدمين التبديل بين الساعات والأوقات",
-    "Users cannot switch the entry mode": "لا يمكن للمستخدمين تبديل طريقة الإدخال"
+    "Users cannot switch the entry mode": "لا يمكن للمستخدمين تبديل طريقة الإدخال",
+    "Total hours (incl. overtime)": "إجمالي الساعات (مع الإضافي)"
 }

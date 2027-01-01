@@ -1024,7 +1024,7 @@ Permission required:
 Attendance — view to open and print the month; Attendance — edit to save it. The employee must be inside your record scope.
 
 What you see:
-Employee and month picker (future months are not offered), five summary cards (days present, absent, leave, hours worked, overtime), the day table with live totals, **Fill working days with 10 h** (or the day start–end times), **Clear empty-able days**, **Save Month**, **Print Month Sheet**.
+Employee and month picker (future months are not offered), six summary cards (days present, absent, leave, hours worked, overtime, total hours including overtime), the day table whose last column and totals row show **Total Hours = regular + overtime** (10 + 2 = 12; a Friday with only 5 overtime hours shows 5:00), **Fill working days with 10 h** (or the day start–end times), **Clear empty-able days**, **Save Month**, **Print Month Sheet**.
 
 Important:
 * Fill only touches empty working days; a day set to **— none —** with no hours or times is removed when you save. Save reports how many days were saved and cleared.
