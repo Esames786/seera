@@ -79,3 +79,7 @@ cd ~/seera && git show origin/feature/seera-hr-dates-visas-attendance-2026-12-22
 ```
 
 Any restore is done by hand from that output only after the owner and the client confirm the values; the script itself never writes.
+
+### Result of the dump comparison, 1 January 2027
+
+Run on the server with `scripts/ops/compare-employee-bank-dumps.php` (after teaching it the host's mysqldump layout: `VALUES` on its own line, one row per line). Every pre-deploy dump from 22 December onwards already shows the same picture as the live table before the client's re-entry: 41 employees, 5 with an IBAN, 4 with a bank name. The 1 January dump and the live table show 38 IBANs (re-entered by the client's HR user on 31 December) and still 4 bank names. No dump holds a bank name or IBAN that is missing now, and none of the 5 old IBANs differ from today's. The only older database copy on the host is `~/seera-pre-77b91bb.Q4ERPJ/database.sql.gz` from 10 November 2026, taken before the clean-start database and before these employees were created (29 and 30 November), so it cannot help. The employee rows therefore had no IBAN/bank name on 22 December already; whatever happened, happened between creation (29–30 November) and 22 December, a period with no application-level backup. JetBackup 5 is installed on the host but its page did not load in the automated browser; the owner can check it by hand for a database snapshot of `techbrit_seera_clean` dated 1–21 December.
