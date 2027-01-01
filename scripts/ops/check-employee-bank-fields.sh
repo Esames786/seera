@@ -23,6 +23,6 @@ echo
 echo "Saudi IBANs inside the employees table of each pre-deploy dump (SA + 22 digits):"
 for f in "$HOME"/seera-pre-*/before.sql; do
     [ -f "$f" ] || continue
-    n="$(grep -o 'INSERT INTO `employees`.*' "$f" | grep -oE "'SA[0-9]{22}'" | sort -u | wc -l)"
+    n="$(grep -F 'INSERT INTO `employees`' "$f" | grep -oE "'SA[0-9]{22}'" | sort -u | wc -l)"
     printf '%s  (%s)  IBANs: %s\n' "$f" "$(date -r "$f" '+%Y-%m-%d %H:%M')" "$n"
 done

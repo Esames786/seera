@@ -63,3 +63,19 @@ bash /tmp/seera-deploy.sh; echo EXIT=$?
 ```
 
 Not a code issue, answered to the client: a payroll run lists employees only after **Process Payroll** (the run PR-202611-02 was still *Draft, not processed yet*). Under investigation with a read-only server check: the client reports employee bank names / IBANs missing on employees entered earlier; no December release touches employee rows (no migration on 31 December; 24 December added equipment columns only).
+
+## Deploy outcome, 1 January 2027
+
+The owner ran `scripts/deploy/2027-01-01-monthly-attendance-fixes.sh` in the cPanel Terminal at 01:57 server time. Result: `EXIT=0`, server at 40fcd32 (fast-forward from bb6bad9, 66 files, code only), private backup folder `~/seera-pre-monthly-fix-20270101-0157.QcA42Q`, monthly entry rules still at the shipped defaults, application live.
+
+### Employee bank-field check (read-only), same session
+
+`scripts/ops/check-employee-bank-fields.sh` reported 41 employees, 38 with an IBAN and 4 with a bank name. 37 employees were re-edited by the client's HR user between 17:18 and 20:36 on 31 December 2026 (activity log "Updated employee"), which is when the IBANs were re-entered. The dump line of that script printed "IBANs: 0" for every dump, including the one taken after the re-entry: the grep pattern used a backslash-escaped backtick inside single quotes, which GNU grep reads as a buffer-start anchor, so it never matched. The pattern is fixed (`grep -F`). Whether the older dumps (22, 23, 24 and 31 December) hold bank names or IBANs is therefore still unknown.
+
+`scripts/ops/compare-employee-bank-dumps.php` (new, read-only) parses the `employees` table out of every `~/seera-pre-*/before.sql`, lists each employee's IBAN (masked to the last 4 characters) and bank name per dump next to the live value, and prints RESTORABLE (empty now, present in a dump) and DIFFERENT (IBAN changed) findings plus employee edits per day. Run from `~/seera`:
+
+```
+cd ~/seera && git show origin/feature/seera-hr-dates-visas-attendance-2026-12-22:scripts/ops/compare-employee-bank-dumps.php > /tmp/compare-bank.php && /opt/cpanel/ea-php83/root/usr/bin/php /tmp/compare-bank.php
+```
+
+Any restore is done by hand from that output only after the owner and the client confirm the values; the script itself never writes.
