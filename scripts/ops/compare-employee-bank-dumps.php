@@ -16,7 +16,8 @@ require $base.'/vendor/autoload.php';
 $app = require $base.'/bootstrap/app.php';
 $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 
-$root = rtrim((string) ($argv[1] ?? (getenv('HOME') ?: '')), '/');
+$args = array_values(array_filter(array_slice($argv, 1), fn ($a) => ! str_starts_with($a, '--')));
+$root = rtrim((string) ($args[0] ?? (getenv('HOME') ?: '')), '/');
 $dumpFiles = glob($root.'/seera-pre-*/before.sql') ?: [];
 usort($dumpFiles, fn ($a, $b) => filemtime($a) <=> filemtime($b));
 
@@ -108,12 +109,34 @@ function employeesFromDump(string $file, array $fallbackColumns, bool $diag): ar
     $tables = 0;
     $mentions = 0;
     $lines = 0;
+    $inInsert = false;
+    $take = function (array $tuples) use (&$columns, &$rows, &$mismatch): void {
+        foreach ($tuples as $tuple) {
+            if (count($tuple) !== count($columns)) {
+                $mismatch++;
+                continue;
+            }
+            $row = array_combine($columns, $tuple);
+            $rows[$row['employee_code'] ?? ('#'.($row['id'] ?? count($rows)))] = $row;
+        }
+    };
     $fh = fopen($file, 'r');
     if (! $fh) {
         return [];
     }
     while (($line = fgets($fh)) !== false) {
         $lines++;
+        if ($inInsert) {
+            // mysqldump variants that put VALUES on its own line write one "(...)," tuple per following line.
+            if (str_starts_with($line, '(')) {
+                $take(parseTuples('VALUES '.$line));
+                if (str_ends_with(rtrim($line), ';')) {
+                    $inInsert = false;
+                }
+                continue;
+            }
+            $inInsert = false;
+        }
         if (str_starts_with($line, 'CREATE TABLE')) {
             $tables++;
         }
@@ -143,13 +166,9 @@ function employeesFromDump(string $file, array $fallbackColumns, bool $diag): ar
             if ($diag) {
                 printf("  diag %s: insert line %d, %d chars, %d tuples, first tuple %d values, %d columns, starts %s\n", basename(dirname($file)), $inserts, strlen($line), count($tuples), count($tuples[0] ?? []), count($columns), json_encode(substr($line, 0, 32)));
             }
-            foreach ($tuples as $tuple) {
-                if (count($tuple) !== count($columns)) {
-                    $mismatch++;
-                    continue;
-                }
-                $row = array_combine($columns, $tuple);
-                $rows[$row['employee_code'] ?? ('#'.($row['id'] ?? count($rows)))] = $row;
+            $take($tuples);
+            if ($tuples === [] && str_ends_with(rtrim($line), 'VALUES')) {
+                $inInsert = true;
             }
         }
     }
