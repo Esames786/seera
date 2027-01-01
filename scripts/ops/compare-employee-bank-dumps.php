@@ -95,17 +95,33 @@ function parseTuples(string $sql): array
     return $rows;
 }
 
-function employeesFromDump(string $file): array
+$DIAG = in_array("--diag", $argv, true);
+
+function employeesFromDump(string $file, array $fallbackColumns, bool $diag): array
 {
     $columns = [];
     $rows = [];
     $inCreate = false;
+    $creates = 0;
+    $inserts = 0;
+    $mismatch = 0;
+    $tables = 0;
+    $mentions = 0;
+    $lines = 0;
     $fh = fopen($file, 'r');
     if (! $fh) {
         return [];
     }
     while (($line = fgets($fh)) !== false) {
+        $lines++;
+        if (str_starts_with($line, 'CREATE TABLE')) {
+            $tables++;
+        }
+        if (str_contains($line, '`employees`')) {
+            $mentions++;
+        }
         if (str_starts_with($line, 'CREATE TABLE `employees` (')) {
+            $creates++;
             $inCreate = true;
             $columns = [];
             continue;
@@ -118,9 +134,18 @@ function employeesFromDump(string $file): array
             }
             continue;
         }
-        if (str_starts_with($line, 'INSERT INTO `employees` ')) {
-            foreach (parseTuples($line) as $tuple) {
+        if (str_starts_with($line, 'INSERT INTO `employees` ') || str_starts_with($line, 'INSERT INTO `employees`(')) {
+            $inserts++;
+            if ($columns === []) {
+                $columns = $fallbackColumns;
+            }
+            $tuples = parseTuples($line);
+            if ($diag) {
+                printf("  diag %s: insert line %d, %d chars, %d tuples, first tuple %d values, %d columns, starts %s\n", basename(dirname($file)), $inserts, strlen($line), count($tuples), count($tuples[0] ?? []), count($columns), json_encode(substr($line, 0, 32)));
+            }
+            foreach ($tuples as $tuple) {
                 if (count($tuple) !== count($columns)) {
+                    $mismatch++;
                     continue;
                 }
                 $row = array_combine($columns, $tuple);
@@ -129,12 +154,16 @@ function employeesFromDump(string $file): array
         }
     }
     fclose($fh);
+    if ($diag) {
+        printf("  diag %s: %d lines, %d CREATE TABLE statements, %d lines mention `employees`, %d CREATE TABLE employees, %d columns parsed (%s), %d INSERT lines, %d tuples skipped for column-count mismatch, %d rows\n", basename(dirname($file)), $lines, $tables, $mentions, $creates, count($columns), implode(",", array_slice($columns, 0, 6)).(count($columns) > 6 ? ",…" : ""), $inserts, $mismatch, count($rows));
+    }
     return $rows;
 }
 
+$liveColumns = array_map(fn ($c) => $c->Field, DB::select('SHOW COLUMNS FROM `employees`'));
 $dumps = [];
 foreach ($dumpFiles as $file) {
-    $dumps[$file] = employeesFromDump($file);
+    $dumps[$file] = employeesFromDump($file, $liveColumns, $DIAG);
 }
 
 $live = [];
