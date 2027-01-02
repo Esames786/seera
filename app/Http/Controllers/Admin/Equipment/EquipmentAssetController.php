@@ -138,6 +138,7 @@ class EquipmentAssetController extends Controller
     {
         $data = $this->validated($request, $equipment);
         \App\Services\RecordUploads::validateDocuments($request, true);
+        \App\Services\RecordUploads::validateExistingDocuments($request, true);
         $uploads = new \App\Services\RecordUploads;
         $equipment = $uploads->transaction(function () use ($uploads, $request, $equipment, $data) {
             // Re-read assignment and meter state under the same mutex as operational actions.
@@ -154,6 +155,7 @@ class EquipmentAssetController extends Controller
             unset($data['current_meter']);
             $equipment->update($data);
             $uploads->documents($request, $equipment);
+            $uploads->existingDocuments($request, $equipment);
             if ($meter !== null) {
                 $this->assignments->applyMeter($equipment, (float) $meter, $request->boolean('meter_correction'), $request->user(), 'profile edit');
             }

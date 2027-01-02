@@ -1,6 +1,6 @@
 # November 2026 - Client feedback, fixes and screens
 
-Updated: 11 November 2026.
+Updated: 2 January 2027 (January 2027 feedback added at the end).
 
 This page lists your November feedback, the improvements prepared, where to find them and what still needs your confirmation.
 
@@ -310,6 +310,17 @@ These are real application screenshots captured on **11 November 2026** using **
 </details>
 
 <!-- NOVEMBER_SCREENSHOTS_END -->
+## January 2027 feedback
+
+Reported on WhatsApp on 31 December 2026 and 1 January 2027 (Tabish). Installed on the portal on the dates shown.
+
+| Point | What the client reported | Fix / improvement | Where to find it | How the client can check | Status |
+| --- | --- | --- | --- | --- | --- |
+| J27-01 | "Equipment documents only have View; an expired insurance cannot be edited, changed or deleted." | On the equipment **Edit** form every saved document is an editable row: type, number, issue / expiry dates, validity badge, View / Download, a file chooser to replace the file, and **Delete on save**. Changes apply when the form is saved; the old file is removed. Customer and supplier edit forms work the same way. | Operations → Equipment & Vehicles → Edit → Documents. [Open this screen](https://seera.tech-brit.co.uk/admin/equipment). | Open the roller with the expired insurance, choose the new policy file in the Insurance row, set the new expiry date, Save. The row shows **Valid** and the asset's insurance expiry follows. | Installed 2 January 2027 |
+| J27-02 | "Monthly attendance: a Friday with overtime only shows 0:00, 10 + 2 should read 12, the totals should show 290 like the print, and the print is black and white." | Total Hours = regular + overtime for every day and in the totals; the header is no longer overwritten; printed sheets keep their colours. | HR & Payroll → Attendance → Monthly Entry. [Open this screen](https://seera.tech-brit.co.uk/admin/hr/attendance/monthly). | Open SP-007, November 2026: the Friday row shows 5:00, the day with 10 + 2 shows 12:00, the totals show 290:00, Print keeps the yellow off days. | Installed 1 January 2027 |
+| J27-03 | "The payroll run shows no employees." | Not a defect: a run lists employees only after **Process Payroll**. A Draft run shows "Not processed yet". | HR & Payroll → Payroll → open the run → **Process Payroll**. | Open PR-202611-02 and press Process Payroll; the active employees of the run's branch / project appear with their salary structure amounts. | Guidance given 1 January 2027 |
+| J27-04 | "Employee bank account numbers / IBANs entered earlier are missing." | Checked on the server: every database backup since 22 December already held only 4–5 employees with bank details, and no older backup exists for the employees created on 29–30 November, so the earlier values cannot be recovered. The IBANs re-entered on 31 December are saved. Bank name is still needed on each employee for the payroll bank file. | HR & Payroll → Employees → Edit → Payroll Information. | Fill Bank Name and IBAN for the remaining employees (SP-029, SP-033 and SP-034 still have no IBAN). | Investigated 1 January 2027; data entry needed |
+
 ## Client confirmation checklist
 
 1. Compare the disputed IBAN privately with the bank document.

@@ -123,10 +123,12 @@ class SupplierController extends Controller
         [$data, $projectIds] = $this->validated($request, $supplier);
 
         \App\Services\RecordUploads::validateDocuments($request);
+        \App\Services\RecordUploads::validateExistingDocuments($request);
         $uploads = new \App\Services\RecordUploads;
         $uploads->transaction(function () use ($uploads, $request, $supplier, $data, $projectIds) {
             $supplier->update($data);
             $uploads->documents($request, $supplier);
+            $uploads->existingDocuments($request, $supplier);
             // The workspace manages project links in its own panel; only a form that
             // submitted the project list changes it.
             if ($projectIds !== null) {

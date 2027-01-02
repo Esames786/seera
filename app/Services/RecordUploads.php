@@ -84,6 +84,71 @@ class RecordUploads
         ]);
     }
 
+    public static function validateExistingDocuments(Request $request, bool $equipment = false): void
+    {
+        $request->validate([
+            'existing_documents' => ['nullable', 'array'],
+            'existing_documents.*.document_type' => ['nullable', 'string', 'max:80', ...($equipment ? [Rule::in(array_keys(EquipmentDocument::TYPES))] : [])],
+            'existing_documents.*.document_number' => ['nullable', 'string', $equipment ? 'max:80' : 'max:100'],
+            'existing_documents.*.issue_date' => ['nullable', 'date'],
+            'existing_documents.*.expiry_date' => ['nullable', 'date', 'after_or_equal:existing_documents.*.issue_date'],
+            'existing_documents.*.file' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png,webp', 'max:10240'],
+            'existing_documents.*.delete' => ['nullable', 'boolean'],
+        ]);
+    }
+
+    /**
+     * Saved documents of the record: details changed, file replaced (a renewal) or row deleted, inside the parent
+     * transaction. Only the record's own documents are touched; other ids are ignored. Retired files are removed after commit.
+     */
+    public function existingDocuments(Request $request, Customer|Supplier|EquipmentAsset $owner): void
+    {
+        $rows = $request->input('existing_documents', []);
+        $rows = is_array($rows) ? $rows : [];
+        $ids = array_unique(array_merge(array_keys($rows), array_keys($request->allFiles()['existing_documents'] ?? [])));
+        if ($ids === []) {
+            return;
+        }
+        $module = $owner instanceof EquipmentAsset ? 'Equipment' : ($owner instanceof Customer ? 'Customers' : 'Suppliers');
+        $tag = '['.class_basename($owner).' #'.$owner->id.']';
+        foreach ($owner->documents()->whereIn('id', $ids)->get() as $document) {
+            $row = is_array($rows[$document->id] ?? null) ? $rows[$document->id] : [];
+            $file = $request->file('existing_documents.'.$document->id.'.file');
+            if (filter_var($row['delete'] ?? false, FILTER_VALIDATE_BOOL)) {
+                $this->replaced[] = $document->path;
+                $name = $document->original_filename;
+                $document->delete();
+                ActivityLog::record($request, $module, 'Deleted document', $tag.' '.$name);
+                continue;
+            }
+            $attributes = [];
+            foreach (['document_type', 'document_number', 'issue_date', 'expiry_date'] as $field) {
+                if (array_key_exists($field, $row)) {
+                    $value = is_string($row[$field]) ? trim($row[$field]) : $row[$field];
+                    $attributes[$field] = $field === 'document_type' ? ($value ?: 'other') : ($value === '' ? null : $value);
+                }
+            }
+            if ($file) {
+                $this->replaced[] = $document->path;
+                $attributes += [
+                    'original_filename' => mb_substr(basename(str_replace('\\', '/', $file->getClientOriginalName())), 0, 191),
+                    'path' => $this->store($file, $owner instanceof EquipmentAsset ? 'equipment-documents' : 'party-documents'),
+                    'mime_type' => $file->getMimeType(), 'size' => $file->getSize(), 'uploaded_by' => $request->user()->id,
+                ];
+            }
+            $document->fill($attributes);
+            if (! $document->isDirty()) {
+                continue;
+            }
+            $document->save();
+            ActivityLog::record($request, $module, $file ? 'Replaced document' : 'Updated document', $tag.' '.$document->original_filename);
+            // Registration / insurance expiry on the asset follow the latest document of that type (same rule as the workspace upload).
+            if ($owner instanceof EquipmentAsset && $document->expiry_date && in_array($document->document_type, ['registration', 'insurance'], true)) {
+                $owner->forceFill([$document->document_type.'_expiry_date' => $document->expiry_date->toDateString()])->save();
+            }
+        }
+    }
+
     public function documents(Request $request, Customer|Supplier|EquipmentAsset $owner): void
     {
         $indices = array_unique(array_merge(array_keys($request->input('new_documents', [])), array_keys($request->allFiles()['new_documents'] ?? [])));

@@ -115,10 +115,12 @@ class CustomerController extends Controller
         $data = $this->validated($request, $customer);
         $related = $this->validatedRelated($request, $customer);
         \App\Services\RecordUploads::validateDocuments($request);
+        \App\Services\RecordUploads::validateExistingDocuments($request);
         $uploads = new \App\Services\RecordUploads;
         $uploads->transaction(function () use ($uploads, $request, $customer, $data, $related) {
             $customer->update($data);
             $uploads->documents($request, $customer);
+            $uploads->existingDocuments($request, $customer);
             $this->saveRelated($request, $customer, $related);
         });
 

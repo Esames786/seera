@@ -1664,5 +1664,8 @@
     "Fill working days with :hours hours": "تعبئة أيام العمل بـ :hours ساعة",
     "Users may switch between hours and times": "يمكن للمستخدمين التبديل بين الساعات والأوقات",
     "Users cannot switch the entry mode": "لا يمكن للمستخدمين تبديل طريقة الإدخال",
-    "Total hours (incl. overtime)": "إجمالي الساعات (مع الإضافي)"
+    "Total hours (incl. overtime)": "إجمالي الساعات (مع الإضافي)",
+    "Saved documents": "المستندات المحفوظة",
+    "Delete on save": "حذف عند الحفظ",
+    "Change the details, choose a replacement file to renew an expired document, or tick Delete on save. Changes apply when you save this form.": "عدّل البيانات، أو اختر ملفًا بديلًا لتجديد مستند منتهٍ، أو ضع علامة على «حذف عند الحفظ». تُطبَّق التغييرات عند حفظ هذا النموذج."
 }

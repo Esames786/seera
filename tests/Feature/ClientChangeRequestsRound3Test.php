@@ -37,6 +37,8 @@ class ClientChangeRequestsRound3Test extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // The VAT periods the seeder creates are the previous and current quarter; the report assertions below expect Q3 / Q4 2026.
+        \Illuminate\Support\Carbon::setTestNow('2026-12-15 10:00:00');
         $this->seed(DatabaseSeeder::class);
     }
 

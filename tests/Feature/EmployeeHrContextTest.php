@@ -19,6 +19,7 @@ use App\Models\User;
 use App\Support\SaveAction;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
@@ -181,6 +182,7 @@ class EmployeeHrContextTest extends TestCase
 
     public function test_leave_section_uses_the_existing_balance_and_shows_only_this_employee(): void
     {
+        Carbon::setTestNow('2026-12-15 10:00:00'); // the approved leave below is dated 2026 and must count in the current year
         $this->leave($this->employee, '2026-02-02', '2026-02-06', 'approved', 5);
         // Mid-year dates keep the pending request inside the current calendar year whatever today's date is.
         $this->leave($this->employee, now()->startOfYear()->addMonths(6)->toDateString(), now()->startOfYear()->addMonths(6)->addDays(2)->toDateString(), 'pending', 3);

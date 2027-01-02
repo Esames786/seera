@@ -25,6 +25,7 @@ use App\Services\Projects\ProjectBudgetService;
 use App\Support\ReportPeriod;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Testing\TestResponse;
 use Tests\TestCase;
 
@@ -67,6 +68,8 @@ class EquipmentCostTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // The fuel / maintenance dates below are fixed in October 2026; keep that quarter open whatever today is.
+        Carbon::setTestNow('2026-12-15 10:00:00');
         $this->seed(DatabaseSeeder::class);
         $this->admin = User::where('email', 'admin@example.com')->firstOrFail();
         $this->project = Project::create(['code' => 'EQC-A', 'name' => 'Riyadh Commercial Tower', 'status' => 'active']);
