@@ -30,3 +30,10 @@ The script verifies the server is at 40fcd32, dumps the database to a private `~
 1. Operations → Equipment & Vehicles → the roller with the expired insurance → Edit → Documents: the Insurance row shows **Expired**; choose the new policy file, set the new expiry, Save. The row shows **Valid**, the old file is gone, Activity shows "Replaced document".
 2. Customer → Edit → Documents: the same rows appear.
 3. User Guide → Issues & Fixes: the "January 2027 feedback" table.
+
+## Verification outcome, 2 January 2027
+
+- `RecordDocumentEditingTest` 6/6 (56 assertions).
+- Accelerated full suite (ParaTest, 8 workers, OPcache): 989/989 passed.
+- JavaScript tests 12/12. Guide rebuilt and validated (8 pages, 639 links, 114 images, 13 client issue rows).
+- New-year note: `EquipmentCostTest`, `EmployeeHrContextTest` and `ClientChangeRequestsRound3Test` assumed the current year is 2026 (the seeder's VAT periods and the leave balance are relative to today); they now freeze time at 15 December 2026 before seeding. No application code changed for that.
